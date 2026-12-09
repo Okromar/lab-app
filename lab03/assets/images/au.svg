@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 166" width="132" height="166">
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="1.5" dy="2.5" stdDeviation="2.2" flood-color="#181715" flood-opacity="0.16"/>
+    </filter>
+    <filter id="lampGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+
+        <line x1="42" y1="22" x2="42" y2="42" stroke="#111827" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="90" y1="22" x2="90" y2="42" stroke="#111827" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="10" y="42" width="112" height="102" rx="4" fill="#f2b618" stroke="#111827" stroke-width="1.6" filter="url(#dropShadow)"/>
+        <circle cx="66" cy="93" r="35.5" fill="#dc2626" stroke="#111827" stroke-width="1.6"/>
+        <circle cx="66" cy="93" r="20.5" fill="#dc2626" stroke="#111827" stroke-width="1.1"/>
+        
+        <text x="66" y="159" text-anchor="middle" fill="#111827" font-size="10.5">Arrêt d'urgence</text>
+      
+</svg>

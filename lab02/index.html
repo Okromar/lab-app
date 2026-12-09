@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Laboratoire 02 — Pneumatique (air comprimé 6 bar) : source d'air, vérins double et simple effet, distributeurs 5/2 et 3/2, fins de course à galet, cellules ET/OU et schéma pneumatique en direct."
+    />
+    <title>Labo 02 · Pneumatique — LaboApp</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/shell.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="erea-body">
+    <div class="erea-app">
+      <!-- BARRE SUPÉRIEURE -->
+      <header class="erea-topbar">
+        <div class="erea-topbar__left">
+          <a href="../../index.html" class="topbar__brand" id="nav-brand">
+            <span class="topbar__logo" aria-hidden="true">LA</span>
+            <span>LaboApp</span>
+          </a>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <span class="erea-lab-badge">LAB 02</span>
+          <h1 class="erea-topbar__title">Pneumatique · Air comprimé 6 bar</h1>
+
+          <button type="button" class="erea-btn" id="hdr-toggle-left" title="Réduire / Ouvrir la palette">
+            <span id="hdr-left-ico">&#9664;</span>
+            <span>Composants</span>
+          </button>
+
+          <div class="erea-seg" role="group" aria-label="Mode d'affichage">
+            <button type="button" class="erea-seg__btn is-active" id="view-real">Banc réel</button>
+            <button type="button" class="erea-seg__btn" id="view-iec">Symboles</button>
+            <button type="button" class="erea-seg__btn" id="view-split">Vue 50/50</button>
+          </div>
+        </div>
+
+        <div class="erea-topbar__center">
+          <button type="button" class="erea-power-btn" id="pw">
+            <span class="erea-power-led"></span>
+            <span id="pw-txt">Air OFF</span>
+          </button>
+        </div>
+
+        <div class="erea-topbar__right">
+          <label class="erea-check-pill" title="Animer la circulation de l'air comprimé">
+            <input type="checkbox" id="flux" checked />
+            <span>Flux air</span>
+          </label>
+          <button type="button" class="erea-btn" id="lock-board-btn" title="Verrouiller / déverrouiller la plaque">
+            Plaque fixe
+          </button>
+          <button type="button" class="erea-btn" id="clr-wires">Débrancher</button>
+          <button type="button" class="erea-btn erea-btn--danger" id="clr-all">Vider</button>
+          <button type="button" class="erea-btn" id="hdr-toggle-right" title="Réduire / Ouvrir l'état pneumatique">
+            <span>Schéma</span>
+            <span id="hdr-right-ico">&#9654;</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="erea-toast" id="msg-bar" role="alert" hidden>
+        <span id="msg-txt"></span>
+        <button type="button" class="erea-toast__close" id="msg-close" aria-label="Fermer">&times;</button>
+      </div>
+
+      <main class="erea-main">
+        <div class="erea-collapsed-tab" id="left-collapsed-tab" hidden title="Déployer les composants">
+          <span class="erea-collapsed-tab__ico">&#9654;</span>
+          <span class="erea-collapsed-tab__txt">Composants</span>
+        </div>
+
+        <aside class="erea-palette" id="pal" aria-label="Composants pneumatiques">
+          <div class="erea-palette__head">
+            <div class="erea-palette__head-row">
+              <span class="erea-palette__title mono">COMPOSANTS PNEUMATIQUES</span>
+              <button type="button" class="erea-mini-btn" id="btn-collapse-left">&lsaquo; Réduire</button>
+            </div>
+            <div class="erea-cats" id="pal-cats"></div>
+          </div>
+
+          <div class="erea-palette__grid" id="pl"></div>
+
+          <div class="erea-palette__tips">
+            <div>&bull; <b>1 source d'air</b> : utilisez des <b>Raccords en T</b> pour dériver</div>
+            <div>&bull; <b>Tuyaux</b> : glisser ou cliquer 2 raccords bleus (sens P &rarr; A)</div>
+            <div>&bull; <b>Galets a0/a1</b> : auto sur vérin A + clic pour tester (2&times;clic : lier)</div>
+            <div>&bull; <b>R / Ctrl+R</b> : pivoter 90° · <b>Shift+Clic</b> : verrouiller</div>
+            <div>&bull; <b>Tuyau</b> : clic gauche couper · clic droit (glisser) angles 90°</div>
+            <div>&bull; <b>Clic droit composant</b> : supprimer</div>
+          </div>
+        </aside>
+
+        <div class="erea-canvas-wrap" id="canvas-wrap">
+          <div class="erea-empty-hint" id="empty-hint">
+            <div class="erea-empty-card">
+              <h2>Banc Pneumatique (Air comprimé 6 bar)</h2>
+              <p>
+                Posez la <b>Source d'air 6 bar</b> et divisez le flux avec des <b>Raccords en T (Splitters)</b>
+                vers vos <b>poussoirs 3/2</b>, <b>capteurs galet</b>, <b>cellules ET/OU</b>,
+                <b>distributeurs 5/2</b> et <b>vérins</b>.
+              </p>
+              <div class="erea-empty-actions">
+                <button type="button" class="erea-btn erea-btn--active" id="btn-quick-board">
+                  + Poser la source d'air 6 bar
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="erea-zoom-bar">
+            <button type="button" id="z-out" title="Dézoomer">&minus;</button>
+            <span class="mono" id="z-lbl">100%</span>
+            <button type="button" id="z-in" title="Zoomer">+</button>
+            <button type="button" id="z-center" title="Centrer sur le montage">Centrer</button>
+            <button type="button" id="z-fit" title="Échelle 1:1">1:1</button>
+          </div>
+
+          <svg id="sv" viewBox="0 0 1150 760" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                <path d="M0,0 L10,5 L0,10 z" fill="#111827" />
+              </marker>
+              <filter id="dropShadow" x="-6%" y="-6%" width="114%" height="114%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.14" />
+              </filter>
+            </defs>
+            <g id="viewport">
+              <text id="ttl" x="545" y="28" text-anchor="middle" fill="#111827" font-size="16" font-weight="700"></text>
+              <g id="bl"></g>
+              <g id="cl"></g>
+              <g id="wl"></g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="splitter-handle" id="right-splitter" title="Glisser pour redimensionner"></div>
+
+        <aside class="erea-right-panel" id="right-panel" aria-label="Schéma pneumatique en direct">
+          <div class="erea-right-head">
+            <div class="erea-right-head__left">
+              <span class="erea-right-head__title">Diagramme Pneumatique</span>
+              <span class="erea-wire-badge mono" id="wire-count">0 tuyau</span>
+            </div>
+            <div class="erea-right-head__left">
+              <button type="button" class="erea-mini-btn" id="btn-5050-right">50/50</button>
+              <button type="button" class="erea-mini-btn" id="btn-collapse-right">Réduire &rsaquo;</button>
+            </div>
+          </div>
+
+          <div class="erea-section erea-section--grow">
+            <div class="erea-section__hdr">
+              <span>1. Vérins &amp; Distributeurs</span>
+              <span class="erea-section__sub mono">6 bar</span>
+            </div>
+            <div class="erea-folio-wrap">
+              <svg id="folio-svg" viewBox="0 0 480 310" preserveAspectRatio="xMidYMin meet"></svg>
+            </div>
+          </div>
+
+          <div class="erea-section">
+            <div class="erea-section__hdr">
+              <span>2. Positions &amp; Fins de course</span>
+              <span class="erea-section__sub mono">Temps réel</span>
+            </div>
+            <div class="erea-eq-readonly" id="eq-readonly"></div>
+          </div>
+
+          <div class="erea-section">
+            <div class="erea-section__hdr">
+              <span>3. Diagnostic</span>
+              <span class="erea-section__sub mono" id="power-status-mini">AIR COUPÉ</span>
+            </div>
+            <div class="erea-diag-body" id="log"></div>
+          </div>
+        </aside>
+
+        <div class="erea-collapsed-tab erea-collapsed-tab--right" id="right-collapsed-tab" hidden title="Déployer le diagramme">
+          <span class="erea-collapsed-tab__ico">&#9664;</span>
+          <span class="erea-collapsed-tab__txt">Schéma</span>
+        </div>
+      </main>
+    </div>
+
+    <!-- MODAL RENOMMAGE / CAPTEUR VÉRIN -->
+    <div class="erea-modal-backdrop" id="rename-modal" hidden>
+      <div class="erea-modal">
+        <h4>Paramètres du composant</h4>
+        <div>
+          <label for="rename-inp">Repère (ex : A, B, D1, a0, a1, m1) :</label>
+          <input type="text" id="rename-inp" />
+        </div>
+        <div id="rename-sub-wrap" hidden>
+          <label for="rename-sub">Étiquette :</label>
+          <input type="text" id="rename-sub" />
+        </div>
+        <div id="rename-cyl-wrap" hidden>
+          <label for="rename-cyl">Associé au vérin (ex : A, B) :</label>
+          <div class="erea-modal__row">
+            <input type="text" id="rename-cyl" placeholder="A" />
+            <select id="rename-end">
+              <option value="0">Rentré (0%)</option>
+              <option value="1">Sorti (100%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="erea-modal__actions">
+          <button type="button" class="erea-btn" id="rename-cancel">Annuler</button>
+          <button type="button" class="erea-btn erea-btn--active" id="rename-ok">Appliquer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gh" aria-hidden="true"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

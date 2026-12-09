@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 52" width="144" height="52">
+
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#111827"/>
+    </marker>
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="1.5" dy="2.5" stdDeviation="2.2" flood-color="#181715" flood-opacity="0.16"/>
+    </filter>
+    <filter id="lampGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+
+
+        <rect x="4" y="6" width="136" height="38" rx="6" fill="#e2e8f0" stroke="#475569" stroke-width="1.6"/>
+        <line x1="22" y1="28" x2="124" y2="28" stroke="#64748b" stroke-width="3.2"/>
+        <text x="72" y="16" text-anchor="middle" fill="#0c4a6e" font-size="8.5" font-weight="700">Nourrice N1</text>
+      
+</svg>
