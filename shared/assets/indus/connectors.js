@@ -1,0 +1,381 @@
+/**
+ * shared/assets/indus/connectors.js — Goulottes, catalogue, bornes vis,
+ * borniers X21/X22/X23 et routeur orthogonal pour Labos 07, 08 et 09.
+ */
+
+export const C = (id, type, terms, o = {}) => ({ id, type, terms, rot: 0, ...o });
+
+/* Géométrie fixe de la platine industrielle et des goulottes à peignes (viewBox 1180 x 740) */
+export const DUCTS = Object.freeze({
+  panelX: 342,
+  panelY: 42,
+  panelW: 798,
+  panelH: 632,
+  topY: 78,
+  midY: 282,
+  botY: 502,
+  leftX: 372,
+  rightX: 1108,
+  boxX: 28,
+  boxY: 44,
+  boxW: 280,
+  boxH: 392,
+  boxChannelX: 254,
+});
+
+
+export const INDUS_CATALOG = [
+  // Protections & Borniers (Rail DIN)
+  {
+    key: "diff",
+    cat: "prot",
+    name: "Différentiel Hager",
+    desc: "Protection Q0 (1-2 / 3-4)",
+    prefix: "Q",
+    create: (id) => C(id, "diff", ["1", "2", "3", "4"], { closed: true }),
+  },
+  {
+    key: "mcb",
+    cat: "prot",
+    name: "Disjoncteur C6",
+    desc: "Magnétothermique Q1",
+    prefix: "Q",
+    create: (id) => C(id, "mcb", ["1", "2", "3", "4"], { closed: true }),
+  },
+  {
+    key: "contactor",
+    cat: "din",
+    name: "Contacteur LC1D",
+    desc: "A1-A2 · 13-14 · 21-22 · 33-34",
+    prefix: "KM",
+    create: (id) =>
+      C(id, "contactor", ["A1", "13", "21", "33", "A2", "14", "22", "34"], {
+        coils: [["A1", "A2"]],
+        on: false,
+      }),
+  },
+  {
+    key: "timer",
+    cat: "din",
+    name: "Tempo ON-DELAY",
+    desc: "LA2 DT0 · 55-56 NF / 67-68 NO",
+    prefix: "KT",
+    create: (id) =>
+      C(id, "timer", ["A1", "55", "67", "A2", "56", "68"], {
+        coils: [["A1", "A2"]],
+        on: false,
+        delay: 3.0,
+        elapsed: 0,
+        timedOut: false,
+      }),
+  },
+  {
+    key: "thermal",
+    cat: "din",
+    name: "Relais Thermique",
+    desc: "F1 · 95-96 NF / 97-98 NO",
+    prefix: "F",
+    create: (id) => C(id, "thermal", ["95", "96", "97", "98"], { tripped: false }),
+  },
+
+  // Commande & Signalisation (Boîtier Poste 2)
+  {
+    key: "btn_no",
+    cat: "cmd",
+    name: "Poussoir Vert (NO)",
+    desc: "Marche S1/S2 · 13-14",
+    prefix: "S",
+    create: (id) => C(id, "btn", ["13", "14"], { no: true, pressed: false, color: "#16a34a", sym: "I" }),
+  },
+  {
+    key: "btn_nc",
+    cat: "cmd",
+    name: "Poussoir Rouge (NF)",
+    desc: "Arrêt S0 · 11-12",
+    prefix: "S",
+    create: (id) => C(id, "btn", ["11", "12"], { no: false, pressed: false, color: "#dc2626", sym: "O" }),
+  },
+  {
+    key: "au",
+    cat: "cmd",
+    name: "Arrêt d'urgence",
+    desc: "Coup de poing NF 11-12",
+    prefix: "AU",
+    create: (id) => C(id, "au", ["11", "12"], { no: false, pressed: false }),
+  },
+  {
+    key: "led_g",
+    cat: "cmd",
+    name: "Voyant LED Vert",
+    desc: "Marche H1 · X1-X2",
+    prefix: "H",
+    create: (id) => C(id, "lamp", ["X1", "X2"], { coils: [["X1", "X2"]], color: "#16a34a", on: false }),
+  },
+  {
+    key: "led_r",
+    cat: "cmd",
+    name: "Voyant LED Rouge",
+    desc: "Défaut H2 · X1-X2",
+    prefix: "H",
+    create: (id) => C(id, "lamp", ["X1", "X2"], { coils: [["X1", "X2"]], color: "#dc2626", on: false }),
+  },
+  {
+    key: "led_o",
+    cat: "cmd",
+    name: "Voyant LED Orange",
+    desc: "Témoin H3 · X1-X2",
+    prefix: "H",
+    create: (id) => C(id, "lamp", ["X1", "X2"], { coils: [["X1", "X2"]], color: "#ea580c", on: false }),
+  },
+];
+
+
+export function geo(c) {
+  switch (c.type) {
+    case "diff":
+      return {
+        w: 112,
+        h: 122,
+        t: [
+          ["1", 32, 12, "u"],
+          ["3", 80, 12, "u"],
+          ["2", 32, 110, "d"],
+          ["4", 80, 110, "d"],
+        ],
+      };
+    case "mcb":
+      return {
+        w: 84,
+        h: 122,
+        t: [
+          ["1", 24, 12, "u"],
+          ["3", 60, 12, "u"],
+          ["2", 24, 110, "d"],
+          ["4", 60, 110, "d"],
+        ],
+      };
+    case "contactor":
+      return {
+        w: 132,
+        h: 126,
+        t: [
+          ["A1", 18, 12, "u"],
+          ["13", 50, 12, "u"],
+          ["21", 82, 12, "u"],
+          ["33", 114, 12, "u"],
+          ["A2", 18, 114, "d"],
+          ["14", 50, 114, "d"],
+          ["22", 82, 114, "d"],
+          ["34", 114, 114, "d"],
+        ],
+      };
+    case "timer":
+      return {
+        w: 116,
+        h: 126,
+        t: [
+          ["A1", 22, 12, "u"],
+          ["55", 58, 12, "u"],
+          ["67", 94, 12, "u"],
+          ["A2", 22, 114, "d"],
+          ["56", 58, 114, "d"],
+          ["68", 94, 114, "d"],
+        ],
+      };
+    case "thermal":
+      return {
+        w: 116,
+        h: 118,
+        t: [
+          ["95", 20, 106, "d"],
+          ["96", 46, 106, "d"],
+          ["97", 72, 106, "d"],
+          ["98", 98, 106, "d"],
+        ],
+      };
+    case "tb_x21":
+      return {
+        w: 128,
+        h: 72,
+        t: [
+          ["1", 18, 14, "u"],
+          ["2", 41, 14, "u"],
+          ["3", 64, 14, "u"],
+          ["4", 87, 14, "u"],
+          ["5", 110, 14, "u"],
+        ],
+      };
+    case "tb_x23":
+      return {
+        w: 152,
+        h: 72,
+        t: [
+          ["1", 18, 14, "u"],
+          ["2", 41, 14, "u"],
+          ["3", 64, 14, "u"],
+          ["4", 87, 14, "u"],
+          ["5", 110, 14, "u"],
+          ["6", 133, 14, "u"],
+        ],
+      };
+    case "tb_x22":
+      return {
+        w: 226,
+        h: 72,
+        t: Array.from({ length: 10 }, (_, i) => [String(i + 1), 16 + i * 21.5, 14, "u"]),
+      };
+    case "p2_x22":
+      return {
+        w: 244,
+        h: 64,
+        t: Array.from({ length: 10 }, (_, i) => [String(i + 1), 16 + i * 23.5, 12, "u"]),
+      };
+    case "btn":
+    case "au":
+      return {
+        w: 96,
+        h: 62,
+        t: [
+          [c.terms[0], 14, 34, "l"],
+          [c.terms[1], 82, 34, "r"],
+        ],
+      };
+    case "lamp":
+      return {
+        w: 96,
+        h: 62,
+        t: [
+          ["X1", 14, 34, "l"],
+          ["X2", 82, 34, "r"],
+        ],
+      };
+    case "motor3":
+      return { w: 266, h: 176, t: [] };
+    default:
+      return { w: 100, h: 80, t: [] };
+  }
+}
+
+export function rotatePoint(tx, ty, cx, cy, rot) {
+  const r = ((rot || 0) % 360 + 360) % 360;
+  if (r === 90) return [cx - (ty - cy), cy + (tx - cx)];
+  if (r === 180) return [cx - (tx - cx), cy - (ty - cy)];
+  if (r === 270) return [cx + (ty - cy), cy - (tx - cx)];
+  return [tx, ty];
+}
+
+
+function chooseHorizontalDuct(pt, dir) {
+  const { topY, midY, botY } = DUCTS;
+  if (pt[1] > 520) return botY;
+  if (pt[1] < 260) return dir === "u" ? topY : midY;
+  return dir === "u" ? midY : botY;
+}
+
+function simplifyPts(pts) {
+  const out = [];
+  for (const p of pts) {
+    if (!out.length || Math.hypot(p[0] - out[out.length - 1][0], p[1] - out[out.length - 1][1]) > 2) {
+      out.push([Math.round(p[0]), Math.round(p[1])]);
+    }
+  }
+  // Supprimer les points colinéaires redondants
+  const res = [];
+  for (let i = 0; i < out.length; i += 1) {
+    if (i > 0 && i < out.length - 1) {
+      const a = res[res.length - 1];
+      const b = out[i];
+      const c = out[i + 1];
+      const sameX = Math.abs(a[0] - b[0]) < 2 && Math.abs(b[0] - c[0]) < 2;
+      const sameY = Math.abs(a[1] - b[1]) < 2 && Math.abs(b[1] - c[1]) < 2;
+      if (sameX || sameY) continue;
+    }
+    res.push(out[i]);
+  }
+  return res;
+}
+
+export function computeDuctRoute(pA, pB, dirA, dirB, wireIdx) {
+  const { leftX, rightX, boxX, boxW, boxChannelX } = DUCTS;
+  const lane = ((wireIdx % 7) - 3) * 2.6;
+  const inBoxA = pA[0] < boxX + boxW + 10;
+  const inBoxB = pB[0] < boxX + boxW + 10;
+
+  // Cas 1 : Deux bornes à l'intérieur du Boîtier Poste 2 (routage orthogonal propre dans le boîtier)
+  if (inBoxA && inBoxB) {
+    const midY = pA[1] > 320 || pB[1] > 320 ? 344 + lane : Math.round((pA[1] + pB[1]) / 2 + lane);
+    if (Math.abs(pA[1] - pB[1]) < 8) {
+      return simplifyPts([pA, [pA[0], pA[1] + 18 + lane], [pB[0], pB[1] + 18 + lane], pB]).slice(1, -1);
+    }
+    const chX = Math.abs(pA[0] - pB[0]) < 16 ? pA[0] : boxChannelX + lane;
+    if (pA[1] > 320) {
+      return simplifyPts([pA, [pA[0], midY], [pB[0], midY], pB]).slice(1, -1);
+    }
+    if (pB[1] > 320) {
+      return simplifyPts([pA, [pA[0], midY], [pB[0], midY], pB]).slice(1, -1);
+    }
+    return simplifyPts([pA, [chX, pA[1]], [chX, pB[1]], pB]).slice(1, -1);
+  }
+
+  // Cas 2 : Platine industrielle -> Routage orthogonal strict par les goulottes à peignes
+  const dYA = chooseHorizontalDuct(pA, dirA) + lane;
+  const dYB = chooseHorizontalDuct(pB, dirB) + lane;
+
+  const full = [pA];
+  if (inBoxA) {
+    const vx = leftX + lane;
+    full.push([vx, pA[1]], [vx, dYB], [pB[0], dYB], pB);
+    return simplifyPts(full).slice(1, -1);
+  }
+  if (inBoxB) {
+    const vx = leftX + lane;
+    full.push([pA[0], dYA], [vx, dYA], [vx, pB[1]], pB);
+    return simplifyPts(full).slice(1, -1);
+  }
+
+  // Même goulotte horizontale
+  if (Math.abs(dYA - dYB) < 12) {
+    full.push([pA[0], dYA], [pB[0], dYA], pB);
+  } else {
+    // Choisir la goulotte verticale la plus courte (gauche ou droite)
+    const distLeft = Math.abs(pA[0] - leftX) + Math.abs(pB[0] - leftX);
+    const distRight = Math.abs(pA[0] - rightX) + Math.abs(pB[0] - rightX);
+    const vx = (distLeft <= distRight ? leftX : rightX) + lane;
+    full.push([pA[0], dYA], [vx, dYA], [vx, dYB], [pB[0], dYB], pB);
+  }
+  return simplifyPts(full).slice(1, -1);
+}
+
+
+export function renderTerminalsSvg(c, G) {
+  return G.t
+    .map(([t, tx, ty, dir]) => {
+      const lx = tx + (dir === "l" ? -13 : dir === "r" ? 13 : 0);
+      const ly = ty + (dir === "u" ? -11 : dir === "d" ? 18 : 3);
+      const anchor = dir === "l" ? "end" : dir === "r" ? "start" : "middle";
+      const hideLabel = c.type === "tb_x21" || c.type === "tb_x23" || c.type === "tb_x22" || c.type === "p2_x22";
+      return `
+        <g class="term-group" data-id="${c.id}.${t}">
+          <circle class="term-hit" cx="${tx}" cy="${ty}" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="${tx}" cy="${ty}" r="6.8"/>
+          <circle class="term-inner" cx="${tx}" cy="${ty}" r="3.6"/>
+          ${hideLabel ? "" : `<text class="tl" x="${lx}" y="${ly}" text-anchor="${anchor}">${t}</text>`}
+        </g>
+      `;
+    })
+    .join("");
+}
+
+export function createIndusConnectors({ allowedKeys = [], initialComps = [] } = {}) {
+  const catalog = INDUS_CATALOG.filter((item) => allowedKeys.includes(item.key));
+  return {
+    DUCTS,
+    allowedKeys,
+    catalog,
+    initialComps,
+    geo,
+    rotatePoint,
+    computeDuctRoute,
+    renderTerminalsSvg,
+  };
+}

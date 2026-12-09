@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="LaboApp — Plateforme interactive de 9 travaux pratiques d'électricité, pneumatique, électropneumatique et connectique industrielle."
+    />
+    <title>LaboApp — Plateforme de Travaux Pratiques</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./shared/css/base.css" />
+    <link rel="stylesheet" href="./shared/css/shell.css" />
+    <link rel="stylesheet" href="./shared/css/instruments.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar__inner">
+          <div class="topbar__left">
+            <a href="./index.html" class="topbar__brand" id="nav-brand">
+              <span class="topbar__logo" aria-hidden="true">LA</span>
+              <span>LaboApp</span>
+            </a>
+            <span class="topbar__divider" aria-hidden="true"></span>
+            <span class="topbar__context" data-topbar-context>Accueil &amp; Catalogue</span>
+          </div>
+
+          <nav class="topbar__nav" aria-label="Navigation principale">
+            <a href="./index.html" class="topbar__link" data-nav-page="home" id="nav-home">
+              Catalogue
+            </a>
+            <a
+              href="./free-for-all/index.html"
+              class="topbar__link"
+              data-nav-page="free-for-all"
+              id="nav-ffa"
+            >
+              Atelier libre
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="hero" aria-labelledby="hero-title">
+          <div class="hero__content">
+            <p class="hero__eyebrow">Plateforme de laboratoires interactifs</p>
+            <h1 class="hero__title" id="hero-title">Environnement modulaire de travaux pratiques</h1>
+          </div>
+          <div class="hero__actions">
+            <a href="./free-for-all/index.html" class="btn btn--primary" id="cta-free-for-all">
+              Ouvrir l'atelier libre
+            </a>
+          </div>
+        </section>
+
+        <section id="catalogue-labos" aria-labelledby="catalog-heading">
+          <div class="section-header">
+            <h2 class="section-header__title" id="catalog-heading">Catalogue des laboratoires</h2>
+            <p class="section-header__meta mono">3 labos · 9 manipulations</p>
+          </div>
+
+          <!-- LABO 1 : AUTOMATISME, LOGIQUE & PNEUMATIQUE (BANCS EREA) -->
+          <div class="track-group" id="track-erea">
+            <div class="track-head">
+              <div class="track-head__left">
+                <span class="track-badge">Labo 1</span>
+                <h3 class="track-title">Automatisme, Logique &amp; Pneumatique (Bancs EREA)</h3>
+              </div>
+              <span class="track-meta">3 TP · 24 V DC &amp; Air 6 bar</span>
+            </div>
+
+            <div class="labs-grid">
+              <a href="./labs/lab01/index.html" class="lab-card" id="card-lab01">
+                <div>
+                  <div class="lab-card__head">
+                    <span class="lab-card__index">TP 01</span>
+                    <span class="lab-card__status">24 V DC</span>
+                  </div>
+                  <h3 class="lab-card__title">Électricité · Logique câblée</h3>
+                  <p class="lab-card__subtitle">Banc EREA 24 V DC : relais KA 4 RT, boutons, voyants, moteur &amp; équations booléennes</p>
+                </div>
+                <div class="lab-card__footer">
+                  <span class="mono">labs/lab01</span>
+                  <span class="lab-card__cta">
+                    Ouvrir <span class="lab-card__arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+
+              <a href="./labs/lab02/index.html" class="lab-card" id="card-lab02">
+                <div>
+                  <div class="lab-card__head">
+                    <span class="lab-card__index">TP 02</span>
+                    <span class="lab-card__status">Air 6 bar</span>
+                  </div>
+                  <h3 class="lab-card__title">Pneumatique · 6 bar</h3>
+                  <p class="lab-card__subtitle">Source unique, raccords en T, distributeurs 5/2 &amp; 3/2, galets a0/a1, cellules ET/OU &amp; vérins</p>
+                </div>
+                <div class="lab-card__footer">
+                  <span class="mono">labs/lab02</span>
+                  <span class="lab-card__cta">
+                    Ouvrir <span class="lab-card__arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+
+              <a href="./labs/lab03/index.html" class="lab-card" id="card-lab03">
+                <div>
+                  <div class="lab-card__head">
+                    <span class="lab-card__index">TP 03</span>
+                    <span class="lab-card__status">24 V + 6 bar</span>
+                  </div>
+                  <h3 class="lab-card__title">Électropneumatique</h3>
+                  <p class="lab-card__subtitle">Commande 24 V DC (relais, capteurs) + électrovannes 5/2 &amp; 3/2 et vérins 6 bar</p>
+                </div>
+                <div class="lab-card__footer">
+                  <span class="mono">labs/lab03</span>
+                  <span class="lab-card__cta">
+                    Ouvrir <span class="lab-card__arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- LABO 2 : ÉLECTRICITÉ DC & MESURES (PLATINE 120 POINTS) -->
+          <div class="track-group" id="track-dc">
+            <div class="track-head">
+              <div class="track-head__left">
+                <span class="track-badge">Labo 2</span>
+                <h3 class="track-title">Électricité DC &amp; Mesures (Platine 120 points)</h3>
+              </div>
+              <span class="track-meta">3 TP · Multimètres V/A/&Omega; &amp; Oscilloscope MP720781</span>
+            </div>
+
+            <div class="labs-grid">
+              <a href="./labs/lab04/index.html" class="lab-card" id="card-lab04">
+                <div>
+                  <div class="lab-card__head">
+                    <span class="lab-card__index">TP 04</span>
+                    <span class="lab-card__status">Pile &amp; NiCr</span>
+                  </div>
+                  <h3 class="lab-card__title">Pile 9 V &amp; Ligne de distribution</h3>
+                  <p class="lab-card__subtitle">Résistance interne R<sub>pile</sub> sur décade et rendement &eta; d'une ligne NiCr (2&times;50 cm) + lampe</p>
+                </div>
+                <div class="lab-card__footer">
+                  <span class="mono">labs/lab04</span>
+                  <span class="lab-card__cta">
+                    Ouvrir <span class="lab-card__arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+
+              <a href="./labs/lab05/index.html" class="lab-card" id="card-lab05">
+                <div>
+                  <div class="lab-card__head">
+                    <span class="lab-card__index">TP 05</span>
+                    <span class="lab-card__status">&Omega; &amp; V/A</span>
+                  </div>
+                  <h3 class="lab-card__title">Groupement de résistances</h3>
+                  <p class="lab-card__subtitle">Série, parallèle et mixte (100 &Omega;, 330 &Omega;, 1 k&Omega;) — mesure directe à l'ohmmètre &amp; voltampèremétrique 10 V</p>
+                </div>
+                <div class="lab-card__footer">
+                  <span class="mono">labs/lab05</span>
+                  <span class="lab-card__cta">
+                    Ouvrir <span class="lab-card__arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+
+              <a href="./labs/lab06/index.html" class="lab-card" id="card-lab06">
+                <div>
+                  <div class="lab-card__head">
+                    <span class="lab-card__index">TP 06</span>
+                    <span class="lab-card__status">Oscillo &tau;</span>
+                  </div>
+                  <h3 class="lab-card__title">Circuit RC · Charge &amp; Décharge</h3>
+                  <p class="lab-card__subtitle">Transitoire u<sub>C</sub>(t), constante &tau; = R&middot;C, impédance 10 M&Omega;/1 M&Omega; &amp; curseurs T1/T2 · U1/U2</p>
+                </div>
+                <div class="lab-card__footer">
+                  <span class="mono">labs/lab06</span>
+                  <span class="lab-card__cta">
+                    Ouvrir <span class="lab-card__arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- LABO 3 : CONNECTIQUE INDUSTRIELLE (PLATINE DIN & GOULOTTES) -->
+          <div class="track-group" id="track-indus">
+            <div class="track-head">
+              <div class="track-head__left">
+                <span class="track-badge">Labo 3</span>
+                <h3 class="track-title">Connectique Industrielle (Platine DIN, Goulottes &amp; Borniers)</h3>
+              </div>
+              <span class="track-meta">3 TP · Commande &amp; Puissance 3~ · Borniers X21/X22 &amp; Potences</span>
+            </div>
+
+            <div class="labs-grid">
+              <a href="./labs/lab07/index.html" class="lab-card" id="card-lab07">
+                <div>
+                  <div class="lab-card__head">
+                    <span class="lab-card__index">TP 07</span>
+                    <span class="lab-card__status">Contacteur</span>
+                  </div>
+                  <h3 class="lab-card__title">Initiation · Contacteur &amp; Tempo</h3>
+                  <p class="lab-card__subtitle">Platine DIN &amp; goulottes : contacteur LC1D, auto-maintien, LED H1, tempo ON-DELAY &amp; Testeur &Omega;</p>
+                </div>
+                <div class="lab-card__footer">
+                  <span class="mono">labs/lab07</span>
+                  <span class="lab-card__cta">
+                    Ouvrir <span class="lab-card__arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+
+              <a href="./labs/lab08/index.html" class="lab-card" id="card-lab08">
+                <div>
+                  <div class="lab-card__head">
+                    <span class="lab-card__index">TP 08</span>
+                    <span class="lab-card__status">Moteur 3~</span>
+                  </div>
+                  <h3 class="lab-card__title">Moteur 2 sens de rotation (Audi S7)</h3>
+                  <p class="lab-card__subtitle">Inversion KM1/KM2, verrouillage 21-22, relais thermique F1, schéma de puissance 3~ &amp; borniers X22</p>
+                </div>
+                <div class="lab-card__footer">
+                  <span class="mono">labs/lab08</span>
+                  <span class="lab-card__cta">
+                    Ouvrir <span class="lab-card__arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+
+              <a href="./labs/lab09/index.html" class="lab-card" id="card-lab09">
+                <div>
+                  <div class="lab-card__head">
+                    <span class="lab-card__index">TP 09</span>
+                    <span class="lab-card__status">Y &rarr; &Delta;</span>
+                  </div>
+                  <h3 class="lab-card__title">Démarrage Étoile-Triangle (Caterpillar)</h3>
+                  <p class="lab-card__subtitle">Couplage Y &rarr; &Delta; (KM1/KM2/KM3), tempo KT1, mesure du courant d'appel &amp; schéma de puissance 3~</p>
+                </div>
+                <div class="lab-card__footer">
+                  <span class="mono">labs/lab09</span>
+                  <span class="lab-card__cta">
+                    Ouvrir <span class="lab-card__arrow" aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="ffa-banner" aria-labelledby="ffa-banner-title">
+          <div>
+            <p class="ffa-banner__eyebrow">Expérimentation ouverte</p>
+            <h2 class="ffa-banner__title" id="ffa-banner-title">Atelier Libre Multi-Bancs</h2>
+            <p class="ffa-banner__desc">
+              Accédez directement à l'un des bancs en mode libre (EREA 24 V, Pneumatique 6 bar,
+              Électropneumatique, Platine DC ou Platine Industrielle DIN) pour prototyper, sauvegarder
+              en JSON et exporter vos schémas.
+            </p>
+          </div>
+          <a href="./free-for-all/index.html" class="btn btn--primary" id="banner-cta-ffa">
+            Choisir un banc libre &rarr;
+          </a>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="app-footer__inner">
+          <span>LaboApp — Plateforme interactive de travaux pratiques</span>
+          <span class="mono">3 labos · 9 manipulations</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module">
+      import { initTopbar } from "./shared/js/nav.js";
+
+      initTopbar({ currentPage: "home" });
+    </script>
+  </body>
+</html>

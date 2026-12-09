@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="LaboApp — Atelier libre multi-bancs : accédez à n'importe quel moteur de simulation (EREA 24 V, Pneumatique 6 bar, Électropneumatique, Platine DC, Connectique industrielle)."
+    />
+    <title>Atelier Libre Multi-Bancs — LaboApp</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../shared/css/base.css" />
+    <link rel="stylesheet" href="../shared/css/shell.css" />
+    <link rel="stylesheet" href="../shared/css/instruments.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar__inner">
+          <div class="topbar__left">
+            <a href="../index.html" class="topbar__brand" id="nav-brand">
+              <span class="topbar__logo" aria-hidden="true">LA</span>
+              <span>LaboApp</span>
+            </a>
+            <span class="topbar__divider" aria-hidden="true"></span>
+            <span class="topbar__context" data-topbar-context>Atelier libre multi-bancs</span>
+          </div>
+
+          <nav class="topbar__nav" aria-label="Navigation atelier libre">
+            <a href="../index.html" class="topbar__link" data-nav-page="home" id="nav-home">
+              &larr; Catalogue
+            </a>
+            <a href="./index.html" class="topbar__link" data-nav-page="free-for-all" id="nav-ffa">
+              Atelier libre
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="app-main">
+        <section class="hero" aria-labelledby="ffa-title">
+          <div class="hero__content">
+            <p class="hero__eyebrow">Expérimentation libre</p>
+            <h1 class="hero__title" id="ffa-title">Atelier Libre Multi-Bancs</h1>
+          </div>
+          <div class="hero__actions">
+            <a href="../index.html" class="btn btn--secondary">&larr; Retour au catalogue</a>
+          </div>
+        </section>
+
+        <section aria-labelledby="hub-heading">
+          <div class="section-header">
+            <h2 class="section-header__title" id="hub-heading">Choisir un banc de simulation</h2>
+            <p class="section-header__meta mono">5 environnements prêts à câbler</p>
+          </div>
+
+          <div class="ffa-hub-grid">
+            <a href="../labs/lab01/index.html" class="ffa-hub-card">
+              <div>
+                <span class="ffa-hub-card__tag">Banc EREA · 24 V DC</span>
+                <h3 class="ffa-hub-card__title">Logique câblée électrique</h3>
+                <p class="ffa-hub-card__desc">
+                  Plaque de câblage, alimentation 24 V DC, relais 4 RT, poussoirs, arrêt d'urgence,
+                  voyants et moteur avec extraction automatique des équations booléennes et schéma en direct.
+                </p>
+              </div>
+              <div class="ffa-hub-card__foot">
+                <span>Schéma développé · Équations</span>
+                <span>Lancer &rarr;</span>
+              </div>
+            </a>
+
+            <a href="../labs/lab02/index.html" class="ffa-hub-card">
+              <div>
+                <span class="ffa-hub-card__tag">Banc EREA · Air 6 bar</span>
+                <h3 class="ffa-hub-card__title">Pneumatique pure</h3>
+                <p class="ffa-hub-card__desc">
+                  Source unique 6 bar, raccords en T, nourrice 4 voies, distributeurs 3/2 et 5/2,
+                  galets fin de course a0/a1, cellules ET/OU et vérins simple/double effet.
+                </p>
+              </div>
+              <div class="ffa-hub-card__foot">
+                <span>Schéma pneumatique · Flux d'air</span>
+                <span>Lancer &rarr;</span>
+              </div>
+            </a>
+
+            <a href="../labs/lab03/index.html" class="ffa-hub-card">
+              <div>
+                <span class="ffa-hub-card__tag">Banc Mixte · 24 V + 6 bar</span>
+                <h3 class="ffa-hub-card__title">Électropneumatique complet</h3>
+                <p class="ffa-hub-card__desc">
+                  Combine toute la bibliothèque électrique 24 V DC (relais, capteurs, boutons) et les
+                  électrovannes 5/2 &amp; 3/2 pilotant des vérins pneumatiques sous 6 bar.
+                </p>
+              </div>
+              <div class="ffa-hub-card__foot">
+                <span>19 composants · Double énergie</span>
+                <span>Lancer &rarr;</span>
+              </div>
+            </a>
+
+            <a href="../labs/lab06/index.html" class="ffa-hub-card">
+              <div>
+                <span class="ffa-hub-card__tag">Platine 120 points · DC</span>
+                <h3 class="ffa-hub-card__title">Électronique DC &amp; Oscilloscope</h3>
+                <p class="ffa-hub-card__desc">
+                  Platine 120 douilles, alimentation DC réglable, composants 3D enfichables, cordons
+                  banane 4 mm et oscilloscope numérique MP720781 à curseurs T1/T2 &amp; U1/U2.
+                </p>
+              </div>
+              <div class="ffa-hub-card__foot">
+                <span>Schéma en direct · DSO-200</span>
+                <span>Lancer &rarr;</span>
+              </div>
+            </a>
+
+            <a href="../labs/lab09/index.html" class="ffa-hub-card">
+              <div>
+                <span class="ffa-hub-card__tag">Platine Industrielle · DIN</span>
+                <h3 class="ffa-hub-card__title">Armoire DIN, Goulottes &amp; Moteur 3~</h3>
+                <p class="ffa-hub-card__desc">
+                  Catalogue complet d'appareillage (Hager Q0/Q1, contacteurs LC1D, tempo ON-DELAY,
+                  relais thermique F1, boîtier Poste 2, Testeur &Omega;, schéma de commande et puissance 3~).
+                </p>
+              </div>
+              <div class="ffa-hub-card__foot">
+                <span>Goulottes · Puissance 3~ · Potences</span>
+                <span>Lancer &rarr;</span>
+              </div>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <div class="app-footer__inner">
+          <span>LaboApp — Atelier libre multi-bancs</span>
+          <span class="mono">Export SVG / PDF &amp; JSON</span>
+        </div>
+      </footer>
+    </div>
+
+    <script type="module">
+      import { initTopbar } from "../shared/js/nav.js";
+
+      initTopbar({ currentPage: "free-for-all" });
+    </script>
+  </body>
+</html>

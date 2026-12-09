@@ -1,0 +1,258 @@
+/* shared/css/indus-workbench.css — Thème unifié LaboApp pour Labos 07, 08, 09 — Connectique industrielle : platine vide avec goulottes à peignes, rails DIN, — borniers X21/X22/X23, boîtier Poste 2 et câbles à angles modifiables. */
+
+@import url("./erea-workbench.css");
+
+/* Barre d'outils flottante de sélection d'un câble (modification des angles) */
+.indus-wire-bar {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: rgba(250, 249, 246, 0.96);
+  border: 1px solid #cfc9bc;
+  border-radius: 10px;
+  padding: 4px 8px;
+  box-shadow: 0 8px 22px -6px rgba(24, 23, 21, 0.18);
+}
+
+.indus-wire-bar[hidden] {
+  display: none;
+}
+
+.indus-wire-bar__tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  border: 1px solid var(--color-accent-border);
+  padding: 2px 7px;
+  border-radius: 99px;
+  white-space: nowrap;
+}
+
+.indus-wire-bar button {
+  height: 26px;
+  padding: 0 0.5rem;
+  border-radius: 7px;
+  border: 1px solid #d6d1c6;
+  background-color: #ffffff;
+  color: var(--color-text-secondary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 120ms ease;
+}
+
+.indus-wire-bar button:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.indus-wire-bar button.is-active {
+  background-color: var(--color-ink);
+  border-color: var(--color-ink);
+  color: #faf9f6;
+}
+
+.indus-wire-bar button.is-danger:hover {
+  border-color: var(--color-danger-border);
+  background-color: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+/* Badge testeur de continuité (Multimètre Ω hors tension) */
+.indus-meter-bar {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #1b1a17;
+  color: #faf9f6;
+  border: 1px solid #3c3a35;
+  border-radius: 10px;
+  padding: 6px 12px;
+  box-shadow: 0 10px 24px -6px rgba(24, 23, 21, 0.35);
+  font-size: 0.72rem;
+}
+
+.indus-meter-bar[hidden] {
+  display: none;
+}
+
+.indus-meter-lcd {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 6px;
+  background-color: #d7e4d3;
+  color: #143628;
+  min-width: 120px;
+  text-align: center;
+}
+
+.indus-meter-lcd.is-short {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Câbles orthogonaux dans goulotte + sélection + poignées d'angle */
+.indus-wire-group {
+  cursor: pointer;
+}
+
+.indus-wire-group .wire-outline {
+  stroke: #1b1a17;
+  stroke-width: 4.8px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+
+.indus-wire-group .wire-path {
+  fill: none;
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  transition: stroke-width 120ms ease, filter 120ms ease;
+}
+
+.indus-wire-group .wire-gloss {
+  fill: none;
+  stroke: #ffffff;
+  stroke-opacity: 0.3;
+  stroke-width: 0.95px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.indus-wire-group .wire-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 13px;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: stroke;
+}
+
+.indus-wire-group:hover .wire-path {
+  stroke-width: 4.4px;
+  filter: brightness(1.12);
+}
+
+.indus-wire-group.is-selected .wire-outline {
+  stroke: #0f6b5e;
+  stroke-width: 6.6px;
+  opacity: 0.85;
+}
+
+.indus-wire-group.is-selected .wire-path {
+  stroke-width: 3.6px;
+}
+
+/* Poignées d'angle (sommets déplaçables) & poignées milieu (+ ajouter coude) */
+.wire-handle-pt {
+  fill: #ffffff;
+  stroke: #0f6b5e;
+  stroke-width: 2.2px;
+  cursor: move;
+  transition: r 100ms ease, fill 100ms ease;
+}
+
+.wire-handle-pt:hover {
+  fill: #eaf4f2;
+  stroke: #0b4f45;
+}
+
+.wire-handle-mid {
+  fill: #0f6b5e;
+  stroke: #ffffff;
+  stroke-width: 1.5px;
+  cursor: copy;
+  opacity: 0.82;
+  transition: opacity 100ms ease;
+}
+
+.wire-handle-mid:hover {
+  opacity: 1;
+}
+
+/* Boutons internes cliquables sur composants (TEST/RESET relais thermique, +/- tempo) */
+.comp-action-btn {
+  cursor: pointer;
+}
+
+.comp-action-btn:hover rect,
+.comp-action-btn:hover circle {
+  filter: brightness(1.1);
+}
+
+/* Bornes vis industrielles (un peu plus compactes pour tenir sur les contacteurs/borniers) */
+.indus-term .term-outer {
+  fill: #f8fafc;
+  stroke: #1b1a17;
+  stroke-width: 1.5px;
+}
+
+.indus-term .term-inner {
+  fill: #475569;
+}
+
+.indus-term:hover .term-outer {
+  stroke: #0f6b5e;
+  stroke-width: 2.6px;
+}
+
+.indus-term.is-pending .term-outer {
+  stroke: #0f6b5e;
+  stroke-width: 3px;
+  fill: #d8ece8;
+}
+
+.indus-term.is-probe-a .term-outer {
+  stroke: #dc2626;
+  stroke-width: 3px;
+  fill: #fee2e2;
+}
+
+.indus-term.is-probe-b .term-outer {
+  stroke: #1b1a17;
+  stroke-width: 3px;
+  fill: #e2e8f0;
+}
+
+.indus-tl {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  fill: #1b1a17;
+  pointer-events: none;
+}
+
+/* Tableau des références croisées / borniers */
+.indus-xref-list {
+  padding: 0.52rem 0.78rem;
+  background-color: #fcfbf8;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  line-height: 1.5;
+  color: var(--color-text);
+  max-height: 118px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.indus-xref-list .xref-accent {
+  color: var(--color-accent);
+  font-weight: 700;
+}

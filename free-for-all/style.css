@@ -1,0 +1,141 @@
+/* free-for-all/style.css — Atelier libre épuré (palette chaude + paillasse) */
+
+.ffa-layout {
+  flex: 1 1 auto;
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  min-height: calc(100vh - var(--topbar-height));
+}
+
+/* Palette latérale intégrée dans le ton papier */
+.ffa-palette {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+  border-right: 1px solid var(--color-border);
+}
+
+.ffa-palette__header {
+  padding: var(--space-6) var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.ffa-palette__title {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  margin-bottom: var(--space-1);
+}
+
+.ffa-palette__subtitle {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.ffa-palette__body {
+  flex: 1 1 auto;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  overflow-y: auto;
+}
+
+.ffa-group__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-2);
+}
+
+.ffa-group__slot {
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ffa-group__slot:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-secondary);
+}
+
+.ffa-palette__footer {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: var(--text-xs);
+}
+
+/* Zone de travail ouverte */
+.ffa-workspace {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  min-width: 0;
+}
+
+.ffa-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0.75rem var(--space-6);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-subtle);
+  flex-wrap: wrap;
+}
+
+.ffa-toolbar__info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.ffa-toolbar__status {
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+}
+
+.ffa-toolbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ffa-canvas-area {
+  position: relative;
+  flex: 1 1 auto;
+  background-color: var(--color-surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-10);
+  min-height: 440px;
+}
+
+.ffa-empty-state {
+  max-width: 430px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .ffa-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ffa-palette {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .ffa-canvas-area {
+    min-height: 360px;
+    padding: var(--space-6);
+  }
+}

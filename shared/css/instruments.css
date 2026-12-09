@@ -1,0 +1,313 @@
+/* instruments.css — Instruments communs inspirés du design industriel (Braun/Rams) — (panneaux, afficheurs, bornes, jauges, graphes et contrôles tactiles) */
+
+.instrument-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.instrument-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.instrument-panel__title {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.instrument-panel__meta {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+}
+
+/* Afficheurs numériques */
+.instrument-display {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-inset);
+}
+
+.instrument-display__label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+.instrument-display__readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.instrument-display__value {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+.instrument-display__unit {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.instrument-display--compact {
+  padding: var(--space-2) var(--space-3);
+}
+
+.instrument-display--compact .instrument-display__value {
+  font-size: var(--text-lg);
+}
+
+/* Bornes de connexion */
+.terminal-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.terminal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.35rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.terminal:hover {
+  border-color: var(--color-border-hover);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.terminal.is-connected {
+  border-color: var(--color-accent);
+  color: var(--color-accent-active);
+  box-shadow: 0 0 0 3px var(--color-accent-ring);
+}
+
+.terminal__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2.5px solid var(--color-ground);
+  background-color: var(--color-surface);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.terminal:hover .terminal__dot {
+  transform: scale(1.08);
+}
+
+.terminal--positive .terminal__dot {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-soft);
+}
+
+.terminal--negative .terminal__dot {
+  border-color: var(--color-text);
+  background-color: var(--color-surface-subtle);
+}
+
+.terminal--signal .terminal__dot {
+  border-color: var(--color-signal);
+  background-color: var(--color-signal-soft);
+}
+
+.terminal--ground .terminal__dot {
+  border-color: var(--color-success);
+  background-color: var(--color-success-soft);
+}
+
+/* Jauges linéaires */
+.instrument-gauge {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.instrument-gauge__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+.instrument-gauge__label {
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.instrument-gauge__value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.instrument-gauge__track {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-recessed);
+  overflow: hidden;
+}
+
+.instrument-gauge__fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-accent);
+  border-radius: var(--radius-full);
+  transition: width var(--transition-fast);
+}
+
+.instrument-gauge--success .instrument-gauge__fill {
+  background-color: var(--color-success);
+}
+
+.instrument-gauge--warning .instrument-gauge__fill {
+  background-color: var(--color-warning);
+}
+
+.instrument-gauge--danger .instrument-gauge__fill {
+  background-color: var(--color-danger);
+}
+
+.instrument-gauge__scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+}
+
+/* Graphes / oscilloscopes */
+.instrument-graph {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.instrument-graph__viewport {
+  position: relative;
+  width: 100%;
+  min-height: 190px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.instrument-graph__canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.instrument-graph__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  color: var(--color-text-muted);
+}
+
+/* Contrôles d'instruments (curseurs précis) */
+.instrument-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.instrument-control__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.instrument-control input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-surface-recessed);
+  cursor: pointer;
+}
+
+.instrument-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  border: 2px solid var(--color-surface);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.instrument-control input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  background-color: var(--color-accent);
+}
+
+.instrument-control input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--color-ink);
+  border: 2px solid var(--color-surface);
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.instrument-control input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.12);
+  background-color: var(--color-accent);
+}
