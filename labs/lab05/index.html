@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Laboratoire 05 — Groupement de résistances (R1 = 100 Ω, R2 = 330 Ω, R3 = 1 kΩ) sur platine 120 points : mesure directe à l'ohmmètre et méthode voltampèremétrique."
+    />
+    <title>Labo 05 · Groupement de résistances — LaboApp</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23faf9f6'%3ELA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/shell.css" />
+    <link rel="stylesheet" href="../../shared/css/instruments.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="lab-dc-body">
+    <div class="lab-dc-app">
+      <!-- BARRE SUPÉRIEURE ÉPURÉE -->
+      <header class="bench-topbar">
+        <div class="bench-topbar__left">
+          <a href="../../index.html" class="topbar__brand" id="nav-brand">
+            <span class="topbar__logo" aria-hidden="true">LA</span>
+            <span>LaboApp</span>
+          </a>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <span class="lab-badge">LAB 05</span>
+          <h1 class="bench-topbar__title">Platine · Groupement de résistances</h1>
+        </div>
+
+        <div class="bench-topbar__center">
+          <div class="bench-status" id="bench-status-pill" aria-live="polite" hidden>
+            <span class="bench-status__dot" id="bench-status-dot"></span>
+            <span id="bench-status-text"></span>
+          </div>
+        </div>
+
+        <div class="bench-topbar__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-wires">
+            Retirer fils/jumpers
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-board">
+            Vider le plan
+          </button>
+        </div>
+      </header>
+
+      <!-- STUDIO PLEIN ÉCRAN : PALETTE LATÉRALE + PLAN DE TRAVAIL VIRTUEL -->
+      <div class="studio-layout">
+        <aside class="sidebar-palette" aria-label="Résistances et appareils du Labo 05">
+          <div class="sidebar-palette__head">
+            <span class="mono sidebar-palette__title">COMPOSANTS &amp; APPAREILS</span>
+            <span class="sidebar-palette__sub">Glisser ou cliquer pour poser</span>
+          </div>
+
+          <div class="sidebar-palette__groups">
+            <div class="pal-group">
+              <span class="pal-group__label mono">Liaisons</span>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="jumper" id="palette-jumper">
+                <span class="pal-thumb" data-asset-icon="jumper" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Jumper / Cavalier</strong>
+                  <span class="mono">Pont entre 2 points</span>
+                </span>
+                <span class="pal-card__badge mono">&infin;</span>
+              </div>
+            </div>
+
+            <div class="pal-group">
+              <span class="pal-group__label mono">Résistances</span>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="r1" id="palette-r1">
+                <span class="pal-thumb" data-asset-icon="r1" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Résistance R<sub>1</sub></strong>
+                  <span class="pal-inline-val mono">
+                    <input type="number" id="input-r1" class="pal-num mono" min="0.01" max="100000" step="any" value="100" aria-label="Valeur R1" />
+                    <select id="unit-r1" class="pal-unit-select mono" aria-label="Unité de R1">
+                      <option value="ohm" selected>&Omega;</option>
+                      <option value="kohm">k&Omega;</option>
+                    </select>
+                  </span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="r1">+</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="r2" id="palette-r2">
+                <span class="pal-thumb" data-asset-icon="r2" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Résistance R<sub>2</sub></strong>
+                  <span class="pal-inline-val mono">
+                    <input type="number" id="input-r2" class="pal-num mono" min="0.01" max="100000" step="any" value="330" aria-label="Valeur R2" />
+                    <select id="unit-r2" class="pal-unit-select mono" aria-label="Unité de R2">
+                      <option value="ohm" selected>&Omega;</option>
+                      <option value="kohm">k&Omega;</option>
+                    </select>
+                  </span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="r2">+</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="r3" id="palette-r3">
+                <span class="pal-thumb" data-asset-icon="r3" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Résistance R<sub>3</sub></strong>
+                  <span class="pal-inline-val mono">
+                    <input type="number" id="input-r3" class="pal-num mono" min="0.01" max="100000" step="any" value="1" aria-label="Valeur R3" />
+                    <select id="unit-r3" class="pal-unit-select mono" aria-label="Unité de R3">
+                      <option value="ohm">&Omega;</option>
+                      <option value="kohm" selected>k&Omega;</option>
+                    </select>
+                  </span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="r3">+</span>
+              </div>
+            </div>
+
+            <div class="pal-group">
+              <span class="pal-group__label mono">Source &amp; Multimètres</span>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="psu" id="palette-psu">
+                <span class="pal-thumb" data-asset-icon="psu" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Alimentation DC</strong>
+                  <span class="mono">10 V · ON/OFF</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="psu">+</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="dmm1" id="palette-dmm1">
+                <span class="pal-thumb" data-asset-icon="dmm1" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Multimètre 1</strong>
+                  <span class="mono">A / V / &Omega;</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="dmm1">+</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="dmm2" id="palette-dmm2">
+                <span class="pal-thumb" data-asset-icon="dmm2" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Multimètre 2</strong>
+                  <span class="mono">V / A / &Omega;</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="dmm2">+</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="dmm3" id="palette-dmm3">
+                <span class="pal-thumb" data-asset-icon="dmm3" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Multimètre 3 (volant)</strong>
+                  <span class="mono">V / &Omega; / A</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="dmm3">+</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-tips">
+            <p><strong>Libre :</strong> glisser sur la platine ou hors platine · <strong>R / Ctrl+R</strong> : pivoter.</p>
+            <p><strong>Cordons :</strong> clic gauche pour couper · clic droit (ou glisser) pour faire des angles 90°.</p>
+            <p><strong>Ohmmètre (&Omega;) :</strong> couper l'alimentation (OFF) ou débrancher la source.</p>
+          </div>
+        </aside>
+
+        <!-- PLAN DE TRAVAIL VIRTUEL -->
+        <main class="virtual-bench" id="workbench" aria-label="Plan de travail virtuel Labo 05">
+          <div class="bench-canvas-layer" id="platine-modules-layer">
+            <svg class="wires-layer" id="wires-svg" aria-hidden="true">
+              <g id="wires-shadow-group"></g>
+              <g id="wires-group"></g>
+              <path id="wire-preview" class="wire-preview" d="" hidden></path>
+            </svg>
+
+            <!-- PLATINE 120 POINTS -->
+            <section class="ln-panel" id="ln-panel" aria-label="Platine de montage 120 points">
+              <div class="ln-grid-surface" id="elo-grid-surface">
+                <div class="ln-bus-bar ln-bus-bar--red1" aria-hidden="true"></div>
+                <div class="ln-bus-bar ln-bus-bar--red2" aria-hidden="true"></div>
+                <div class="ln-bus-bar ln-bus-bar--blue" aria-hidden="true"></div>
+
+                <div class="elo-slots-layer" id="elo-slots-layer"></div>
+                <div class="elo-snap-preview" id="elo-snap-preview" hidden></div>
+                <div class="elo-nodes-layer" id="elo-nodes-layer"></div>
+                <div class="elo-jumpers-layer" id="elo-jumpers-layer"></div>
+                <div class="elo-plugins-layer" id="elo-plugins-layer"></div>
+              </div>
+
+              <div class="ln-nameplate" id="ln-panel-handle" title="Glisser pour déplacer la platine">
+                <div class="ln-logo">PLATINE</div>
+                <div class="ln-spec"><span>120 POINTS · DOUILLES 2/4 mm</span></div>
+                <div class="ln-code"><span class="mono">1 — 120</span></div>
+              </div>
+            </section>
+
+            <!-- SCHÉMA ÉQUIVALENT EN DIRECT SOUS LA PLATINE -->
+            <section class="live-schematic-card" id="live-schematic-card" aria-label="Diagramme schématique en direct">
+              <div class="live-schematic__head">
+                <span class="live-schematic__title mono">SCHÉMA EN DIRECT</span>
+                <span class="live-schematic__status mono" id="live-schematic-status">En attente de composants</span>
+              </div>
+              <svg class="live-schematic__svg" id="live-schematic-svg" viewBox="0 0 476 164" aria-hidden="true"></svg>
+            </section>
+
+            <!-- Composants et jumpers posés librement hors platine -->
+            <div class="bench-free-layer" id="bench-free-layer"></div>
+
+            <!-- Alimentation DC-300 -->
+            <article class="hw-device hw-psu" id="mod-psu" data-module="psu" hidden></article>
+
+            <!-- Multimètres -->
+            <article class="hw-device hw-dmm" id="mod-dmm1" data-module="dmm1" hidden></article>
+            <article class="hw-device hw-dmm" id="mod-dmm2" data-module="dmm2" hidden></article>
+            <article class="hw-device hw-dmm hw-dmm--alt" id="mod-dmm3" data-module="dmm3" hidden></article>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="drag-ghost" id="drag-ghost" hidden aria-hidden="true"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Laboratoire 09 — Connectique industrielle TP 3 : démarrage Étoile-Triangle (KM1 ligne, KM2 étoile, KM3 triangle, temporisation KT1, relais thermique F1) sur platine à goulottes."
+    />
+    <title>Labo 09 · Démarrage Étoile-Triangle (TP 3) — LaboApp</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/shell.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="erea-body">
+    <div class="erea-app">
+      <header class="erea-topbar">
+        <div class="erea-topbar__left">
+          <a href="../../index.html" class="topbar__brand" id="nav-brand">
+            <span class="topbar__logo" aria-hidden="true">LA</span>
+            <span>LaboApp</span>
+          </a>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <span class="erea-lab-badge">LAB 09</span>
+          <h1 class="erea-topbar__title">Connectique · TP 3 (Étoile-Triangle)</h1>
+
+          <button type="button" class="erea-btn" id="hdr-toggle-left" title="Réduire / Ouvrir la palette">
+            <span id="hdr-left-ico">&#9664;</span>
+            <span>Matériel</span>
+          </button>
+        </div>
+
+        <div class="erea-topbar__center">
+          <div class="erea-swatches" title="Couleur du fil 1 mm² (s'applique aussi au fil sélectionné)">
+            <span class="erea-swatches__lbl">1 mm²</span>
+            <button type="button" class="swatch active" data-col="#d92626" style="background:#d92626" title="Rouge (AC / Phase)"></button>
+            <button type="button" class="swatch" data-col="#2563eb" style="background:#2563eb" title="Bleu (DC / Neutre)"></button>
+            <button type="button" class="swatch" data-col="#1b1a17" style="background:#1b1a17" title="Noir (Commande)"></button>
+            <button type="button" class="swatch" data-col="#ea580c" style="background:#ea580c" title="Orange (Étoile)"></button>
+            <button type="button" class="swatch" data-col="#7c3aed" style="background:#7c3aed" title="Violet (Triangle / Tempo)"></button>
+            <button type="button" class="swatch" data-col="#16a34a" style="background:#16a34a" title="Vert/Jaune (PE)"></button>
+          </div>
+
+          <button type="button" class="erea-btn" id="meter-toggle" title="Tester continuité et résistance hors tension">
+            Testeur &Omega;
+          </button>
+
+          <button type="button" class="erea-power-btn" id="pw">
+            <span class="erea-power-led"></span>
+            <span id="pw-txt">Hors tension</span>
+          </button>
+        </div>
+
+        <div class="erea-topbar__right">
+          <label class="erea-check-pill" title="Animer les conducteurs sous tension">
+            <input type="checkbox" id="flux" checked />
+            <span>Flux</span>
+          </label>
+          <button type="button" class="erea-btn" id="clr-wires">Décâbler</button>
+          <button type="button" class="erea-btn erea-btn--danger" id="clr-all">Réinit.</button>
+          <button type="button" class="erea-btn" id="hdr-toggle-right" title="Réduire / Ouvrir le schéma">
+            <span>Schéma</span>
+            <span id="hdr-right-ico">&#9654;</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="erea-toast" id="msg-bar" role="alert" hidden>
+        <span id="msg-txt"></span>
+        <button type="button" class="erea-toast__close" id="msg-close" aria-label="Fermer">&times;</button>
+      </div>
+
+      <main class="erea-main">
+        <div class="erea-collapsed-tab" id="left-collapsed-tab" hidden>
+          <span class="erea-collapsed-tab__ico">&#9654;</span>
+          <span class="erea-collapsed-tab__txt">Matériel</span>
+        </div>
+
+        <aside class="erea-palette" id="pal" aria-label="Matériel industriel">
+          <div class="erea-palette__head">
+            <div class="erea-palette__head-row">
+              <span class="erea-palette__title mono">MATÉRIEL INDUSTRIEL</span>
+              <button type="button" class="erea-mini-btn" id="btn-collapse-left">&lsaquo; Réduire</button>
+            </div>
+            <div class="erea-cats" id="pal-cats"></div>
+          </div>
+
+          <div class="erea-palette__grid" id="pl"></div>
+
+          <div class="erea-palette__tips">
+            <div>&bull; <b>Goulottes</b> : routage auto orthogonal par les peignes</div>
+            <div>&bull; <b>Câble</b> : clic gauche couper · clic droit (glisser) faire des angles</div>
+            <div>&bull; <b>Séquence Y &rarr; &Delta;</b> : KM1 (ligne), KM2 (Y), KM3 (&Delta;) + KT1</div>
+            <div>&bull; <b>Verrouillage</b> : 21-22 entre KM2 et KM3 · F1 sur 95-96</div>
+            <div>&bull; <b>R / Ctrl+R</b> : pivoter · <b>Clic droit composant</b> : supprimer</div>
+          </div>
+        </aside>
+
+        <div class="erea-canvas-wrap" id="canvas-wrap">
+          <div class="indus-meter-bar" id="meter-bar" hidden>
+            <span class="mono" style="font-weight:700;color:#6ee7b7">TESTEUR &Omega;</span>
+            <span id="meter-info">Pointe 1 : cliquez une borne</span>
+            <span class="indus-meter-lcd" id="meter-lcd">&mdash; &Omega;</span>
+            <button type="button" class="erea-mini-btn" id="meter-reset">RAZ</button>
+          </div>
+
+          <div class="indus-wire-bar" id="wire-bar" hidden>
+            <span class="indus-wire-bar__tag" id="wire-bar-tag">Fil</span>
+            <button type="button" id="wire-snap-btn" class="is-active" title="Basculer entre aimantation 90° et angles libres">Snap 90° : ON</button>
+            <button type="button" id="wire-add-bend-btn" title="Ajouter un coude modifiable">+ Coude</button>
+            <button type="button" id="wire-duct-btn" title="Repasser proprement par la goulotte">&#8634; Goulotte</button>
+            <button type="button" id="wire-del-btn" class="is-danger" title="Supprimer ce câble">&times; Fil</button>
+          </div>
+
+          <div class="erea-zoom-bar">
+            <button type="button" id="z-out" title="Dézoomer">&minus;</button>
+            <span class="mono" id="z-lbl">100%</span>
+            <button type="button" id="z-in" title="Zoomer">+</button>
+            <button type="button" id="z-fit" title="Échelle 1:1">1:1</button>
+          </div>
+
+          <svg id="sv" viewBox="0 0 1180 740" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <filter id="dropShadow" x="-6%" y="-6%" width="114%" height="114%">
+                <feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000000" flood-opacity="0.14" />
+              </filter>
+              <filter id="lampGlow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="6" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <g id="viewport">
+              <g id="bl"></g>
+              <g id="cl"></g>
+              <g id="wl"></g>
+              <g id="hl"></g>
+            </g>
+          </svg>
+        </div>
+
+        <div class="splitter-handle" id="right-splitter" title="Glisser pour redimensionner"></div>
+
+        <aside class="erea-right-panel" id="right-panel" aria-label="Schéma de commande en direct">
+          <div class="erea-right-head">
+            <div class="erea-right-head__left">
+              <span class="erea-right-head__title">Schéma de commande</span>
+              <span class="erea-wire-badge mono" id="wire-count">0 fil</span>
+            </div>
+            <div class="erea-right-head__left">
+              <button type="button" class="erea-mini-btn" id="btn-5050-right">50/50</button>
+              <button type="button" class="erea-mini-btn" id="btn-collapse-right">Réduire &rsaquo;</button>
+            </div>
+          </div>
+
+          <div class="erea-section erea-section--grow">
+            <div class="erea-section__hdr">
+              <span>1. Schéma développé</span>
+              <span class="erea-section__sub mono">Bornes &amp; Potences</span>
+            </div>
+            <div class="erea-folio-wrap">
+              <svg id="folio-svg" viewBox="0 0 460 342" preserveAspectRatio="xMidYMin meet"></svg>
+            </div>
+          </div>
+
+          <div class="erea-section">
+            <div class="erea-section__hdr">
+              <span>2. Références croisées &amp; Borniers</span>
+              <span class="erea-section__sub mono">X21 / X22</span>
+            </div>
+            <div class="indus-xref-list" id="eq-readonly"></div>
+          </div>
+
+          <div class="erea-section">
+            <div class="erea-section__hdr">
+              <span>3. Diagnostic</span>
+              <span class="erea-section__sub mono" id="power-status-mini">HORS TENSION</span>
+            </div>
+            <div class="erea-diag-body" id="log"></div>
+          </div>
+        </aside>
+
+        <div class="erea-collapsed-tab erea-collapsed-tab--right" id="right-collapsed-tab" hidden>
+          <span class="erea-collapsed-tab__ico">&#9664;</span>
+          <span class="erea-collapsed-tab__txt">Schéma</span>
+        </div>
+      </main>
+    </div>
+
+    <div class="erea-modal-backdrop" id="rename-modal" hidden>
+      <div class="erea-modal">
+        <h4>Renommer le composant</h4>
+        <div>
+          <label for="rename-inp">Repère (ex : KM1, KM2, KM3, KT1, F1) :</label>
+          <input type="text" id="rename-inp" />
+        </div>
+        <div class="erea-modal__actions">
+          <button type="button" class="erea-btn" id="rename-cancel">Annuler</button>
+          <button type="button" class="erea-btn erea-btn--active" id="rename-ok">Appliquer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gh" aria-hidden="true"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

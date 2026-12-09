@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Laboratoire 04 — Résistance interne d'une pile 9 V et rendement d'une ligne de distribution en nichrome (NiCr) avec lampe à incandescence."
+    />
+    <title>Labo 04 · Pile &amp; Ligne — LaboApp</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23faf9f6'%3ELA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/shell.css" />
+    <link rel="stylesheet" href="../../shared/css/instruments.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="lab-dc-body">
+    <div class="lab-dc-app">
+      <!-- BARRE SUPÉRIEURE ÉPURÉE -->
+      <header class="bench-topbar">
+        <div class="bench-topbar__left">
+          <a href="../../index.html" class="topbar__brand" id="nav-brand">
+            <span class="topbar__logo" aria-hidden="true">LA</span>
+            <span>LaboApp</span>
+          </a>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <span class="lab-badge">LAB 04</span>
+          <h1 class="bench-topbar__title">Platine · Pile &amp; Ligne</h1>
+        </div>
+
+        <div class="bench-topbar__center">
+          <div class="bench-status" id="bench-status-pill" aria-live="polite" hidden>
+            <span class="bench-status__dot" id="bench-status-dot"></span>
+            <span id="bench-status-text"></span>
+          </div>
+        </div>
+
+        <div class="bench-topbar__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-wires">
+            Retirer fils/jumpers
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-board">
+            Vider le plan
+          </button>
+        </div>
+      </header>
+
+      <!-- STUDIO PLEIN ÉCRAN : PALETTE LATÉRALE + PLAN DE TRAVAIL VIRTUEL -->
+      <div class="studio-layout">
+        <aside class="sidebar-palette" aria-label="Composants et appareils du Labo 04">
+          <div class="sidebar-palette__head">
+            <span class="mono sidebar-palette__title">COMPOSANTS &amp; APPAREILS</span>
+            <span class="sidebar-palette__sub">Glisser ou cliquer pour poser</span>
+          </div>
+
+          <div class="sidebar-palette__groups">
+            <div class="pal-group">
+              <span class="pal-group__label mono">Liaisons &amp; Commande</span>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="jumper" id="palette-jumper">
+                <span class="pal-thumb" data-asset-icon="jumper" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Jumper / Cavalier</strong>
+                  <span class="mono">Pont entre 2 points</span>
+                </span>
+                <span class="pal-card__badge mono">&infin;</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="switch" id="palette-switch">
+                <span class="pal-thumb" data-asset-icon="switch" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Interrupteur (rail)</strong>
+                  <span class="mono">Ouvert / Fermé</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="switch">+</span>
+              </div>
+            </div>
+
+            <div class="pal-group">
+              <span class="pal-group__label mono">Pile 9 V &amp; Charge</span>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="battery" id="palette-battery">
+                <span class="pal-thumb" data-asset-icon="battery" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Pile 9 V</strong>
+                  <span class="mono">6LR61 · + / &minus;</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="battery">+</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="decade" id="palette-decade">
+                <span class="pal-thumb" data-asset-icon="decade" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Boîte à décades</strong>
+                  <span class="mono">R<sub>charge</sub> · 1–9999 &Omega;</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="decade">+</span>
+              </div>
+            </div>
+
+            <div class="pal-group">
+              <span class="pal-group__label mono">Ligne de distribution</span>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="lineboard" id="palette-lineboard">
+                <span class="pal-thumb" data-asset-icon="lineboard" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Ligne NiCr &amp; Lampe</strong>
+                  <span class="mono">2&times;50 cm · 0,5675 mm&sup2;</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="lineboard">+</span>
+              </div>
+            </div>
+
+            <div class="pal-group">
+              <span class="pal-group__label mono">Source &amp; Multimètres</span>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="psu" id="palette-psu">
+                <span class="pal-thumb" data-asset-icon="psu" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Alimentation DC</strong>
+                  <span class="mono">0–12 V · ON/OFF</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="psu">+</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="dmm1" id="palette-dmm1">
+                <span class="pal-thumb" data-asset-icon="dmm1" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Multimètre 1</strong>
+                  <span class="mono">V / A / &Omega;</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="dmm1">+</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="dmm2" id="palette-dmm2">
+                <span class="pal-thumb" data-asset-icon="dmm2" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Multimètre 2</strong>
+                  <span class="mono">V / A / &Omega;</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="dmm2">+</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="dmm3" id="palette-dmm3">
+                <span class="pal-thumb" data-asset-icon="dmm3" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Multimètre 3</strong>
+                  <span class="mono">V / A / &Omega;</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="dmm3">+</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-tips">
+            <p><strong>Libre :</strong> glisser sur la platine ou hors platine · <strong>R / Ctrl+R</strong> : pivoter.</p>
+            <p><strong>Cordons :</strong> clic gauche pour couper · clic droit (ou glisser) pour faire des angles 90°.</p>
+          </div>
+        </aside>
+
+        <!-- PLAN DE TRAVAIL VIRTUEL -->
+        <main class="virtual-bench" id="workbench" aria-label="Plan de travail virtuel Labo 04">
+          <div class="bench-canvas-layer" id="platine-modules-layer">
+            <svg class="wires-layer" id="wires-svg" aria-hidden="true">
+              <g id="wires-shadow-group"></g>
+              <g id="wires-group"></g>
+              <path id="wire-preview" class="wire-preview" d="" hidden></path>
+            </svg>
+
+            <!-- PLATINE 120 POINTS -->
+            <section class="ln-panel" id="ln-panel" aria-label="Platine de montage 120 points">
+              <div class="ln-grid-surface" id="elo-grid-surface">
+                <div class="ln-bus-bar ln-bus-bar--red1" aria-hidden="true"></div>
+                <div class="ln-bus-bar ln-bus-bar--red2" aria-hidden="true"></div>
+                <div class="ln-bus-bar ln-bus-bar--blue" aria-hidden="true"></div>
+
+                <div class="elo-slots-layer" id="elo-slots-layer"></div>
+                <div class="elo-snap-preview" id="elo-snap-preview" hidden></div>
+                <div class="elo-nodes-layer" id="elo-nodes-layer"></div>
+                <div class="elo-jumpers-layer" id="elo-jumpers-layer"></div>
+                <div class="elo-plugins-layer" id="elo-plugins-layer"></div>
+              </div>
+
+              <div class="ln-nameplate" id="ln-panel-handle" title="Glisser pour déplacer la platine">
+                <div class="ln-logo">PLATINE</div>
+                <div class="ln-spec"><span>120 POINTS · DOUILLES 2/4 mm</span></div>
+                <div class="ln-code"><span class="mono">1 — 120</span></div>
+              </div>
+            </section>
+
+            <!-- SCHÉMA ÉQUIVALENT EN DIRECT SOUS LA PLATINE -->
+            <section class="live-schematic-card" id="live-schematic-card" aria-label="Diagramme schématique en direct">
+              <div class="live-schematic__head">
+                <span class="live-schematic__title mono">SCHÉMA EN DIRECT</span>
+                <span class="live-schematic__status mono" id="live-schematic-status">En attente de composants</span>
+              </div>
+              <svg class="live-schematic__svg" id="live-schematic-svg" viewBox="0 0 476 164" aria-hidden="true"></svg>
+            </section>
+
+            <!-- Composants et jumpers posés librement hors platine -->
+            <div class="bench-free-layer" id="bench-free-layer"></div>
+
+            <!-- PILE 9 V RÉALISTE (6LR61 + R_pile interne) -->
+            <article class="hw-device hw-battery" id="mod-battery" data-module="battery" hidden>
+              <div class="hw-device__bar">
+                <span class="hw-grip" aria-hidden="true">&#8942;&#8942;</span>
+                <span class="hw-device__title mono">PILE 9 V (6LR61)</span>
+                <button type="button" class="hw-close" data-remove-device="battery" aria-label="Retirer la pile">&times;</button>
+              </div>
+
+              <div class="battery-visual">
+                <svg class="battery-svg" viewBox="0 0 160 88" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="batCopper" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#e49b56" />
+                      <stop offset="50%" stop-color="#c47430" />
+                      <stop offset="100%" stop-color="#8b4d19" />
+                    </linearGradient>
+                    <linearGradient id="batBody" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2e2d2b" />
+                      <stop offset="55%" stop-color="#18181b" />
+                      <stop offset="100%" stop-color="#09090b" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="6" y="22" width="10" height="14" rx="2" fill="#d4d4d8" stroke="#52525b" stroke-width="1.2" />
+                  <rect x="6" y="52" width="10" height="14" rx="2" fill="#a1a1aa" stroke="#3f3f46" stroke-width="1.2" />
+                  <rect x="16" y="10" width="136" height="68" rx="9" fill="url(#batBody)" stroke="#09090b" stroke-width="1.6" />
+                  <path d="M 16 19 C 16 14, 20 10, 25 10 L 56 10 L 56 78 L 25 78 C 20 78, 16 74, 16 69 Z" fill="url(#batCopper)" />
+                  <rect x="20" y="15" width="128" height="4" rx="2" fill="rgba(255,255,255,0.22)" />
+                  <text x="36" y="34" text-anchor="middle" font-family="monospace" font-size="13" font-weight="900" fill="#18181b">+</text>
+                  <text x="36" y="64" text-anchor="middle" font-family="monospace" font-size="13" font-weight="900" fill="#18181b">&minus;</text>
+                  <text x="104" y="42" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#f4f4f5">9 V</text>
+                  <text x="104" y="58" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="600" fill="#a1a1aa">ALCALINE 6LR61</text>
+                </svg>
+              </div>
+
+              <div class="hw-jacks-bar">
+                <div class="jack-wrap">
+                  <button type="button" class="jack jack--red" data-socket="bat-pos" id="socket-bat-pos" aria-label="Borne positive + pile 9V"></button>
+                  <span class="jack-label mono">+ Pile</span>
+                </div>
+                <div class="jack-wrap">
+                  <button type="button" class="jack jack--black" data-socket="bat-neg" id="socket-bat-neg" aria-label="Borne négative - pile 9V"></button>
+                  <span class="jack-label mono">&minus; Pile</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- BOÎTE À DÉCADES R_charge (1 à 9999 Ω) -->
+            <article class="hw-device hw-decade" id="mod-decade" data-module="decade" hidden>
+              <div class="hw-device__bar">
+                <span class="hw-grip" aria-hidden="true">&#8942;&#8942;</span>
+                <span class="hw-device__title mono">BOÎTE À DÉCADES</span>
+                <div class="hw-bar-right">
+                  <span class="decade-warn mono" id="decade-warn" hidden>I &gt; 100 mA</span>
+                  <button type="button" class="hw-close" data-remove-device="decade" aria-label="Retirer la boîte à décades">&times;</button>
+                </div>
+              </div>
+
+              <div class="decade-readout mono" id="decade-display">100 &Omega;</div>
+
+              <div class="decade-dials">
+                <div class="decade-dial">
+                  <span class="mono">&times;1k</span>
+                  <div class="decade-step">
+                    <button type="button" class="dec-btn" data-dec="1000" data-delta="-1">&minus;</button>
+                    <strong class="mono" id="dec-val-1000">0</strong>
+                    <button type="button" class="dec-btn" data-dec="1000" data-delta="1">+</button>
+                  </div>
+                </div>
+                <div class="decade-dial">
+                  <span class="mono">&times;100</span>
+                  <div class="decade-step">
+                    <button type="button" class="dec-btn" data-dec="100" data-delta="-1">&minus;</button>
+                    <strong class="mono" id="dec-val-100">1</strong>
+                    <button type="button" class="dec-btn" data-dec="100" data-delta="1">+</button>
+                  </div>
+                </div>
+                <div class="decade-dial">
+                  <span class="mono">&times;10</span>
+                  <div class="decade-step">
+                    <button type="button" class="dec-btn" data-dec="10" data-delta="-1">&minus;</button>
+                    <strong class="mono" id="dec-val-10">0</strong>
+                    <button type="button" class="dec-btn" data-dec="10" data-delta="1">+</button>
+                  </div>
+                </div>
+                <div class="decade-dial">
+                  <span class="mono">&times;1</span>
+                  <div class="decade-step">
+                    <button type="button" class="dec-btn" data-dec="1" data-delta="-1">&minus;</button>
+                    <strong class="mono" id="dec-val-1">0</strong>
+                    <button type="button" class="dec-btn" data-dec="1" data-delta="1">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="hw-jacks-bar">
+                <div class="jack-wrap">
+                  <button type="button" class="jack jack--red" data-socket="dec-a" id="socket-dec-a" aria-label="Borne A boîte à décades"></button>
+                  <span class="jack-label mono">R (A)</span>
+                </div>
+                <div class="jack-wrap">
+                  <button type="button" class="jack jack--black" data-socket="dec-b" id="socket-dec-b" aria-label="Borne B boîte à décades"></button>
+                  <span class="jack-label mono">R (B)</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- PLATINE LIGNE DE DISTRIBUTION (2×50 cm NiCr + AMPOULE INCANDESCENTE) -->
+            <article class="hw-device hw-lineboard" id="mod-lineboard" data-module="lineboard" hidden>
+              <div class="hw-device__bar">
+                <span class="hw-grip" aria-hidden="true">&#8942;&#8942;</span>
+                <span class="hw-device__title mono">LIGNE NiCr (2&times;50 cm · 0,5675 mm&sup2;)</span>
+                <button type="button" class="hw-close" data-remove-device="lineboard" aria-label="Retirer la ligne de distribution">&times;</button>
+              </div>
+
+              <div class="lineboard-deck">
+                <div class="line-col">
+                  <div class="jack-wrap">
+                    <button type="button" class="jack jack--red" data-socket="line-in-pos" id="socket-line-in-pos" aria-label="Entrée ligne aller (+)"></button>
+                    <span class="jack-label mono">ENT +</span>
+                  </div>
+                  <div class="jack-wrap">
+                    <button type="button" class="jack jack--blue" data-socket="line-in-neg" id="socket-line-in-neg" aria-label="Entrée ligne retour (-)"></button>
+                    <span class="jack-label mono">ENT &minus;</span>
+                  </div>
+                </div>
+
+                <div class="line-wires-visual">
+                  <svg class="nicr-svg" viewBox="0 0 148 106" aria-hidden="true">
+                    <line x1="0" y1="22" x2="148" y2="22" stroke="#52525b" stroke-width="5" stroke-linecap="round" />
+                    <line x1="0" y1="21" x2="148" y2="21" stroke="#d4d4d8" stroke-width="1.6" stroke-linecap="round" />
+                    <text x="74" y="13" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#44403c">Fil NiCr · 50 cm</text>
+
+                    <line x1="0" y1="84" x2="148" y2="84" stroke="#52525b" stroke-width="5" stroke-linecap="round" />
+                    <line x1="0" y1="83" x2="148" y2="83" stroke="#d4d4d8" stroke-width="1.6" stroke-linecap="round" />
+                    <text x="74" y="99" text-anchor="middle" font-family="monospace" font-size="8.5" font-weight="700" fill="#44403c">Fil NiCr · 50 cm</text>
+                  </svg>
+                </div>
+
+                <div class="line-col">
+                  <div class="jack-wrap">
+                    <button type="button" class="jack jack--red" data-socket="line-out-pos" id="socket-line-out-pos" aria-label="Sortie ligne aller (+)"></button>
+                    <span class="jack-label mono">SORT +</span>
+                  </div>
+                  <div class="jack-wrap">
+                    <button type="button" class="jack jack--blue" data-socket="line-out-neg" id="socket-line-out-neg" aria-label="Sortie ligne retour (-)"></button>
+                    <span class="jack-label mono">SORT &minus;</span>
+                  </div>
+                </div>
+
+                <div class="lamp-bay">
+                  <div class="lamp-jacks-col">
+                    <div class="jack-wrap">
+                      <button type="button" class="jack jack--amber" data-socket="lamp-a" id="socket-lamp-a" aria-label="Borne A de la lampe"></button>
+                      <span class="jack-label mono">L1</span>
+                    </div>
+                    <div class="jack-wrap">
+                      <button type="button" class="jack jack--amber" data-socket="lamp-b" id="socket-lamp-b" aria-label="Borne B de la lampe"></button>
+                      <span class="jack-label mono">L2</span>
+                    </div>
+                  </div>
+                  <div class="lamp-bulb-wrap">
+                    <svg class="lamp-svg" viewBox="0 0 72 90" aria-hidden="true">
+                      <defs>
+                        <radialGradient id="lampGlowGrad" cx="50%" cy="42%" r="50%">
+                          <stop offset="0%" stop-color="#fef08a" stop-opacity="1" />
+                          <stop offset="45%" stop-color="#fbbf24" stop-opacity="0.65" />
+                          <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+                        </radialGradient>
+                      </defs>
+                      <circle id="lamp-glow" cx="36" cy="36" r="34" fill="url(#lampGlowGrad)" opacity="0" />
+                      <path d="M 18 35 C 18 20, 26 12, 36 12 C 46 12, 54 20, 54 35 C 54 44, 48 49, 46 57 L 26 57 C 24 49, 18 44, 18 35 Z"
+                            id="lamp-glass" fill="rgba(241, 245, 249, 0.72)" stroke="#64748b" stroke-width="1.6" />
+                      <path d="M 24 27 C 24 21, 28 17, 33 16" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="2.4" stroke-linecap="round" />
+                      <line x1="30" y1="57" x2="30" y2="38" stroke="#64748b" stroke-width="1.4" />
+                      <line x1="42" y1="57" x2="42" y2="38" stroke="#64748b" stroke-width="1.4" />
+                      <path id="lamp-filament" d="M 30 38 Q 33 28, 36 36 Q 39 28, 42 38" fill="none" stroke="#52525b" stroke-width="2.2" stroke-linecap="round" />
+                      <rect x="26" y="57" width="20" height="16" rx="2.5" fill="#94a3b8" stroke="#475569" stroke-width="1.3" />
+                      <line x1="26" y1="62" x2="46" y2="62" stroke="#475569" stroke-width="1.2" />
+                      <line x1="26" y1="67" x2="46" y2="67" stroke="#475569" stroke-width="1.2" />
+                      <path d="M 30 73 L 42 73 L 39 78 L 33 78 Z" fill="#334155" />
+                    </svg>
+                    <span class="lamp-caption mono" id="lamp-caption">6 V · 0,00 W</span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Alimentation DC-300 -->
+            <article class="hw-device hw-psu" id="mod-psu" data-module="psu" hidden></article>
+
+            <!-- Multimètres -->
+            <article class="hw-device hw-dmm" id="mod-dmm1" data-module="dmm1" hidden></article>
+            <article class="hw-device hw-dmm" id="mod-dmm2" data-module="dmm2" hidden></article>
+            <article class="hw-device hw-dmm hw-dmm--alt" id="mod-dmm3" data-module="dmm3" hidden></article>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="drag-ghost" id="drag-ghost" hidden aria-hidden="true"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
