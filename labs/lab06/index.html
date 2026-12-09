@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Laboratoire 06 — Platine de montage 120 points (2/4 mm), jumpers, composants RC enfichables, alimentation DC et oscilloscope."
+    />
+    <title>Labo 06 · Platine — LaboApp</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23faf9f6'%3ELA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="../../shared/css/base.css" />
+    <link rel="stylesheet" href="../../shared/css/shell.css" />
+    <link rel="stylesheet" href="../../shared/css/instruments.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body class="lab06-body">
+    <div class="lab06-app">
+      <!-- BARRE SUPÉRIEURE ÉPURÉE -->
+      <header class="bench-topbar">
+        <div class="bench-topbar__left">
+          <a href="../../index.html" class="topbar__brand" id="nav-brand">
+            <span class="topbar__logo" aria-hidden="true">LA</span>
+            <span>LaboApp</span>
+          </a>
+          <span class="topbar__divider" aria-hidden="true"></span>
+          <span class="lab-badge">LAB 06</span>
+          <h1 class="bench-topbar__title">Platine</h1>
+        </div>
+
+        <div class="bench-topbar__center">
+          <div class="bench-status" id="bench-status-pill" aria-live="polite" hidden>
+            <span class="bench-status__dot" id="bench-status-dot"></span>
+            <span id="bench-status-text"></span>
+          </div>
+        </div>
+
+        <div class="bench-topbar__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-wires">
+            Retirer fils/jumpers
+          </button>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-clear-board">
+            Vider la platine
+          </button>
+        </div>
+      </header>
+
+      <!-- STUDIO PLEIN ÉCRAN : PALETTE LATÉRALE + PLAN DE TRAVAIL VIRTUEL -->
+      <div class="studio-layout">
+        <!-- PALETTE LATÉRALE -->
+        <aside class="sidebar-palette" aria-label="Composants enfichables et appareils de laboratoire">
+          <div class="sidebar-palette__head">
+            <span class="mono sidebar-palette__title">COMPOSANTS &amp; APPAREILS</span>
+            <span class="sidebar-palette__sub">Glisser ou cliquer pour poser</span>
+          </div>
+
+          <div class="sidebar-palette__groups">
+            <div class="pal-group">
+              <span class="pal-group__label mono">Liaisons &amp; Commande</span>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="jumper" id="palette-jumper">
+                <span class="pal-thumb" data-asset-icon="jumper" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Jumper / Cavalier</strong>
+                  <span class="mono">Pont entre 2 points</span>
+                </span>
+                <span class="pal-card__badge mono">&infin;</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="switch" id="palette-switch">
+                <span class="pal-thumb" data-asset-icon="switch" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Inverseur triple</strong>
+                  <span class="mono">1 (Chg) · COM · 2 (Déch)</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="switch">+</span>
+              </div>
+            </div>
+
+            <div class="pal-group">
+              <span class="pal-group__label mono">Composants RC</span>
+
+              <div class="pal-card pal-card--editable" role="button" tabindex="0" data-palette="resistor" id="palette-resistor">
+                <span class="pal-thumb" data-asset-icon="resistor" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Résistance R</strong>
+                  <span class="pal-inline-val mono">
+                    <input type="number" id="input-r-number" class="pal-num mono" min="0.1" max="1000000" step="any" value="100" aria-label="Valeur résistance R" />
+                    <select id="unit-r" class="pal-unit-select mono" aria-label="Unité de R">
+                      <option value="ohm">&Omega;</option>
+                      <option value="kohm" selected>k&Omega;</option>
+                    </select>
+                  </span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="resistor">+</span>
+              </div>
+
+              <div class="pal-card pal-card--editable" role="button" tabindex="0" data-palette="c1" id="palette-c1">
+                <span class="pal-thumb" data-asset-icon="c1" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Condensateur C<sub>1</sub></strong>
+                  <span class="pal-inline-val mono">
+                    <input type="number" id="input-c1" class="pal-num mono" min="0.1" max="100000" step="any" value="10" aria-label="Capacité C1" />
+                    <select id="unit-c1" class="pal-unit-select mono" aria-label="Unité de C1">
+                      <option value="nF">nF</option>
+                      <option value="uF" selected>&mu;F</option>
+                      <option value="mF">mF</option>
+                    </select>
+                  </span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="c1">+</span>
+              </div>
+
+              <div class="pal-card pal-card--editable" role="button" tabindex="0" data-palette="c2" id="palette-c2">
+                <span class="pal-thumb" data-asset-icon="c2" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Condensateur C<sub>2</sub></strong>
+                  <span class="pal-inline-val mono">
+                    <input type="number" id="input-c2" class="pal-num mono" min="0.1" max="100000" step="any" value="100" aria-label="Capacité C2" />
+                    <select id="unit-c2" class="pal-unit-select mono" aria-label="Unité de C2">
+                      <option value="nF">nF</option>
+                      <option value="uF" selected>&mu;F</option>
+                      <option value="mF">mF</option>
+                    </select>
+                  </span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="c2">+</span>
+              </div>
+            </div>
+
+            <div class="pal-group">
+              <span class="pal-group__label mono">Appareils de mesure</span>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="psu" id="palette-psu">
+                <span class="pal-thumb" data-asset-icon="psu" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Alimentation DC</strong>
+                  <span class="mono">0–12 V · ON/OFF</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="psu">+</span>
+              </div>
+
+              <div class="pal-card" role="button" tabindex="0" data-palette="scope" id="palette-scope">
+                <span class="pal-thumb" data-asset-icon="scope" aria-hidden="true"></span>
+                <span class="pal-card__info">
+                  <strong>Oscilloscope DSO</strong>
+                  <span class="mono">CH1 / COM · Zin 10M/1M</span>
+                </span>
+                <span class="pal-card__badge mono" data-state-for="scope">+</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-tips">
+            <p><strong>Libre :</strong> glisser sur la platine ou hors platine · <strong>R / Ctrl+R</strong> : pivoter.</p>
+            <p><strong>Cordons :</strong> clic gauche pour couper · clic droit (ou glisser) pour faire des angles 90°.</p>
+          </div>
+        </aside>
+
+        <!-- PLAN DE TRAVAIL VIRTUEL -->
+        <main class="virtual-bench" id="workbench" aria-label="Plan de travail virtuel">
+          <div class="bench-canvas-layer" id="platine-modules-layer">
+            <!-- Cordons banane souples (ancrés au calque : insensibles au scroll) -->
+            <svg class="wires-layer" id="wires-svg" aria-hidden="true">
+              <g id="wires-shadow-group"></g>
+              <g id="wires-group"></g>
+              <path id="wire-preview" class="wire-preview" d="" hidden></path>
+            </svg>
+
+            <!-- PLATINE 120 POINTS (2 RAILS ROUGES + 12×10 + 1 RAIL BLEU) -->
+            <section class="ln-panel" id="ln-panel" aria-label="Platine de montage 120 points">
+              <div class="ln-grid-surface" id="elo-grid-surface">
+                <div class="ln-bus-bar ln-bus-bar--red1" aria-hidden="true"></div>
+                <div class="ln-bus-bar ln-bus-bar--red2" aria-hidden="true"></div>
+                <div class="ln-bus-bar ln-bus-bar--blue" aria-hidden="true"></div>
+
+                <div class="elo-slots-layer" id="elo-slots-layer"></div>
+                <div class="elo-snap-preview" id="elo-snap-preview" hidden></div>
+                <div class="elo-nodes-layer" id="elo-nodes-layer"></div>
+                <div class="elo-jumpers-layer" id="elo-jumpers-layer"></div>
+                <div class="elo-plugins-layer" id="elo-plugins-layer"></div>
+              </div>
+
+              <div class="ln-nameplate" id="ln-panel-handle" title="Glisser pour déplacer la platine">
+                <div class="ln-logo">PLATINE</div>
+                <div class="ln-spec">
+                  <span>120 POINTS · DOUILLES 2/4 mm</span>
+                </div>
+                <div class="ln-code">
+                  <span class="mono">1 — 120</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- SCHÉMA ÉQUIVALENT EN DIRECT SOUS LA PLATINE -->
+            <section class="live-schematic-card" id="live-schematic-card" aria-label="Diagramme schématique en direct">
+              <div class="live-schematic__head">
+                <span class="live-schematic__title mono">SCHÉMA EN DIRECT</span>
+                <span class="live-schematic__status mono" id="live-schematic-status">En attente de composants</span>
+              </div>
+              <svg class="live-schematic__svg" id="live-schematic-svg" viewBox="0 0 476 164" aria-hidden="true"></svg>
+            </section>
+
+            <!-- Composants et jumpers déposés librement en dehors de la platine -->
+            <div class="bench-free-layer" id="bench-free-layer"></div>
+
+            <!-- Alimentation DC-300 -->
+            <article class="hw-device hw-psu" id="mod-psu" data-module="psu" hidden></article>
+
+            <!-- OSCILLOSCOPE NUMÉRIQUE DÉPLAÇABLE (DSO-200 / MP720781) -->
+            <article class="hw-device osc-chassis" id="mod-scope" data-module="scope" hidden>
+              <div class="osc-handle-bar" data-drag-handle="scope">
+                <div class="osc-handle-bar__left">
+                  <span class="hw-grip hw-grip--dark" aria-hidden="true">&#8942;&#8942;</span>
+                  <span class="osc-brand mono">MP720781 · DSO-200</span>
+                </div>
+                <div class="osc-handle-bar__right">
+                  <span class="osc-hud mono" id="osc-hud-scales">CH1: 1 V/div · TIME: 1 s/div · 10 M&Omega;</span>
+                  <span class="osc-run-led" id="osc-state-badge">STOP</span>
+                  <button type="button" class="hw-close hw-close--dark" data-remove-device="scope" aria-label="Retirer l'oscilloscope">&times;</button>
+                </div>
+              </div>
+
+              <div class="osc-body">
+                <div class="osc-screen-col">
+                  <div class="osc-bezel">
+                    <div class="osc-crt-wrap" id="scope-viewport">
+                      <canvas id="scope-canvas" class="osc-canvas" aria-label="Écran de l'oscilloscope"></canvas>
+                    </div>
+                    <div class="osc-cursor-strip">
+                      <button type="button" class="osc-mini-btn mono is-selected" id="cursor-dual-btn" title="Activer/désactiver les curseurs T1/T2 et U1/U2 glissables sur l'écran">T/U</button>
+                      <button type="button" class="osc-mini-btn mono" id="cursor-tau-btn" title="Placer T1/T2 et U1/U2 sur τ (63,2 %) de la transition">&tau; 63%</button>
+                      <button type="button" class="osc-nudge mono" id="cursor-nudge-left" aria-label="Curseur gauche">&lsaquo;</button>
+                      <input type="range" id="cursor-slider" class="osc-slider" min="0" max="1000" step="1" value="100" aria-label="Curseur temporel" />
+                      <button type="button" class="osc-nudge mono" id="cursor-nudge-right" aria-label="Curseur droite">&rsaquo;</button>
+                    </div>
+                  </div>
+
+                  <div class="osc-bottom-row">
+                    <div class="osc-bnc-bay">
+                      <div class="osc-bnc-bay__head">
+                        <span class="osc-section__title mono">ENTRÉES BNC</span>
+                        <span class="osc-probe-status mono" id="osc-probe-status">Libre</span>
+                      </div>
+                      <div class="osc-bnc-row">
+                        <div class="jack-wrap">
+                          <button type="button" class="jack jack--bnc-ch1" data-socket="osc-ch1" id="socket-osc-ch1" aria-label="Entrée CH1"></button>
+                          <span class="jack-label jack-label--dark mono">CH1</span>
+                        </div>
+                        <div class="jack-wrap">
+                          <button type="button" class="jack jack--bnc-com" data-socket="osc-com" id="socket-osc-com" aria-label="Masse COM"></button>
+                          <span class="jack-label jack-label--dark mono">COM</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="osc-readout-bay osc-readout-bay--4">
+                      <div class="osc-readout-cell">
+                        <span class="osc-section__title mono">CH1 LIVE</span>
+                        <strong class="mono osc-readout-val osc-readout-val--teal" id="osc-live-v">0,00 V</strong>
+                      </div>
+                      <div class="osc-readout-cell">
+                        <span class="osc-section__title mono">V<sub>max</sub></span>
+                        <strong class="mono osc-readout-val osc-readout-val--amber" id="osc-vmax">0,00 V</strong>
+                      </div>
+                      <div class="osc-readout-cell">
+                        <span class="osc-section__title mono">&Delta;t</span>
+                        <strong class="mono osc-readout-val" id="osc-cur-dt">&mdash;</strong>
+                      </div>
+                      <div class="osc-readout-cell">
+                        <span class="osc-section__title mono">u(t)</span>
+                        <strong class="mono osc-readout-val osc-readout-val--rose" id="osc-cur-u">&mdash;</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="osc-panel-col">
+                  <div class="osc-section">
+                    <span class="osc-section__title mono">ACQUISITION &amp; SONDE</span>
+                    <div class="osc-btn-row osc-btn-row--3">
+                      <button type="button" class="osc-push osc-push--run" id="scope-run-btn" aria-pressed="false">
+                        <span class="osc-push__led"></span>
+                        <span id="scope-run-label">RUN</span>
+                      </button>
+                      <button type="button" class="osc-push osc-push--auto" id="scope-auto-btn" title="Auto-échelle V/div et s/div">AUTO</button>
+                      <button type="button" class="osc-push" id="scope-reset-btn">RAZ</button>
+                    </div>
+                    <div class="osc-subrow">
+                      <div class="osc-speed-pills">
+                        <button type="button" class="osc-mini-btn mono is-selected" data-speed="1">&times;1</button>
+                        <button type="button" class="osc-mini-btn mono" data-speed="2">&times;2</button>
+                        <button type="button" class="osc-mini-btn mono" data-speed="5">&times;5</button>
+                      </div>
+                      <label class="osc-check">
+                        <input type="checkbox" id="scope-guides-toggle" checked />
+                        <span>Repères</span>
+                      </label>
+                    </div>
+                    <div class="osc-probe-row">
+                      <div class="osc-pill-group">
+                        <span class="osc-pill-lbl mono">CPL</span>
+                        <button type="button" class="osc-mini-btn mono is-selected" data-coupling="dc">DC</button>
+                        <button type="button" class="osc-mini-btn mono" data-coupling="gnd">GND</button>
+                      </div>
+                      <div class="osc-pill-group" title="Impédance d'entrée de l'oscilloscope">
+                        <span class="osc-pill-lbl mono">Z<sub>in</sub></span>
+                        <button type="button" class="osc-mini-btn mono is-selected" data-zin="10">10M</button>
+                        <button type="button" class="osc-mini-btn mono" data-zin="1">1M</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="osc-knobs-grid">
+                    <div class="knob-unit">
+                      <span class="osc-section__title mono">VOLTS/DIV</span>
+                      <button type="button" class="rotary-knob" id="knob-vdiv" aria-label="Tourner VOLTS/DIV">
+                        <span class="rotary-knob__cap" id="knob-vdiv-cap"><span class="rotary-knob__pointer"></span></span>
+                      </button>
+                      <div class="knob-steps">
+                        <button type="button" class="osc-mini-btn mono" data-vdiv="0.5">0.5</button>
+                        <button type="button" class="osc-mini-btn mono is-selected" data-vdiv="1">1</button>
+                        <button type="button" class="osc-mini-btn mono" data-vdiv="2">2</button>
+                        <button type="button" class="osc-mini-btn mono" data-vdiv="5">5</button>
+                      </div>
+                    </div>
+
+                    <div class="knob-unit">
+                      <span class="osc-section__title mono">TIME/DIV</span>
+                      <button type="button" class="rotary-knob" id="knob-sdiv" aria-label="Tourner TIME/DIV">
+                        <span class="rotary-knob__cap" id="knob-sdiv-cap"><span class="rotary-knob__pointer"></span></span>
+                      </button>
+                      <div class="knob-steps knob-steps--6">
+                        <button type="button" class="osc-mini-btn mono" data-sdiv="0.2">0.2</button>
+                        <button type="button" class="osc-mini-btn mono" data-sdiv="0.5">0.5</button>
+                        <button type="button" class="osc-mini-btn mono is-selected" data-sdiv="1">1</button>
+                        <button type="button" class="osc-mini-btn mono" data-sdiv="2">2</button>
+                        <button type="button" class="osc-mini-btn mono" data-sdiv="5">5</button>
+                        <button type="button" class="osc-mini-btn mono" data-sdiv="10">10</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="drag-ghost" id="drag-ghost" hidden aria-hidden="true"></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
