@@ -93,8 +93,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js?v=admin2";
-import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin2";
+import { initAdminMode } from "./admin-mode.js?v=admin3";
+import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin3";
 
 export { DUCTS, INDUS_CATALOG };
 

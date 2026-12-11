@@ -1,6 +1,6 @@
 /**
- * shared/js/admin-mode.js — Studio Mode Admin secret (↑ ↓ ↑ ↓ ← → ← →)
- * Permet de charger instantanément des schémas pré-câblés et guidés sur chacun des 9 laboratoires.
+ * shared/js/admin-mode.js — Mode Admin minimaliste (↑ ↓ ↑ ↓ ← → ← →)
+ * Permet de charger des schémas pré-câblés et guidés sur chacun des 9 laboratoires.
  */
 
 const SECRET_SEQ = [
@@ -49,21 +49,21 @@ function playAdminChime(unlock = true) {
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
     const now = ctx.currentTime;
-    const notes = unlock ? [523.25, 659.25, 783.99, 1046.5] : [659.25, 440];
+    const notes = unlock ? [523.25, 659.25] : [440, 349.23];
     notes.forEach((freq, i) => {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(freq, now + i * 0.06);
-      gain.gain.setValueAtTime(0.055, now + i * 0.06);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.14);
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now + i * 0.055);
+      gain.gain.setValueAtTime(0.032, now + i * 0.055);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.12);
       osc.connect(gain);
       gain.connect(ctx.destination);
-      osc.start(now + i * 0.06);
-      osc.stop(now + i * 0.06 + 0.15);
+      osc.start(now + i * 0.055);
+      osc.stop(now + i * 0.055 + 0.13);
     });
   } catch {
-    // Audio bloqué avant interaction utilisateur
+    // Audio ignoré
   }
 }
 
@@ -72,7 +72,7 @@ function injectAdminStyles() {
   const style = document.createElement("style");
   style.id = "laboapp-admin-styles";
   style.textContent = `
-    /* ===== BARRE FLOTTANTE BAS-GAUCHE (NON BLOQUANTE) ===== */
+    /* ===== BARRE FLOTTANTE MINIMALISTE BAS-GAUCHE ===== */
     .adm-dock {
       position: fixed;
       left: 16px;
@@ -81,104 +81,105 @@ function injectAdminStyles() {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 8px 6px 11px;
+      padding: 5px 6px 5px 12px;
       border-radius: 999px;
-      background: rgba(15, 23, 42, 0.94);
-      border: 1px solid rgba(16, 185, 129, 0.55);
-      box-shadow: 0 12px 30px -6px rgba(15, 23, 42, 0.45), 0 0 0 1px rgba(16, 185, 129, 0.2);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #d4cfc3;
+      box-shadow: 0 8px 24px -10px rgba(24, 23, 21, 0.16);
       backdrop-filter: blur(10px);
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-backdrop-filter: blur(10px);
+      color: #181715;
+      font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
       max-width: calc(100vw - 32px);
     }
-    .adm-dock__pulse {
-      width: 8px;
-      height: 8px;
+    .adm-dock__dot {
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
-      background: #10b981;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+      background: #0f6b5e;
       flex-shrink: 0;
     }
     .adm-dock__tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace);
       font-size: 10.5px;
-      font-weight: 800;
+      font-weight: 600;
       letter-spacing: 0.05em;
-      color: #a7f3d0;
+      color: #57534c;
       white-space: nowrap;
-      margin-right: 2px;
+      margin-right: 4px;
+    }
+    .adm-dock__sep {
+      width: 1px;
+      height: 14px;
+      background: #e6e2d9;
+      flex-shrink: 0;
     }
     .adm-dock__btn {
       border: 1px solid transparent;
       border-radius: 999px;
       padding: 5px 12px;
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      transition: transform 100ms ease, background 140ms ease, border-color 140ms ease;
+      gap: 5px;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
       white-space: nowrap;
-    }
-    .adm-dock__btn:active {
-      transform: scale(0.97);
+      font-family: inherit;
     }
     .adm-dock__btn--primary {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #022c22;
-      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.35);
+      background: #1b1a17;
+      color: #faf9f6;
     }
     .adm-dock__btn--primary:hover {
-      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      background: #2e2c27;
     }
     .adm-dock__btn--ghost {
-      background: rgba(30, 41, 59, 0.85);
-      border-color: rgba(148, 163, 184, 0.28);
-      color: #e2e8f0;
-      padding: 5px 10px;
-    }
-    .adm-dock__btn--ghost:hover {
-      border-color: rgba(16, 185, 129, 0.65);
-      color: #ffffff;
-    }
-    .adm-dock__btn--exit {
-      background: rgba(127, 29, 29, 0.35);
-      border-color: rgba(248, 113, 113, 0.35);
-      color: #fecaca;
+      background: transparent;
+      color: #57534c;
       padding: 5px 9px;
     }
+    .adm-dock__btn--ghost:hover {
+      background: #f3f1eb;
+      color: #181715;
+    }
+    .adm-dock__btn--exit {
+      background: transparent;
+      color: #868077;
+      padding: 5px 8px;
+      font-size: 13px;
+      line-height: 1;
+    }
     .adm-dock__btn--exit:hover {
-      background: rgba(185, 28, 28, 0.65);
-      color: #ffffff;
+      background: #f3f1eb;
+      color: #181715;
     }
 
-    /* ===== GUIDE ACTIF MINI (AU-DESSUS DU DOCK APRÈS CHARGEMENT) ===== */
+    /* ===== GUIDE ACTIF MINIMALISTE (AU-DESSUS DU DOCK) ===== */
     .adm-guide {
       position: fixed;
       left: 16px;
-      bottom: 62px;
+      bottom: 60px;
       z-index: 9989;
-      width: 400px;
+      width: 392px;
       max-width: calc(100vw - 32px);
-      background: rgba(255, 255, 255, 0.97);
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
-      border-left: 4px solid #0f766e;
+      background: #ffffff;
+      color: #181715;
+      border: 1px solid #d4cfc3;
       border-radius: 12px;
-      box-shadow: 0 18px 40px -12px rgba(15, 23, 42, 0.32);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      box-shadow: 0 14px 32px -14px rgba(24, 23, 21, 0.2);
+      font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
       overflow: hidden;
-      backdrop-filter: blur(8px);
     }
     .adm-guide__head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 9px 12px;
-      background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
-      border-bottom: 1px solid #e2e8f0;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #faf9f6;
+      border-bottom: 1px solid #efece4;
     }
     .adm-guide.is-collapsed .adm-guide__head {
       border-bottom: none;
@@ -190,17 +191,18 @@ function injectAdminStyles() {
       min-width: 0;
     }
     .adm-guide__eyebrow {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 9.5px;
-      font-weight: 800;
+      font-weight: 600;
       letter-spacing: 0.06em;
-      color: #0f766e;
+      color: #868077;
       text-transform: uppercase;
+      margin-bottom: 1px;
     }
     .adm-guide__title {
       font-size: 12.5px;
-      font-weight: 800;
-      color: #0f172a;
+      font-weight: 600;
+      color: #181715;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -212,25 +214,27 @@ function injectAdminStyles() {
       flex-shrink: 0;
     }
     .adm-guide__mini-btn {
-      border: 1px solid #cbd5e1;
+      border: 1px solid #e6e2d9;
       background: #ffffff;
-      color: #334155;
+      color: #57534c;
       border-radius: 6px;
-      padding: 3px 7px;
+      padding: 3px 8px;
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
+      font-family: inherit;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
     }
     .adm-guide__mini-btn:hover {
-      border-color: #0f766e;
-      color: #0f766e;
-      background: #f0fdfa;
+      border-color: #b5afa2;
+      color: #181715;
+      background: #f3f1eb;
     }
     .adm-guide__body {
-      padding: 10px 12px 11px;
+      padding: 11px 12px 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       max-height: 44vh;
       overflow-y: auto;
     }
@@ -240,266 +244,232 @@ function injectAdminStyles() {
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
     .adm-guide__step {
       display: flex;
       align-items: flex-start;
-      gap: 7px;
+      gap: 8px;
       font-size: 11.5px;
-      line-height: 1.38;
-      color: #1e293b;
+      line-height: 1.42;
+      color: #181715;
       cursor: pointer;
     }
     .adm-guide__step input {
       margin-top: 2px;
-      accent-color: #0f766e;
+      accent-color: #1b1a17;
       cursor: pointer;
       flex-shrink: 0;
     }
+    .adm-guide__step-num {
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+      font-size: 10.5px;
+      color: #868077;
+      margin-right: 3px;
+    }
     .adm-guide__step.is-done span {
       text-decoration: line-through;
-      color: #64748b;
+      color: #868077;
     }
     .adm-guide__expected {
       font-size: 11.5px;
-      line-height: 1.4;
-      color: #065f46;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      border-radius: 8px;
-      padding: 7px 9px;
+      line-height: 1.44;
+      color: #3f3c37;
+      background: #faf9f6;
+      border: 1px solid #efece4;
+      border-left: 2px solid #0f6b5e;
+      border-radius: 6px;
+      padding: 8px 10px;
     }
     .adm-guide__expected strong {
       display: block;
-      font-size: 10px;
-      letter-spacing: 0.05em;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #047857;
+      color: #0f6b5e;
       margin-bottom: 2px;
     }
 
-    /* ===== MODALE STUDIO ADMIN ===== */
+    /* ===== MODALE ADMIN MINIMALISTE (PAPIER CHAUD & ENCRE) ===== */
     .adm-backdrop {
       position: fixed;
       inset: 0;
       z-index: 9995;
-      background: rgba(15, 23, 42, 0.58);
-      backdrop-filter: blur(5px);
+      background: rgba(24, 23, 21, 0.36);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      animation: admFadeIn 150ms ease;
+      padding: 20px;
+      animation: admFadeIn 140ms ease;
     }
     @keyframes admFadeIn {
       from { opacity: 0; }
       to { opacity: 1; }
     }
     .adm-modal {
-      width: 960px;
+      width: 940px;
       max-width: 100%;
       max-height: 88vh;
-      background: #f8fafc;
-      color: #0f172a;
-      border-radius: 16px;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      box-shadow: 0 28px 70px -16px rgba(15, 23, 42, 0.55);
+      background: #faf9f6;
+      color: #181715;
+      border-radius: 14px;
+      border: 1px solid #d4cfc3;
+      box-shadow: 0 24px 60px -20px rgba(24, 23, 21, 0.28);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      animation: admPopIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+      font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+      animation: admPopIn 160ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     @keyframes admPopIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* En-tête de la modale */
+    /* En-tête éditorial clair */
     .adm-head {
-      background: linear-gradient(135deg, #0f172a 0%, #11343a 60%, #0f4c45 100%);
-      color: #f8fafc;
-      padding: 13px 18px 11px;
-      border-bottom: 1px solid rgba(16, 185, 129, 0.3);
+      background: #ffffff;
+      padding: 16px 22px 14px;
+      border-bottom: 1px solid #efece4;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 14px;
+      gap: 16px;
     }
-    .adm-head__badges {
+    .adm-head__meta {
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       margin-bottom: 5px;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #868077;
     }
-    .adm-pill {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 2.5px 8px;
-      border-radius: 999px;
-      background: #10b981;
-      color: #022c22;
+    .adm-head__eyebrow {
+      color: #0f6b5e;
+      font-weight: 600;
+      text-transform: uppercase;
     }
-    .adm-pill--subtle {
-      background: rgba(255, 255, 255, 0.12);
-      color: #d1fae5;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+    .adm-head__dot {
+      color: #d4cfc3;
     }
     .adm-head__title {
       margin: 0;
       font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      color: #ffffff;
-      line-height: 1.2;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #181715;
+      line-height: 1.24;
     }
     .adm-head__sub {
-      margin: 3px 0 0;
-      font-size: 12px;
-      color: #cbd5e1;
-      line-height: 1.38;
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: #57534c;
+      line-height: 1.45;
     }
     .adm-head__right {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       flex-shrink: 0;
     }
     .adm-hbtn {
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(15, 23, 42, 0.45);
-      color: #f1f5f9;
+      border: 1px solid #e6e2d9;
+      background: #ffffff;
+      color: #57534c;
       border-radius: 8px;
-      padding: 6px 11px;
+      padding: 6px 12px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
-      transition: background 130ms ease, border-color 130ms ease;
+      font-family: inherit;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
     .adm-hbtn:hover {
-      background: rgba(255, 255, 255, 0.16);
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-    .adm-hbtn--danger {
-      border-color: rgba(248, 113, 113, 0.45);
-      background: rgba(127, 29, 29, 0.4);
-      color: #fecaca;
+      background: #f3f1eb;
+      border-color: #d4cfc3;
+      color: #181715;
     }
     .adm-hbtn--danger:hover {
-      background: rgba(185, 28, 28, 0.72);
-      color: #ffffff;
+      background: #fdf0ef;
+      border-color: #f5cbc7;
+      color: #b42318;
     }
 
-    /* Barre de navigation rapide des 9 labos */
+    /* Onglets de navigation rapide des 9 TP */
     .adm-nav {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 8px 18px;
-      background: #ffffff;
-      border-bottom: 1px solid #e2e8f0;
+      gap: 12px;
+      padding: 9px 22px;
+      background: #faf9f6;
+      border-bottom: 1px solid #e6e2d9;
       overflow-x: auto;
     }
     .adm-nav__group {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
     .adm-nav__label {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #64748b;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+      font-size: 10px;
+      font-weight: 600;
+      color: #868077;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-right: 3px;
+      letter-spacing: 0.05em;
+      margin-right: 4px;
     }
     .adm-nav__sep {
       width: 1px;
-      height: 18px;
-      background: #e2e8f0;
+      height: 16px;
+      background: #e6e2d9;
       flex-shrink: 0;
     }
     .adm-lab-chip {
       text-decoration: none;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 7px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      transition: all 120ms ease;
+      font-weight: 500;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #57534c;
+      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
     }
     .adm-lab-chip:hover {
-      border-color: #0f766e;
-      background: #f0fdfa;
-      color: #0f766e;
+      background: #eeebe3;
+      color: #181715;
     }
     .adm-lab-chip.is-current {
-      background: #0f766e;
-      border-color: #0f766e;
-      color: #ffffff;
-      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.28);
+      background: #1b1a17;
+      color: #faf9f6;
+      font-weight: 600;
     }
 
     /* Corps scrollable */
     .adm-body {
-      padding: 12px 18px 14px;
+      padding: 16px 22px 18px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 11px;
-    }
-    .adm-howto {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: 9px;
-      background: linear-gradient(90deg, #ecfdf5 0%, #f0f9ff 100%);
-      border: 1px solid #bbf7d0;
-      font-size: 11.5px;
-      color: #1e293b;
-    }
-    .adm-howto__steps {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .adm-howto__item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 600;
-    }
-    .adm-howto__num {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #0f766e;
-      color: #ffffff;
-      font-size: 10px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      gap: 14px;
     }
 
     /* Grille de cartes de tests */
     .adm-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
     @media (max-width: 640px) {
       .adm-grid {
@@ -508,22 +478,20 @@ function injectAdminStyles() {
     }
     .adm-card {
       background: #ffffff;
-      border: 1px solid #dbe2ea;
+      border: 1px solid #e6e2d9;
       border-radius: 12px;
-      padding: 13px 14px 12px;
+      padding: 16px 17px 15px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-      transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+      gap: 11px;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
     .adm-card:hover {
-      border-color: #14b8a6;
-      box-shadow: 0 10px 24px -10px rgba(15, 118, 110, 0.25);
+      border-color: #b5afa2;
+      box-shadow: 0 8px 22px -14px rgba(24, 23, 21, 0.14);
     }
     .adm-card.is-active {
-      border-color: #0f766e;
-      box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.18), 0 10px 24px -10px rgba(15, 118, 110, 0.22);
+      border-color: #1b1a17;
     }
     .adm-card__top {
       display: flex;
@@ -538,52 +506,47 @@ function injectAdminStyles() {
       gap: 6px;
     }
     .adm-badge {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      font-weight: 500;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
-      padding: 3px 7px;
-      border-radius: 6px;
-    }
-    .adm-badge--ok {
-      background: #dcfce7;
-      color: #166534;
-    }
-    .adm-badge--info {
-      background: #e0f2fe;
-      color: #075985;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid #e6e2d9;
+      background: #faf9f6;
+      color: #57534c;
     }
     .adm-badge--warn {
-      background: #fef3c7;
-      color: #92400e;
-    }
-    .adm-badge--measure {
-      background: #ede9fe;
-      color: #5b21b6;
+      border-color: #f3d9b5;
+      background: #fdf5ea;
+      color: #a1520a;
     }
     .adm-badge--active {
-      background: #0f766e;
-      color: #ffffff;
+      border-color: #bfe0da;
+      background: #eaf4f2;
+      color: #0f6b5e;
+      font-weight: 600;
     }
     .adm-card__idx {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10.5px;
-      font-weight: 700;
-      color: #64748b;
+      font-weight: 500;
+      color: #aba499;
     }
     .adm-card__title {
       margin: 0;
       font-size: 14.5px;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.28;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: #181715;
+      line-height: 1.3;
     }
     .adm-card__desc {
       margin: 0;
-      font-size: 12px;
-      color: #475569;
-      line-height: 1.44;
+      font-size: 12.5px;
+      color: #57534c;
+      line-height: 1.48;
     }
     .adm-tags {
       display: flex;
@@ -591,88 +554,93 @@ function injectAdminStyles() {
       gap: 5px;
     }
     .adm-tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10px;
-      font-weight: 600;
-      color: #334155;
-      background: #f1f5f9;
-      border: 1px solid #e2e8f0;
-      border-radius: 6px;
-      padding: 2px 6px;
+      font-weight: 500;
+      color: #57534c;
+      background: #f3f1eb;
+      border-radius: 5px;
+      padding: 2px 7px;
     }
     .adm-steps-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 9px;
-      padding: 8px 10px;
+      padding-top: 10px;
+      border-top: 1px solid #efece4;
     }
     .adm-steps-box__lbl {
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10px;
-      font-weight: 800;
+      font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #475569;
-      margin-bottom: 5px;
+      color: #868077;
+      margin-bottom: 6px;
     }
     .adm-steps {
       list-style: decimal;
       margin: 0;
-      padding-left: 18px;
+      padding-left: 17px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
-      font-size: 11.5px;
-      color: #1e293b;
-      line-height: 1.38;
+      gap: 4px;
+      font-size: 12px;
+      color: #2e2c27;
+      line-height: 1.42;
     }
     .adm-steps li::marker {
-      color: #0f766e;
-      font-weight: 800;
+      color: #868077;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+      font-size: 11px;
     }
     .adm-expected {
-      font-size: 11.5px;
-      line-height: 1.4;
-      padding: 7px 10px;
-      border-radius: 9px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
+      font-size: 12px;
+      line-height: 1.44;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: #faf9f6;
+      border: 1px solid #efece4;
+      border-left: 2px solid #0f6b5e;
+      color: #3f3c37;
     }
     .adm-expected--warn {
-      background: #fffbeb;
-      border-color: #fde68a;
-      color: #92400e;
+      border-left-color: #a1520a;
+      background: #fdf9f3;
     }
     .adm-expected strong {
       display: block;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 9.5px;
+      font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      color: #0f6b5e;
       margin-bottom: 2px;
+    }
+    .adm-expected--warn strong {
+      color: #a1520a;
     }
     .adm-load-btn {
       margin-top: auto;
       width: 100%;
-      border: none;
-      border-radius: 9px;
+      border: 1px solid #1b1a17;
+      border-radius: 8px;
       padding: 9px 14px;
       font-size: 12.5px;
-      font-weight: 800;
+      font-weight: 500;
       cursor: pointer;
-      color: #ffffff;
-      background: linear-gradient(135deg, #0f766e 0%, #059669 100%);
-      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
-      transition: transform 100ms ease, filter 140ms ease;
+      color: #faf9f6;
+      background: #1b1a17;
+      font-family: inherit;
+      transition: background-color 140ms ease, transform 90ms ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
     }
     .adm-load-btn:hover {
-      filter: brightness(1.07);
+      background: #2e2c27;
     }
     .adm-load-btn:active {
-      transform: scale(0.985);
+      transform: scale(0.99);
     }
 
     /* Vue Catalogue (sur index.html) */
@@ -683,19 +651,22 @@ function injectAdminStyles() {
     }
     .adm-track-card {
       background: #ffffff;
-      border: 1px solid #dbe2ea;
+      border: 1px solid #e6e2d9;
       border-radius: 12px;
-      padding: 13px 14px;
+      padding: 14px 15px;
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
     .adm-track-card__title {
-      font-size: 12px;
-      font-weight: 800;
-      color: #0f766e;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #868077;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #efece4;
     }
     .adm-track-link {
       text-decoration: none;
@@ -705,34 +676,30 @@ function injectAdminStyles() {
       gap: 8px;
       padding: 8px 10px;
       border-radius: 8px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      color: #0f172a;
+      background: #faf9f6;
+      border: 1px solid #efece4;
+      color: #181715;
       font-size: 12.5px;
-      font-weight: 700;
-      transition: all 120ms ease;
+      font-weight: 500;
+      transition: border-color 140ms ease, background-color 140ms ease;
     }
     .adm-track-link:hover {
-      border-color: #0f766e;
-      background: #f0fdfa;
-      color: #0f766e;
+      border-color: #b5afa2;
+      background: #f3f1eb;
     }
     .adm-track-link__cnt {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10.5px;
-      font-weight: 800;
-      color: #065f46;
-      background: #dcfce7;
-      padding: 2px 7px;
-      border-radius: 999px;
+      font-weight: 500;
+      color: #57534c;
       white-space: nowrap;
     }
 
     /* Pied de modale */
     .adm-foot {
-      padding: 10px 18px;
+      padding: 11px 22px;
       background: #ffffff;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid #efece4;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -744,16 +711,20 @@ function injectAdminStyles() {
       align-items: center;
       gap: 8px;
       font-size: 12px;
-      font-weight: 600;
-      color: #334155;
+      font-weight: 500;
+      color: #57534c;
       cursor: pointer;
       user-select: none;
     }
     .adm-switch input {
-      width: 15px;
-      height: 15px;
-      accent-color: #0f766e;
+      width: 14px;
+      height: 14px;
+      accent-color: #1b1a17;
       cursor: pointer;
+    }
+    .adm-foot__hint {
+      font-size: 12px;
+      color: #868077;
     }
     .adm-foot__right {
       display: flex;
@@ -761,50 +732,48 @@ function injectAdminStyles() {
       gap: 8px;
     }
     .adm-fbtn {
-      border: 1px solid #cbd5e1;
+      border: 1px solid #e6e2d9;
       background: #ffffff;
-      color: #334155;
+      color: #57534c;
       border-radius: 8px;
       padding: 6px 12px;
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 500;
       cursor: pointer;
+      font-family: inherit;
+      transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
     .adm-fbtn:hover {
-      border-color: #0f766e;
-      color: #0f766e;
-      background: #f0fdfa;
-    }
-    .adm-fbtn--reset {
-      border-color: #fecaca;
-      background: #fef2f2;
-      color: #b91c1c;
+      border-color: #b5afa2;
+      color: #181715;
+      background: #f3f1eb;
     }
     .adm-fbtn--reset:hover {
-      background: #fee2e2;
-      border-color: #ef4444;
-      color: #991b1b;
+      background: #fdf0ef;
+      border-color: #f5cbc7;
+      color: #b42318;
     }
 
-    /* Toast */
+    /* Toast discret */
     .adm-toast {
       position: fixed;
-      top: 12px;
+      top: 14px;
       left: 50%;
-      transform: translateX(-50%) translateY(-10px);
+      transform: translateX(-50%) translateY(-8px);
       z-index: 10000;
-      background: #0f172a;
-      color: #ecfdf5;
-      border: 1px solid #10b981;
+      background: #1b1a17;
+      color: #faf9f6;
+      border: 1px solid #2e2c27;
       border-radius: 999px;
       padding: 7px 16px;
       font-size: 12px;
-      font-weight: 700;
-      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.38);
+      font-weight: 500;
+      letter-spacing: -0.005em;
+      box-shadow: 0 10px 26px -10px rgba(24, 23, 21, 0.35);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 180ms ease, transform 180ms ease;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: opacity 160ms ease, transform 160ms ease;
+      font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
     }
     .adm-toast.is-show {
       opacity: 1;
@@ -827,13 +796,12 @@ function showAdminToast(text) {
   el.textContent = text;
   el.classList.add("is-show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("is-show"), 2800);
+  toastTimer = setTimeout(() => el.classList.remove("is-show"), 2600);
 }
 
 function readUnlockedFlag() {
   try {
     if (localStorage.getItem(STORAGE_KEY) === "1") return true;
-    // Migration douce si l'ancien flag sessionStorage existait
     if (sessionStorage.getItem(STORAGE_KEY) === "1") {
       localStorage.setItem(STORAGE_KEY, "1");
       return true;
@@ -916,7 +884,7 @@ export function initAdminMode({
     writeUnlockedFlag(false);
     destroyAll();
     playAdminChime(false);
-    showAdminToast("🔒 Mode Admin désactivé");
+    showAdminToast("Mode Admin désactivé");
   }
 
   function loadPreset(preset) {
@@ -929,7 +897,7 @@ export function initAdminMode({
     destroyModal();
     renderDock();
     renderGuide();
-    showAdminToast(`✅ Schéma chargé : ${preset.title}`);
+    showAdminToast(`Schéma chargé : ${preset.title}`);
   }
 
   function renderDock() {
@@ -942,21 +910,22 @@ export function initAdminMode({
     dockEl.setAttribute("aria-label", "Barre rapide Mode Admin");
 
     const countLabel = isHome
-      ? "Accès rapide (9 TP)"
-      : `Schémas de test (${presets.length})`;
+      ? "Catalogue (9 TP)"
+      : `Schémas (${presets.length})`;
 
     dockEl.innerHTML = `
-      <span class="adm-dock__pulse" aria-hidden="true"></span>
+      <span class="adm-dock__dot" aria-hidden="true"></span>
       <span class="adm-dock__tag">ADMIN · ${escapeHtml(isHome ? "ACCUEIL" : labId.toUpperCase())}</span>
       <button type="button" class="adm-dock__btn adm-dock__btn--primary" data-adm-open="1">
-        ⚡ ${escapeHtml(countLabel)}
+        ${escapeHtml(countLabel)}
       </button>
       ${
         onReset
-          ? `<button type="button" class="adm-dock__btn adm-dock__btn--ghost" data-adm-reset="1" title="Réinitialiser le banc">↺ Vider</button>`
+          ? `<button type="button" class="adm-dock__btn adm-dock__btn--ghost" data-adm-reset="1" title="Réinitialiser le banc">Vider</button>`
           : ""
       }
-      <button type="button" class="adm-dock__btn adm-dock__btn--exit" data-adm-exit="1" title="Quitter le mode Admin">×</button>
+      <span class="adm-dock__sep" aria-hidden="true"></span>
+      <button type="button" class="adm-dock__btn adm-dock__btn--exit" data-adm-exit="1" title="Quitter le mode Admin" aria-label="Quitter le mode Admin">&times;</button>
     `;
 
     dockEl.querySelector("[data-adm-open]")?.addEventListener("click", () => {
@@ -969,7 +938,7 @@ export function initAdminMode({
         onReset();
         activePreset = null;
         destroyGuide();
-        showAdminToast("↺ Banc réinitialisé");
+        showAdminToast("Banc réinitialisé");
       }
     });
 
@@ -1000,7 +969,7 @@ export function initAdminMode({
           <li>
             <label class="adm-guide__step${done ? " is-done" : ""}">
               <input type="checkbox" data-step-idx="${idx}" ${done ? "checked" : ""} />
-              <span><b>${idx + 1}.</b> ${escapeHtml(s)}</span>
+              <span><span class="adm-guide__step-num">0${idx + 1}.</span>${escapeHtml(s)}</span>
             </label>
           </li>`;
       })
@@ -1009,14 +978,14 @@ export function initAdminMode({
     guideEl.innerHTML = `
       <div class="adm-guide__head">
         <div class="adm-guide__title-wrap">
-          <div class="adm-guide__eyebrow">✓ Test actif · Guide de vérification</div>
+          <div class="adm-guide__eyebrow">Test actif · Vérification</div>
           <div class="adm-guide__title" title="${escapeHtml(activePreset.title)}">${escapeHtml(activePreset.title)}</div>
         </div>
         <div class="adm-guide__actions">
-          <button type="button" class="adm-guide__mini-btn" data-guide-reload="1" title="Recharger ce schéma">↺</button>
+          <button type="button" class="adm-guide__mini-btn" data-guide-reload="1" title="Recharger ce schéma">Recharger</button>
           <button type="button" class="adm-guide__mini-btn" data-guide-switch="1" title="Choisir un autre test">Tests</button>
           <button type="button" class="adm-guide__mini-btn" data-guide-toggle="1" title="Réduire / Ouvrir">${guideCollapsed ? "+" : "−"}</button>
-          <button type="button" class="adm-guide__mini-btn" data-guide-close="1" title="Masquer ce guide">×</button>
+          <button type="button" class="adm-guide__mini-btn" data-guide-close="1" title="Masquer ce guide">&times;</button>
         </div>
       </div>
       <div class="adm-guide__body">
@@ -1099,7 +1068,7 @@ export function initAdminMode({
                       (l) => `
                       <a class="adm-track-link" href="${resolveLabHref(l.id, labId)}">
                         <span>TP ${l.num} · ${escapeHtml(l.name)}</span>
-                        <span class="adm-track-link__cnt">${l.tests} tests →</span>
+                        <span class="adm-track-link__cnt">${l.tests} tests</span>
                       </a>`
                     )
                     .join("")}
@@ -1114,7 +1083,7 @@ export function initAdminMode({
         ${presets
           .map((p, idx) => {
             const tone = p.badgeTone || "ok";
-            const badgeText = p.badge || "Test fonctionnel";
+            const badgeText = p.badge || "Fonctionnel";
             const isActive = activePreset && activePreset.id === p.id;
             const tags = Array.isArray(p.tags) ? p.tags : [];
             const steps =
@@ -1124,15 +1093,16 @@ export function initAdminMode({
                   ? [p.testHint]
                   : [];
             const expected = p.expected || "";
+            const badgeClass = tone === "warn" ? "adm-badge adm-badge--warn" : "adm-badge";
 
             return `
               <article class="adm-card${isActive ? " is-active" : ""}">
                 <div class="adm-card__top">
                   <div class="adm-card__badges">
-                    <span class="adm-badge adm-badge--${escapeHtml(tone)}">${escapeHtml(badgeText)}</span>
-                    ${isActive ? `<span class="adm-badge adm-badge--active">✓ Actif</span>` : ""}
+                    <span class="${badgeClass}">${escapeHtml(badgeText)}</span>
+                    ${isActive ? `<span class="adm-badge adm-badge--active">Actif</span>` : ""}
                   </div>
-                  <span class="adm-card__idx">TEST 0${idx + 1}</span>
+                  <span class="adm-card__idx">0${idx + 1}</span>
                 </div>
 
                 <h3 class="adm-card__title">${escapeHtml(p.title)}</h3>
@@ -1160,14 +1130,14 @@ export function initAdminMode({
                   expected
                     ? `
                       <div class="adm-expected${tone === "warn" ? " adm-expected--warn" : ""}">
-                        <strong>✓ Résultat attendu</strong>
+                        <strong>Résultat attendu</strong>
                         ${escapeHtml(expected)}
                       </div>`
                     : ""
                 }
 
                 <button type="button" class="adm-load-btn" data-preset-idx="${idx}">
-                  ▶ Charger ce schéma sur le banc
+                  ${isActive ? "Recharger ce schéma" : "Charger ce schéma"}
                 </button>
               </article>`;
           })
@@ -1186,23 +1156,25 @@ export function initAdminMode({
     const subtitle =
       labSubtitle ||
       (isHome
-        ? "Le Mode Admin reste actif dans tous les onglets. Choisissez un laboratoire ci-dessous pour charger instantanément ses schémas validés."
-        : "Chargez un montage complet en 1 clic pour vérifier instantanément le câblage, les composants interactifs et les protections.");
+        ? "Le Mode Admin reste actif dans tous les onglets. Sélectionnez un laboratoire pour accéder à ses schémas validés."
+        : "Chargez un montage complet en un clic pour vérifier le câblage, les composants interactifs et les protections.");
 
     modalEl = document.createElement("div");
     modalEl.className = "adm-backdrop";
     modalEl.setAttribute("role", "dialog");
     modalEl.setAttribute("aria-modal", "true");
-    modalEl.setAttribute("aria-label", "Studio Mode Admin");
+    modalEl.setAttribute("aria-label", "Mode Admin");
 
     modalEl.innerHTML = `
       <div class="adm-modal">
         <header class="adm-head">
           <div>
-            <div class="adm-head__badges">
-              <span class="adm-pill">⚡ MODE ADMIN</span>
-              <span class="adm-pill adm-pill--subtle">${isHome ? "20 SCHÉMAS PRÊTS" : `${presets.length} SCHÉMAS DE TEST`}</span>
-              <span class="adm-pill adm-pill--subtle" title="Raccourci clavier secret">↑ ↓ ↑ ↓ ← → ← →</span>
+            <div class="adm-head__meta">
+              <span class="adm-head__eyebrow">Mode Admin</span>
+              <span class="adm-head__dot" aria-hidden="true">/</span>
+              <span>${isHome ? "20 schémas disponibles" : `${presets.length} schémas disponibles`}</span>
+              <span class="adm-head__dot" aria-hidden="true">/</span>
+              <span title="Séquence clavier">↑ ↓ ↑ ↓ ← → ← →</span>
             </div>
             <h2 class="adm-head__title">${escapeHtml(fullTitle)}</h2>
             <p class="adm-head__sub">${escapeHtml(subtitle)}</p>
@@ -1213,23 +1185,11 @@ export function initAdminMode({
           </div>
         </header>
 
-        <nav class="adm-nav" aria-label="Changer rapidement de laboratoire">
+        <nav class="adm-nav" aria-label="Changer de laboratoire">
           ${buildLabSwitcherHtml()}
         </nav>
 
         <div class="adm-body">
-          ${
-            !isHome
-              ? `
-                <div class="adm-howto">
-                  <div class="adm-howto__steps">
-                    <span class="adm-howto__item"><span class="adm-howto__num">1</span> Choisissez un scénario de test</span>
-                    <span class="adm-howto__item"><span class="adm-howto__num">2</span> Cliquez sur <b>Charger ce schéma</b></span>
-                    <span class="adm-howto__item"><span class="adm-howto__num">3</span> Suivez le guide interactif en bas à gauche</span>
-                  </div>
-                </div>`
-              : ""
-          }
           ${buildPresetsGridHtml()}
         </div>
 
@@ -1240,14 +1200,14 @@ export function initAdminMode({
                 ? `
                   <label class="adm-switch">
                     <input type="checkbox" data-adm-autopw="1" ${autoPower ? "checked" : ""} />
-                    <span>Mettre automatiquement le banc sous tension après chargement</span>
+                    <span>Mettre sous tension au chargement</span>
                   </label>`
-                : `<span style="font-size:12px;color:#64748b;">Astuce : le Mode Admin reste actif même si vous changez de TP ou d'onglet.</span>`
+                : `<span class="adm-foot__hint">Le Mode Admin reste actif lors du changement de TP ou d'onglet.</span>`
             }
           </div>
           <div class="adm-foot__right">
-            ${onReset ? `<button type="button" class="adm-fbtn adm-fbtn--reset" data-adm-reset="1">↺ Vider le banc</button>` : ""}
-            <button type="button" class="adm-fbtn" data-adm-close="1">Fermer (Échap)</button>
+            ${onReset ? `<button type="button" class="adm-fbtn adm-fbtn--reset" data-adm-reset="1">Vider le banc</button>` : ""}
+            <button type="button" class="adm-fbtn" data-adm-close="1">Fermer</button>
           </div>
         </footer>
       </div>
@@ -1279,7 +1239,7 @@ export function initAdminMode({
         activePreset = null;
         destroyGuide();
         renderModal();
-        showAdminToast("↺ Banc réinitialisé");
+        showAdminToast("Banc réinitialisé");
       }
     });
 
@@ -1319,15 +1279,14 @@ export function initAdminMode({
         modalOpen = true;
         renderDock();
         renderModal();
-        showAdminToast("🔓 Mode Admin activé — Studio de test ouvert");
+        showAdminToast("Mode Admin activé");
       } else {
         destroyAll();
-        showAdminToast("🔒 Mode Admin désactivé");
+        showAdminToast("Mode Admin désactivé");
       }
     }
   });
 
-  // Synchronisation entre onglets
   window.addEventListener("storage", (e) => {
     if (e.key !== STORAGE_KEY) return;
     if (isUnlocked()) {
