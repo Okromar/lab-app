@@ -1,7 +1,7 @@
 /**
  * labs/lab03/app.js — Labo 03 : Électropneumatique (Commande 24 V DC + Air 6 bar)
  */
-import { initEreaWorkbench } from "../../shared/js/erea-workbench.js?v=admin2";
+import { initEreaWorkbench } from "../../shared/js/erea-workbench.js?v=admin3";
 import { labImages } from "./assets/images.js";
 import { labConnectors, LAB_CONNECTOR_KEYS } from "./assets/connectors.js";
 
