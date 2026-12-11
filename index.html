@@ -284,8 +284,10 @@
 
     <script type="module">
       import { initTopbar } from "./shared/js/nav.js";
+      import { initAdminMode } from "./shared/js/admin-mode.js?v=admin2";
 
       initTopbar({ currentPage: "home" });
+      initAdminMode({ labId: "home", labTitle: "Accueil & Catalogue" });
     </script>
   </body>
 </html>

@@ -17,8 +17,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js";
-import { EREA_ADMIN_PRESETS } from "./admin-presets.js";
+import { initAdminMode } from "./admin-mode.js?v=admin2";
+import { EREA_ADMIN_PRESETS } from "./admin-presets.js?v=admin2";
 
 export { EREA_CATALOG };
 
@@ -2703,7 +2703,12 @@ export function initEreaWorkbench({
 
   const saved = storage.load();
   if (saved && Array.isArray(saved.comps) && saved.comps.length > 0) {
-    applySnapshot(saved);
+    try {
+      applySnapshot(saved);
+    } catch (err) {
+      console.warn("Restauration sauvegarde EREA impossible, réinitialisation :", err);
+      applySnapshot({ comps: [], wires: [] });
+    }
   }
   const initSnap = captureSnapshot();
   lastPersistedSig = JSON.stringify(initSnap);
@@ -2716,7 +2721,13 @@ export function initEreaWorkbench({
 
   initAdminMode({
     labId: mode === "elec" ? "lab01" : mode === "pneu" ? "lab02" : "lab03",
-    labTitle: mode === "elec" ? "Logique 24V" : mode === "pneu" ? "Pneumatique" : "Électropneumatique",
+    labTitle: mode === "elec" ? "Logique câblée 24 V DC" : mode === "pneu" ? "Pneumatique 6 bar" : "Électropneumatique",
+    labSubtitle:
+      mode === "elec"
+        ? "Banc EREA 24 V DC : auto-maintien par relais 4 RT, verrouillage croisé et inversion moteur."
+        : mode === "pneu"
+          ? "Circuit pneumatique 6 bar : distributeur bistable 5/2, cellule logique ET et galets fin de course."
+          : "Couplage commande électrique 24 V DC et puissance pneumatique 6 bar : cycles auto et arrêt d'urgence.",
     presets: EREA_ADMIN_PRESETS[mode] || [],
     supportsAutoPower: true,
     onLoadPreset: (preset, { autoPower } = {}) => {
@@ -2730,13 +2741,16 @@ export function initEreaWorkbench({
       updatePowerUI();
       drawWires();
       renderRightDiagram();
-      storage.save(captureSnapshot());
+      const loadedSnap = captureSnapshot();
+      history.push(loadedSnap);
+      storage.save(loadedSnap);
     },
     onReset: () => {
       eng.power = false;
       eng.short = false;
       applySnapshot({ comps: [], wires: [] });
       updatePowerUI();
+      history.reset(captureSnapshot());
       storage.clear();
     },
   });

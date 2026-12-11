@@ -15,7 +15,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin2";
 
 const COLS = 12;
 const ROWS = 10;
@@ -1547,13 +1547,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initAdminMode({
     labId: "lab04",
-    labTitle: "Pile 9V & Ligne NiCr",
+    labTitle: "Pile 9 V & Ligne de distribution",
+    labSubtitle: "Platine DC 120 points : mesure de résistance interne R_pile sur boîte à décades et rendement η d'une ligne NiCr.",
     presets: [
       {
         id: "lab04-pile-rint",
-        title: "Test 1 · Mesure R_pile (Pile 9V + Décade 10 Ω)",
-        desc: "Pile 9 V reliée via l'interrupteur (fermé) et DMM-2 (mA) à la boîte à décades (10 Ω), avec DMM-1 (V) aux bornes de la pile.",
-        testHint: "Lit ~7,63 V et ~763 mA en charge ; ouvrez l'interrupteur → 9,000 V à vide (R_pile = 1,80 Ω).",
+        badge: "Mesure R interne",
+        badgeTone: "measure",
+        title: "Mesure R_pile (Pile 9 V + Boîte à décades 10 Ω)",
+        desc: "Pile 9 V câblée via l'interrupteur (fermé) et DMM-2 en ampèremètre (mA) sur la boîte à décades réglée à 10 Ω, avec DMM-1 en voltmètre aux bornes de la pile.",
+        tags: ["Pile 9 V", "Décade 10 Ω", "Interrupteur", "DMM-1 (V) · DMM-2 (mA)"],
+        steps: [
+          "Relevez la tension en charge sur DMM-1 (~7,63 V) et le courant sur DMM-2 (~763 mA).",
+          "Ouvrez l'interrupteur sur la platine pour mesurer la fem à vide E = 9,000 V.",
+          "Changez la valeur de la décade (ex. 20 Ω ou 50 Ω) pour vérifier R_pile = (E − U) / I ≈ 1,80 Ω.",
+        ],
+        expected: "À vide U = 9,000 V ; en charge sur 10 Ω : U ≈ 7,63 V et I ≈ 763 mA, soit une résistance interne R_pile ≈ 1,80 Ω.",
         apply: () => {
           clearAllLab04();
           state.decadeDigits = { 1000: 0, 100: 0, 10: 1, 1: 0 };
@@ -1581,9 +1590,17 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         id: "lab04-ligne-nicr",
-        title: "Test 2 · Ligne NiCr (2×50 cm) + Lampe 6 V",
-        desc: "Alimentation 6 V → DMM-2 (mA) → Ligne NiCr → Lampe, avec DMM-1 (U entrée) et DMM-3 (U lampe) pour mesurer ΔU et le rendement η.",
-        testHint: "Observez la lampe allumée, la chute de tension en ligne (U1 − U3) et variez Us sur l'alimentation !",
+        badge: "Rendement η",
+        badgeTone: "ok",
+        title: "Ligne NiCr (2×50 cm) + Lampe 6 V",
+        desc: "Alimentation 6 V → DMM-2 (mA) → Ligne résistive Nickel-Chrome → Lampe, avec DMM-1 en entrée et DMM-3 aux bornes de la lampe pour quantifier la chute ΔU et le rendement η.",
+        tags: ["Alim 6 V", "Ligne NiCr 2×50 cm", "Lampe 6 V", "DMM-1 / DMM-2 / DMM-3"],
+        steps: [
+          "Comparez la tension d'entrée DMM-1 (6,00 V) et la tension lampe DMM-3 pour lire la chute de tension ΔU.",
+          "Relevez le courant I sur DMM-2 et vérifiez l'éclairement de la lampe.",
+          "Faites varier la tension Us sur l'alimentation pour observer l'évolution des pertes Joule en ligne.",
+        ],
+        expected: "La lampe s'allume ; DMM-3 affiche une tension nettement inférieure à DMM-1 à cause de la résistance de la ligne NiCr (rendement η = U3 / U1).",
         apply: () => {
           clearAllLab04();
           state.us = 6.0;

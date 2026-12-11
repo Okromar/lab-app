@@ -13,7 +13,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin2";
 
 const LAB_ID = "lab06";
 const COLS = 12;
@@ -2443,13 +2443,22 @@ function initLab06() {
 
   initAdminMode({
     labId: "lab06",
-    labTitle: "Circuit RC & Oscillo",
+    labTitle: "Circuit RC · Charge & Décharge",
+    labSubtitle: "Observation à l'oscilloscope MP720781 de la réponse transitoire u_C(t) et mesure de la constante de temps τ = R·C.",
     presets: [
       {
         id: "lab06-rc-simple",
-        title: "Test 1 · Circuit RC simple (100 kΩ · 10 µF · τ = 1 s)",
-        desc: "Inverseur AOIP + R = 100 kΩ + C1 = 10 µF alimentés sous 5 V avec sonde oscilloscope CH1/COM aux bornes de C1.",
-        testHint: "Charge lancée immédiatement → observez u_C(t) monter vers 5 V avec τ = 1,0 s, puis basculez en Décharge !",
+        badge: "Transitoire τ = 1 s",
+        badgeTone: "ok",
+        title: "Circuit RC simple (100 kΩ · 10 µF · τ = 1,0 s)",
+        desc: "Inverseur AOIP + résistance 100 kΩ + condensateur C1 (10 µF) sous 5 V, sonde oscilloscope CH1/COM aux bornes de C1 avec charge lancée automatiquement.",
+        tags: ["R = 100 kΩ", "C1 = 10 µF", "τ = 1,0 s", "Oscillo CH1 (1 V/div · 1 s/div)"],
+        steps: [
+          "Observez la courbe exponentielle u_C(t) grimper sur l'oscilloscope jusqu'à 5,0 V (régime permanent atteint à ~5τ = 5 s).",
+          "Basculez l'inverseur sur Décharge pour observer la décroissance vers 0 V.",
+          "Activez les curseurs T1/T2 et U1/U2 pour vérifier u_C(τ) = 63 % × 5 V ≈ 3,16 V.",
+        ],
+        expected: "La courbe atteint 3,16 V après 1 division horizontale (τ = 1,0 s) puis se stabilise à 5,0 V.",
         apply: () => {
           clearBoard();
           state.us = 5.0;
@@ -2479,9 +2488,17 @@ function initLab06() {
       },
       {
         id: "lab06-rc-double",
-        title: "Test 2 · Condensateurs C1 // C2 (57 µF · τ = 5,7 s)",
-        desc: "C1 (10 µF) et C2 (47 µF) en parallèle avec R = 100 kΩ sous 5 V (base de temps 2 s/div) pour comparer la constante τ.",
-        testHint: "Observez la charge 5,7× plus lente (τ = 5,7 s) et mesurez τ avec les curseurs T1/T2 !",
+        badge: "Association C1 // C2",
+        badgeTone: "measure",
+        title: "Condensateurs C1 // C2 (57 µF · τ = 5,7 s)",
+        desc: "C1 (10 µF) et C2 (47 µF) associés en parallèle (Ceq = 57 µF) avec R = 100 kΩ sous 5 V et base de temps ajustée à 2 s/div pour comparer la constante de temps.",
+        tags: ["C1 // C2 = 57 µF", "R = 100 kΩ", "τ = 5,7 s", "Base de temps 2 s/div"],
+        steps: [
+          "Observez la charge 5,7 fois plus lente que dans le Test 1.",
+          "Mesurez avec les curseurs le temps nécessaire pour atteindre 3,16 V (63 % de 5 V).",
+          "Basculez en Décharge ou testez l'impédance 1 MΩ pour voir son influence sur la constante de temps.",
+        ],
+        expected: "La constante de temps mesurée vaut τ = 100 kΩ × 57 µF = 5,7 s (environ 2,85 divisions à 2 s/div).",
         apply: () => {
           clearBoard();
           state.us = 5.0;

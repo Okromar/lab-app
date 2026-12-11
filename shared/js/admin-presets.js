@@ -1,6 +1,6 @@
 /**
- * shared/js/admin-presets.js — Catalogue complet des schémas de test validés
- * pour le Mode Admin (au moins 2 montages complets et testables pour chacun des 9 labos).
+ * shared/js/admin-presets.js — Catalogue complet et détaillé des schémas de test validés
+ * pour le Mode Admin (Labo 1 EREA : TP 01–03 et Labo 3 Indus : TP 07–09).
  */
 
 import { EREA_CATALOG } from "../assets/erea/connectors.js";
@@ -29,9 +29,17 @@ export const EREA_ADMIN_PRESETS = {
   elec: [
     {
       id: "lab01-automaintien",
-      title: "Test 1 · Auto-maintien KA1 + Voyant H1",
-      desc: "Montage marche/arrêt S1/S0 avec auto-maintien par contact 11-14 de KA1 et voyant vert H1 sur 21-24.",
-      testHint: "Cliquez S1 → KA1 colle et H1 reste allumé ; cliquez S0 pour couper.",
+      badge: "Fonctionnel",
+      badgeTone: "ok",
+      title: "Auto-maintien KA1 + Voyant H1",
+      desc: "Montage marche/arrêt prioritaire sur S0 avec auto-maintien électrique de la bobine KA1 par son contact NO 11-14 et signalisation par le voyant vert H1 sur 21-24.",
+      tags: ["24 V DC", "S0 (NF 11-12)", "S1 (NO 13-14)", "KA1 (11-14 / 21-24)", "Voyant H1"],
+      steps: [
+        "Cliquez une impulsion sur le bouton vert S1 (Marche).",
+        "Observez le maintien de la bobine KA1 et l'état du voyant H1 après relâchement de S1.",
+        "Cliquez sur le bouton rouge S0 (Arrêt) pour ouvrir la boucle d'auto-maintien.",
+      ],
+      expected: "KA1 reste collé après relâchement de S1 et H1 reste allumé en vert ; un clic sur S0 retombe immédiatement KA1 et éteint H1.",
       build: () => ({
         comps: [
           ereaComp("panel_beige", "PL1", 56, 36),
@@ -58,9 +66,17 @@ export const EREA_ADMIN_PRESETS = {
     },
     {
       id: "lab01-moteur-2sens",
-      title: "Test 2 · Moteur CC 2 sens + Verrouillage NF",
-      desc: "Inversion de polarité sur moteur M1 via relais KD (KA1) / KG (KA2) avec verrouillage croisé 11-12.",
-      testHint: "Maintenez S1 (sens horaire) ou S2 (sens antihoraire) ; Maj+clic sur S1/S2 pour tester le verrouillage.",
+      badge: "Sécurité / Pont en H",
+      badgeTone: "info",
+      title: "Moteur CC 2 sens + Verrouillage croisé NF",
+      desc: "Inversion de polarité sur le moteur M1 par pont en H câblé sur les relais KD (KA1) et KG (KA2), sécurisé par verrouillage électrique croisé (11-12).",
+      tags: ["Pont en H", "KA1 (KD)", "KA2 (KG)", "Verrouillage 11-12", "Moteur M1"],
+      steps: [
+        "Maintenez S1 (vert) pour faire tourner le moteur M1 dans le sens horaire.",
+        "Relâchez S1 puis maintenez S2 (bleu) pour inverser le sens de rotation.",
+        "Verrouillez S1 avec Maj+clic puis cliquez S2 pour vérifier le verrouillage croisé.",
+      ],
+      expected: "M1 tourne dans les deux sens selon S1/S2 ; grâce aux contacts NF 11-12 croisés, KA1 et KA2 ne peuvent jamais coller en même temps (aucun court-circuit).",
       build: () => ({
         comps: [
           ereaComp("panel_beige", "PL1", 40, 32),
@@ -101,9 +117,17 @@ export const EREA_ADMIN_PRESETS = {
   pneu: [
     {
       id: "lab02-v52-manuel",
-      title: "Test 1 · Vérin Double Effet A sur 5/2 (m1/m2)",
-      desc: "Source 6 bar + nourrice N1 alimentant le distributeur bistable 5/2 D1 et deux poussoirs 3/2 m1/m2.",
-      testHint: "Appuyez sur m1 pour faire sortir le vérin A, puis sur m2 pour le faire rentrer.",
+      badge: "Fonctionnel",
+      badgeTone: "ok",
+      title: "Vérin Double Effet A sur distributeur 5/2 (m1/m2)",
+      desc: "Alimentation pneumatique 6 bar distribuée via la nourrice N1 vers le distributeur bistable 5/2 D1 et deux boutons poussoirs 3/2 (m1 pour sortie, m2 pour rentrée).",
+      tags: ["Air 6 bar", "Nourrice N1", "Distributeur 5/2 D1", "Poussoirs m1/m2", "Vérin A"],
+      steps: [
+        "Cliquez brièvement sur m1 (pilotage 14) pour basculer D1 et sortir la tige du vérin A.",
+        "Constatez que la tige reste sortie après relâchement (mémoire bistable du 5/2).",
+        "Cliquez sur m2 (pilotage 12) pour inverser D1 et faire rentrer la tige.",
+      ],
+      expected: "Le vérin A sort complètement sur m1, reste en position grâce au distributeur bistable 5/2, puis rentre sur m2.",
       build: () => ({
         comps: [
           ereaComp("src", "AIR1", 64, 460),
@@ -127,9 +151,17 @@ export const EREA_ADMIN_PRESETS = {
     },
     {
       id: "lab02-bimanuelle-auto",
-      title: "Test 2 · Bimanuelle (Cellule ET) + Retour auto a1",
-      desc: "Sortie du vérin A par commande ET (m1 · m2) et rentrée automatique dès activation du galet fin de course a1.",
-      testHint: "Verrouillez m1 (Maj+clic) puis cliquez m2 → A sort jusqu'à a1 et rentre automatiquement !",
+      badge: "Logique ET + Cycle",
+      badgeTone: "info",
+      title: "Commande bimanuelle (Cellule ET) + Retour auto a1",
+      desc: "Sécurité bimanuelle : la sortie du vérin A exige m1 ET m2 simultanés (cellule ET1). En fin de course sortie, le galet a1 pilote 12 et déclenche la rentrée automatique.",
+      tags: ["Cellule ET1", "Raccord T1", "Galet fin de course a1", "Cycle A+ / A−"],
+      steps: [
+        "Cliquez seul sur m1 ou seul sur m2 : vérifiez que le vérin ne bouge pas.",
+        "Maintenez m1 verrouillé (Maj+clic sur m1), puis cliquez sur m2.",
+        "Relâchez m1 (Maj+clic) et observez la fin de course sur le galet a1.",
+      ],
+      expected: "Le vérin A ne sort qu'avec m1 ET m2 ensemble ; dès qu'il atteint a1, le galet déclenche D1.12 et la tige rentre automatiquement.",
       build: () => ({
         comps: [
           ereaComp("src", "AIR1", 44, 490),
@@ -163,9 +195,17 @@ export const EREA_ADMIN_PRESETS = {
   epneu: [
     {
       id: "lab03-cycle-auto",
-      title: "Test 1 · Aller-retour auto A+/A− (EV 5/2 + Galet a1)",
-      desc: "Commande 24V DC sur électrovanne bistable V1 : S1 lance A+, le capteur électrique a1 déclenche Y2 (A−) + H1.",
-      testHint: "Cliquez S1 → A sort, actionne le galet a1, allume H1 et rentre automatiquement !",
+      badge: "Cycle auto",
+      badgeTone: "ok",
+      title: "Aller-retour automatique A+ / A− (EV 5/2 + Galet a1)",
+      desc: "Commande électrique 24 V DC pilotant l'électrovanne bistable 5/2 V1 : S1 excite Y1 (sortie), le capteur fin de course électrique a1 excite Y2 (retour) et allume H1.",
+      tags: ["24 V + Air 6 bar", "EV 5/2 V1 (Y1/Y2)", "Capteur a1", "Voyant H1"],
+      steps: [
+        "Cliquez une impulsion sur le bouton vert S1 pour exciter la bobine Y1.",
+        "Suivez la sortie du vérin A jusqu'au déclenchement automatique du capteur a1.",
+        "Observez l'impulsion sur le voyant H1 et le retour automatique de la tige.",
+      ],
+      expected: "Un seul clic sur S1 réalise le cycle complet A+ puis A− automatiquement avec allumage bref de H1 en fin de course a1.",
       build: () => ({
         comps: [
           ereaComp("psu_erea", "PSU1", 56, 70),
@@ -196,9 +236,17 @@ export const EREA_ADMIN_PRESETS = {
     },
     {
       id: "lab03-ev32-automaintien",
-      title: "Test 2 · EV 3/2 monostable + Relais KA1 + AU/S0",
-      desc: "Maintien électrique d'un vérin simple effet par KA1 (auto-maintien 11-14) avec chaîne d'arrêt AU1 + S0.",
-      testHint: "Cliquez S1 → KA1 maintient YV1 et A reste sorti ; S0 ou AU1 coupe et le ressort rentre A.",
+      badge: "Sécurité AU/S0",
+      badgeTone: "info",
+      title: "EV 3/2 monostable + Maintien KA1 + Arrêt d'urgence AU1",
+      desc: "Maintien électrique d'un vérin simple effet (rappel ressort) via l'auto-maintien du relais KA1 (11-14) protégé en amont par la chaîne d'arrêt AU1 + S0.",
+      tags: ["Arrêt d'urgence AU1", "Relais KA1", "EV 3/2 YV1", "Vérin simple effet A"],
+      steps: [
+        "Cliquez sur S1 : KA1 s'auto-maintient, alimente YV1 + H1 et maintient le vérin A sorti.",
+        "Cliquez sur l'arrêt d'urgence AU1 (coup de poing) ou sur S0 pour couper KA1.",
+        "Réarmez AU1 si enclenché, puis relancez S1 pour confirmer le redémarrage.",
+      ],
+      expected: "Le vérin simple effet reste sorti tant que KA1 est maintenu ; dès qu'AU1 ou S0 s'ouvre, YV1 retombe et le ressort ramène immédiatement la tige.",
       build: () => ({
         comps: [
           ereaComp("psu_erea", "PSU1", 46, 58),
@@ -242,9 +290,17 @@ export const INDUS_ADMIN_PRESETS = {
   tp1: [
     {
       id: "lab07-automaintien",
-      title: "Test 1 · Auto-maintien KM1 + H1 via Bornier X22",
-      desc: "Câblage complet X21 → Q0 → Q1 → X22 ↔ Poste 2 (S0/S1/H1) + auto-maintien KM1 (13-14) et voyant H1 (33-34).",
-      testHint: "Cliquez S1 → KM1 colle et H1 s'allume ; testez S0 ou ouvrez le sectionneur orange X22:1 !",
+      badge: "Fonctionnel",
+      badgeTone: "ok",
+      title: "Auto-maintien KM1 + Voyant H1 via Bornier X22",
+      desc: "Câblage industriel complet depuis le bornier d'arrivée X21 → différentiel Q0 → disjoncteur Q1 → bornier X22 ↔ Poste 2 (S0/S1/H1) avec auto-maintien KM1 (13-14) et signalisation H1 (33-34).",
+      tags: ["X21 → Q0 → Q1", "Bornier X22 (1..5)", "KM1 (13-14 / 33-34)", "Poste 2 (S0/S1/H1)"],
+      steps: [
+        "Cliquez sur le bouton vert S1 dans le boîtier Poste 2 pour enclencher KM1.",
+        "Vérifiez que KM1 reste collé (plongeur enfoncé) et que le voyant vert H1 s'allume.",
+        "Cliquez sur S0 pour arrêter, ou testez le bouton bleu « T » sur Q0 pour simuler un déclenchement différentiel.",
+      ],
+      expected: "KM1 s'auto-maintient et H1 s'allume en vert ; S0 coupe proprement la commande ; ouvrir Q0, Q1 ou un sectionneur orange X22:1 coupe immédiatement le circuit.",
       build: () => ({
         comps: [
           indusComp("diff", "Q0", 432, 117),
@@ -286,9 +342,17 @@ export const INDUS_ADMIN_PRESETS = {
     },
     {
       id: "lab07-tempo-kt1",
-      title: "Test 2 · Temporisation ON-DELAY KT1 (3 s) → H1",
-      desc: "Auto-maintien KM1 avec bobine KT1 en parallèle ; le voyant vert H1 s'allume 3 s après via le contact NO 67-68.",
-      testHint: "Cliquez S1 → KM1 colle, KT1 décompte 3 s (molette réglable !) puis H1 s'allume.",
+      badge: "Temporisation",
+      badgeTone: "info",
+      title: "Temporisation ON-DELAY KT1 (3 s) → Voyant H1",
+      desc: "Bobine du bloc temporisé LADT0 (KT1) câblée en parallèle de KM1. Le voyant H1 est alimenté par le contact NO temporisé 67-68 après expiration du délai réglé sur la molette.",
+      tags: ["LADT0 KT1 (3,0 s)", "Contact NO 67-68", "Molette réglable", "KM1 + H1"],
+      steps: [
+        "Cliquez sur S1 : KM1 colle immédiatement et la temporisation KT1 démarre son décompte.",
+        "Attendez 3 secondes et observez la bascule du contact 67-68 allumant le voyant vert H1.",
+        "Essayez de tourner la molette de KT1 (glisser ou molette souris) puis relancez S0 → S1 pour tester un autre délai.",
+      ],
+      expected: "KM1 colle dès l'appui sur S1, KT1 décompte exactement la durée affichée (3,0 s par défaut) puis ferme 67-68 pour allumer H1.",
       build: () => ({
         comps: [
           indusComp("diff", "Q0", 432, 117),
@@ -327,14 +391,44 @@ export const INDUS_ADMIN_PRESETS = {
         ],
       }),
     },
+    {
+      id: "lab07-bornier-sectionneur",
+      badge: "Diagnostic Bornier",
+      badgeTone: "warn",
+      title: "Test Bornier Wago · Sectionneur X22:1 ouvert + Pontage X21",
+      desc: "Montage auto-maintien identique au Test 1 mais avec le sectionneur orange Wago X22:1 volontairement ouvert et un peigne de pontage posé entre X21:1 et X21:2.",
+      tags: ["Sectionneur X22:1 OUVERT", "Pontage Wago X21:1-2", "LEDs X22 ↔ P2_X22"],
+      steps: [
+        "Cliquez sur S1 : rien ne démarre car le couteau orange X22:1 isole le Poste 2 (LED éteinte sur P2_X22:1).",
+        "Repérez le sectionneur orange levé sur la borne 1 du bornier X22 (en bas à droite) et cliquez dessus pour le refermer.",
+        "Cliquez à nouveau sur S1 : KM1 colle et H1 s'allume ! Observez aussi le pontage actif entre X21:1 et X21:2.",
+      ],
+      expected: "Tant que le sectionneur orange X22:1 est ouvert, le Poste 2 est isolé en sécurité ; dès qu'il est refermé, l'auto-maintien KM1 + H1 fonctionne normalement.",
+      build: () => {
+        const base = INDUS_ADMIN_PRESETS.tp1[0].build();
+        base.borniers = {
+          X21: { bridges: { 1: true } },
+          X22: { openKnives: { 1: true } },
+        };
+        return base;
+      },
+    },
   ],
 
   tp2: [
     {
       id: "lab08-2sens-complet",
-      title: "Test 1 · Moteur 2 sens complet + Verrouillage + F1",
-      desc: "Inversion KM1/KM2 avec auto-maintien 13-14, verrouillage électrique croisé 21-22, relais thermique F1 (95-96 / 97-98) et voyants H1/H2.",
-      testHint: "S1 → Antihoraire (↺) + H1 ; S0 arrête ; S2 → Horaire (↻) ; STOP sur F1 → Défaut + H2 rouge !",
+      badge: "Fonctionnel",
+      badgeTone: "ok",
+      title: "Moteur 2 sens complet + Verrouillage 21-22 + Thermique F1",
+      desc: "Inversion de sens triphasée KM1 (↺) / KM2 (↻) avec auto-maintiens 13-14, verrouillage électrique croisé 21-22, protection thermique LRD08 F1 (95-96 en série, 97-98 sur H2 rouge) et voyant marche H1.",
+      tags: ["KM1 / KM2", "Verrouillage 21-22", "Relais F1 (95-96 / 97-98)", "Moteur M1 3~", "H1 / H2"],
+      steps: [
+        "Cliquez sur S1 → KM1 colle, H1 s'allume et le moteur M1 tourne en sens antihoraire (↺). Cliquez S2 en marche : le verrouillage 21-22 bloque KM2.",
+        "Cliquez sur S0 (arrêt), puis sur S2 → KM2 colle et M1 inverse son sens en horaire (↻).",
+        "Cliquez sur le bouton rouge STOP du relais thermique F1 (LRD08) pour simuler une surcharge, puis réarmez avec le bouton bleu RESET.",
+      ],
+      expected: "Les deux sens fonctionnent avec passage obligatoire par S0 ; un déclenchement de F1 coupe immédiatement le moteur et allume le voyant défaut rouge H2.",
       build: () => ({
         comps: [
           indusComp("diff", "Q0", 432, 117),
@@ -395,9 +489,17 @@ export const INDUS_ADMIN_PRESETS = {
     },
     {
       id: "lab08-defaut-verrouillage",
-      title: "Test 2 · Défaut sans verrouillage 21-22 (Test Q1)",
-      desc: "Variante volontairement câblée SANS verrouillage électrique 21-22 pour tester la détection de court-circuit puissance.",
-      testHint: "Cliquez S1 puis S2 → KM1 et KM2 collent ensemble, déclenchant la protection court-circuit Q1 !",
+      badge: "Défaut / Sécurité",
+      badgeTone: "warn",
+      title: "Défaut sans verrouillage 21-22 (Test disjonction Q1)",
+      desc: "Variante volontairement câblée SANS contacts NF de verrouillage croisé 21-22 entre KM1 et KM2 afin de démontrer le risque de court-circuit entre phases L1 et L3.",
+      tags: ["SANS verrouillage 21-22", "Court-circuit 400 V", "Déclenchement Q1"],
+      steps: [
+        "Cliquez sur S1 pour enclencher KM1 (moteur démarre en sens 1).",
+        "Sans appuyer sur S0, cliquez directement sur S2 pour enclencher KM2 en même temps.",
+        "Observez l'alerte de court-circuit et le déclenchement immédiat de la protection.",
+      ],
+      expected: "KM1 et KM2 collent simultanément → le simulateur détecte le court-circuit triphasé L1-L3 et fait disjoncter l'installation en sécurité.",
       build: () => ({
         comps: [
           indusComp("diff", "Q0", 432, 117),
@@ -442,9 +544,17 @@ export const INDUS_ADMIN_PRESETS = {
   tp3: [
     {
       id: "lab09-yd-complet",
-      title: "Test 1 · Démarrage Étoile-Triangle complet (3 s)",
-      desc: "KM1 (Ligne) + KT1 (3 s) + KM2 (Étoile Y via 55-56) + KM3 (Triangle Δ via 67-68) avec verrouillage croisé KM2/KM3 et F1.",
-      testHint: "Cliquez S1 → ÉTOILE (Y, pic ~14 A), puis bascule auto en TRIANGLE (Δ, 7,2 A) après 3 s !",
+      badge: "Fonctionnel",
+      badgeTone: "ok",
+      title: "Démarrage Étoile-Triangle complet (Y → Δ · 3,0 s)",
+      desc: "Séquence complète 3 contacteurs : KM1 (Ligne) + KT1 (3 s) + KM2 (Étoile Y via KT1.55-56) puis bascule automatique sur KM3 (Triangle Δ via KT1.67-68) avec verrouillage croisé KM2/KM3 et protection thermique F1.",
+      tags: ["KM1 Ligne", "KM2 Étoile (55-56)", "KM3 Triangle (67-68)", "KT1 (3,0 s)", "F1 + H1/H2"],
+      steps: [
+        "Cliquez sur S1 : observez KM1 + KM2 coller ensemble (mode ÉTOILE Y) et le courant réduit (~14 A).",
+        "Attendez 3 secondes : KT1 ouvre 55-56 (KM2 retombe) puis ferme 67-68 (KM3 colle → mode TRIANGLE Δ à 7,2 A).",
+        "Ouvrez l'onglet « Puissance 3~ » dans le panneau droit pour visualiser la commutation Y → Δ en direct, puis testez S0 ou F1.",
+      ],
+      expected: "Le moteur démarre en douceur en Étoile (Y, courant divisé par 3) pendant 3 s puis bascule proprement en Triangle (Δ) sans court-circuit grâce au verrouillage 21-22.",
       build: () => ({
         comps: [
           indusComp("diff", "Q0", 432, 117),
@@ -504,9 +614,17 @@ export const INDUS_ADMIN_PRESETS = {
     },
     {
       id: "lab09-yd-rapide-pontage",
-      title: "Test 2 · Y → Δ rapide (1,5 s) + Pontage X21 & F1 Auto",
-      desc: "Même démarrage Y → Δ réglé sur 1,5 s avec peigne de pontage Wago X21:1–2 et relais thermique F1 en mode Auto (A).",
-      testHint: "Testez la transition rapide 1,5 s, ouvrez un sectionneur X22 ou déclenchez F1 (réarmement auto 3 s) !",
+      badge: "Tempo rapide + F1 Auto",
+      badgeTone: "info",
+      title: "Y → Δ rapide (1,5 s) + Pontage X21 + F1 en mode Auto (A)",
+      desc: "Même démarrage Étoile-Triangle réglé à 1,5 s avec peigne de pontage Wago X21:1–2 actif et sélecteur H/A du relais thermique F1 basculé sur Auto (A) pour tester le réarmement automatique.",
+      tags: ["KT1 = 1,5 s", "Pontage X21:1-2", "F1 sélecteur A (Auto)", "Test sectionneur X22"],
+      steps: [
+        "Cliquez sur S1 pour vérifier la transition rapide Y → Δ en 1,5 s.",
+        "Cliquez sur STOP de F1 (LRD08) : le moteur s'arrête, H2 s'allume, puis F1 se réarme automatiquement après ~3 s (mode A).",
+        "Testez aussi l'ouverture d'un couteau orange sur X22 (ex. X22:1 ou X22:4) pour observer l'isolation en direct.",
+      ],
+      expected: "Passage Y → Δ en 1,5 s, réarmement automatique du relais thermique F1 en mode A, et coupure instantanée sur ouverture des sectionneurs X22.",
       build: () => {
         const base = INDUS_ADMIN_PRESETS.tp3[0].build();
         const kt = base.comps.find((c) => c.id === "KT1");

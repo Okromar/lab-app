@@ -1,7 +1,7 @@
 /**
  * labs/lab09/app.js — Labo 09 · Connectique industrielle TP 3 (Démarrage Étoile-Triangle)
  */
-import { initIndusWorkbench } from "../../shared/js/indus-workbench.js";
+import { initIndusWorkbench } from "../../shared/js/indus-workbench.js?v=admin2";
 import { labImages } from "./assets/images.js";
 import { labConnectors, LAB_CONNECTOR_KEYS, LAB_INITIAL_COMPS } from "./assets/connectors.js";
 
