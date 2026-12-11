@@ -13,6 +13,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
+import { initAdminMode } from "../../shared/js/admin-mode.js";
 
 const LAB_ID = "lab06";
 const COLS = 12;
@@ -2439,6 +2440,88 @@ function initLab06() {
   bindEvents();
   evaluateCircuit();
   syncAllUI();
+
+  initAdminMode({
+    labId: "lab06",
+    labTitle: "Circuit RC & Oscillo",
+    presets: [
+      {
+        id: "lab06-rc-simple",
+        title: "Test 1 · Circuit RC simple (100 kΩ · 10 µF · τ = 1 s)",
+        desc: "Inverseur AOIP + R = 100 kΩ + C1 = 10 µF alimentés sous 5 V avec sonde oscilloscope CH1/COM aux bornes de C1.",
+        testHint: "Charge lancée immédiatement → observez u_C(t) monter vers 5 V avec τ = 1,0 s, puis basculez en Décharge !",
+        apply: () => {
+          clearBoard();
+          state.us = 5.0;
+          state.psuOn = true;
+          state.rKOhm = 100;
+          state.rOhms = 100000;
+          state.c1uF = 10;
+          state.vPerDiv = 1;
+          state.sPerDiv = 1;
+          Object.assign(state.plugins.switch, { placed: true, onBoard: true, r: 1, c: 2 });
+          Object.assign(state.plugins.resistor, { placed: true, onBoard: true, r1: 2, c1: 4, r2: 2, c2: 7, orientation: "h" });
+          Object.assign(state.plugins.c1, { placed: true, onBoard: true, r1: 2, c1: 7, r2: 5, c2: 7, orientation: "v" });
+          state.devices.psu.placed = true;
+          state.devices.scope.placed = true;
+          renderDevices();
+          renderPlugins();
+          addWire("psu-pos", "n-1-2");
+          addWire("psu-neg", "n-3-2");
+          addWire("n-5-7", "psu-neg");
+          addWire("osc-ch1", "n-2-7");
+          addWire("osc-com", "n-5-7");
+          evaluateCircuit();
+          resetTrace({ keepRunning: true });
+          setSwitchMode("charge");
+          syncAllUI();
+        },
+      },
+      {
+        id: "lab06-rc-double",
+        title: "Test 2 · Condensateurs C1 // C2 (57 µF · τ = 5,7 s)",
+        desc: "C1 (10 µF) et C2 (47 µF) en parallèle avec R = 100 kΩ sous 5 V (base de temps 2 s/div) pour comparer la constante τ.",
+        testHint: "Observez la charge 5,7× plus lente (τ = 5,7 s) et mesurez τ avec les curseurs T1/T2 !",
+        apply: () => {
+          clearBoard();
+          state.us = 5.0;
+          state.psuOn = true;
+          state.rKOhm = 100;
+          state.rOhms = 100000;
+          state.c1uF = 10;
+          state.c2uF = 47;
+          state.vPerDiv = 1;
+          state.sPerDiv = 2;
+          Object.assign(state.plugins.switch, { placed: true, onBoard: true, r: 1, c: 2 });
+          Object.assign(state.plugins.resistor, { placed: true, onBoard: true, r1: 2, c1: 4, r2: 2, c2: 7, orientation: "h" });
+          Object.assign(state.plugins.c1, { placed: true, onBoard: true, r1: 2, c1: 7, r2: 5, c2: 7, orientation: "v" });
+          Object.assign(state.plugins.c2, { placed: true, onBoard: true, r1: 2, c1: 9, r2: 5, c2: 9, orientation: "v" });
+          state.devices.psu.placed = true;
+          state.devices.scope.placed = true;
+          renderDevices();
+          renderPlugins();
+          addWire("psu-pos", "n-1-2");
+          addWire("psu-neg", "n-3-2");
+          addWire("n-5-7", "psu-neg");
+          addWire("n-2-7", "n-2-9");
+          addWire("n-5-7", "n-5-9");
+          addWire("osc-ch1", "n-2-7");
+          addWire("osc-com", "n-5-7");
+          evaluateCircuit();
+          resetTrace({ keepRunning: true });
+          setSwitchMode("charge");
+          syncAllUI();
+        },
+      },
+    ],
+    onLoadPreset: (preset) => preset.apply(),
+    onReset: () => {
+      clearBoard();
+      resetTrace({ keepRunning: false });
+      evaluateCircuit();
+      syncAllUI();
+    },
+  });
 }
 
 document.addEventListener("DOMContentLoaded", initLab06);

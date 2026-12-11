@@ -15,6 +15,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
+import { initAdminMode } from "../../shared/js/admin-mode.js";
 
 const COLS = 12;
 const ROWS = 10;
@@ -1532,4 +1533,93 @@ document.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   evaluateCircuit();
   syncAllUI();
+
+  const clearAllLab04 = () => {
+    state.wires = [];
+    state.jumpers.clear();
+    state.freeJumpers = [];
+    state.pendingSocket = null;
+    state.plugins.switch.placed = false;
+    state.plugins.switch.onBoard = true;
+    state.selectedPlugin = null;
+    Object.values(state.devices).forEach((d) => { d.placed = false; });
+  };
+
+  initAdminMode({
+    labId: "lab04",
+    labTitle: "Pile 9V & Ligne NiCr",
+    presets: [
+      {
+        id: "lab04-pile-rint",
+        title: "Test 1 · Mesure R_pile (Pile 9V + Décade 10 Ω)",
+        desc: "Pile 9 V reliée via l'interrupteur (fermé) et DMM-2 (mA) à la boîte à décades (10 Ω), avec DMM-1 (V) aux bornes de la pile.",
+        testHint: "Lit ~7,63 V et ~763 mA en charge ; ouvrez l'interrupteur → 9,000 V à vide (R_pile = 1,80 Ω).",
+        apply: () => {
+          clearAllLab04();
+          state.decadeDigits = { 1000: 0, 100: 0, 10: 1, 1: 0 };
+          state.switchClosed = true;
+          Object.assign(state.plugins.switch, { placed: true, onBoard: true, r1: 2, c1: 3, r2: 2, c2: 5, orientation: "h" });
+          state.devices.battery.placed = true;
+          state.devices.decade.placed = true;
+          state.devices.dmm1.placed = true;
+          state.devices.dmm1.mode = "v";
+          state.devices.dmm1.unit = "V";
+          state.devices.dmm2.placed = true;
+          state.devices.dmm2.mode = "a";
+          state.devices.dmm2.unit = "mA";
+          renderDevices();
+          renderPlugins();
+          addWire("bat-pos", "n-2-3");
+          addWire("n-2-5", "dmm2-pos");
+          addWire("dmm2-com", "dec-a");
+          addWire("dec-b", "bat-neg");
+          addWire("bat-pos", "dmm1-pos");
+          addWire("bat-neg", "dmm1-com");
+          evaluateCircuit();
+          syncAllUI();
+        },
+      },
+      {
+        id: "lab04-ligne-nicr",
+        title: "Test 2 · Ligne NiCr (2×50 cm) + Lampe 6 V",
+        desc: "Alimentation 6 V → DMM-2 (mA) → Ligne NiCr → Lampe, avec DMM-1 (U entrée) et DMM-3 (U lampe) pour mesurer ΔU et le rendement η.",
+        testHint: "Observez la lampe allumée, la chute de tension en ligne (U1 − U3) et variez Us sur l'alimentation !",
+        apply: () => {
+          clearAllLab04();
+          state.us = 6.0;
+          state.psuOn = true;
+          state.devices.psu.placed = true;
+          state.devices.lineboard.placed = true;
+          state.devices.dmm1.placed = true;
+          state.devices.dmm1.mode = "v";
+          state.devices.dmm1.unit = "V";
+          state.devices.dmm2.placed = true;
+          state.devices.dmm2.mode = "a";
+          state.devices.dmm2.unit = "mA";
+          state.devices.dmm3.placed = true;
+          state.devices.dmm3.mode = "v";
+          state.devices.dmm3.unit = "V";
+          renderDevices();
+          renderPlugins();
+          addWire("psu-pos", "dmm2-pos");
+          addWire("dmm2-com", "line-in-pos");
+          addWire("psu-neg", "line-in-neg");
+          addWire("line-out-pos", "lamp-a");
+          addWire("line-out-neg", "lamp-b");
+          addWire("line-in-pos", "dmm1-pos");
+          addWire("line-in-neg", "dmm1-com");
+          addWire("lamp-a", "dmm3-pos");
+          addWire("lamp-b", "dmm3-com");
+          evaluateCircuit();
+          syncAllUI();
+        },
+      },
+    ],
+    onLoadPreset: (preset) => preset.apply(),
+    onReset: () => {
+      clearAllLab04();
+      evaluateCircuit();
+      syncAllUI();
+    },
+  });
 });

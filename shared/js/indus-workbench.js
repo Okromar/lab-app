@@ -93,6 +93,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
+import { initAdminMode } from "./admin-mode.js";
+import { INDUS_ADMIN_PRESETS } from "./admin-presets.js";
 
 export { DUCTS, INDUS_CATALOG };
 
@@ -2590,14 +2592,20 @@ export function initIndusWorkbench({
 
     eng.wires = snap.wires
       .filter((w) => pos[w.a] && pos[w.b])
-      .map((w) => ({
-        a: w.a,
-        b: w.b,
-        color: w.color || w.col || "#d92626",
-        custom: !!w.custom,
-        pts: Array.isArray(w.pts) ? w.pts.map((pt) => [pt[0], pt[1]]) : [],
-        live: 0,
-      }));
+      .map((w, idx) => {
+        const hasPts = Array.isArray(w.pts) && w.pts.length > 0;
+        const pts = hasPts
+          ? w.pts.map((pt) => [pt[0], pt[1]])
+          : computeDuctRoute(pos[w.a], pos[w.b], termDir[w.a] || "u", termDir[w.b] || "u", idx);
+        return {
+          a: w.a,
+          b: w.b,
+          color: w.color || w.col || "#d92626",
+          custom: hasPts ? !!w.custom : false,
+          pts,
+          live: 0,
+        };
+      });
 
     lastPersistedSig = JSON.stringify(captureSnapshot());
     lastFolioSig = "";
@@ -2763,6 +2771,39 @@ export function initIndusWorkbench({
   history.reset(initSnap);
 
   updatePowerUI();
+
+  initAdminMode({
+    labId,
+    labTitle: labKind === "tp1" ? "Contacteur & Tempo" : labKind === "tp2" ? "Moteur 2 sens" : "Étoile-Triangle",
+    presets: INDUS_ADMIN_PRESETS[labKind] || [],
+    supportsAutoPower: true,
+    onLoadPreset: (preset, { autoPower } = {}) => {
+      eng.power = false;
+      eng.tripped = false;
+      eng.tripReason = "";
+      meterMode = false;
+      $("meter-toggle")?.classList.remove("erea-btn--active");
+      if ($("meter-bar")) $("meter-bar").hidden = true;
+      const snap = preset.build();
+      applySnapshot(snap);
+      if (autoPower) {
+        eng.power = true;
+      }
+      updatePowerUI();
+      drawWires();
+      renderRightFolio();
+      storage.save(captureSnapshot());
+    },
+    onReset: () => {
+      eng.power = false;
+      eng.tripped = false;
+      eng.tripReason = "";
+      loadInitialEmptyBoard();
+      updatePowerUI();
+      storage.clear();
+    },
+  });
+
   requestAnimationFrame(mainLoop);
 }
 

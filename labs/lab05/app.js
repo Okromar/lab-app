@@ -15,6 +15,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
+import { initAdminMode } from "../../shared/js/admin-mode.js";
 
 const COLS = 12;
 const ROWS = 10;
@@ -1368,4 +1369,117 @@ document.addEventListener("DOMContentLoaded", () => {
   bindEvents();
   evaluateCircuit();
   syncAllUI();
+
+  const clearAllLab05 = () => {
+    state.wires = [];
+    state.jumpers.clear();
+    state.freeJumpers = [];
+    state.pendingSocket = null;
+    state.selectedPlugin = null;
+    Object.values(state.plugins).forEach((p) => { p.placed = false; p.onBoard = true; });
+    Object.values(state.devices).forEach((d) => { d.placed = false; });
+  };
+
+  initAdminMode({
+    labId: "lab05",
+    labTitle: "Résistances",
+    presets: [
+      {
+        id: "lab05-serie",
+        title: "Test 1 · Groupement Série (1430 Ω · 10 V)",
+        desc: "R1 (100 Ω) + R2 (330 Ω) + R3 (1 kΩ) en série sous 10 V avec ampèremètre DMM-1 et voltmètre DMM-2.",
+        testHint: "Vérifiez I ≈ 6,99 mA et U = 10,000 V (Req = 1430 Ω).",
+        apply: () => {
+          clearAllLab05();
+          state.us = 10.0;
+          state.psuOn = true;
+          state.resValues = { r1: 100, r2: 330, r3: 1000 };
+          Object.assign(state.plugins.r1, { placed: true, onBoard: true, r1: 2, c1: 1, r2: 2, c2: 4, orientation: "h" });
+          Object.assign(state.plugins.r2, { placed: true, onBoard: true, r1: 2, c1: 4, r2: 2, c2: 7, orientation: "h" });
+          Object.assign(state.plugins.r3, { placed: true, onBoard: true, r1: 2, c1: 7, r2: 2, c2: 10, orientation: "h" });
+          state.devices.psu.placed = true;
+          state.devices.dmm1.placed = true;
+          state.devices.dmm1.mode = "a";
+          state.devices.dmm1.unit = "mA";
+          state.devices.dmm2.placed = true;
+          state.devices.dmm2.mode = "v";
+          state.devices.dmm2.unit = "V";
+          renderDevices();
+          renderPlugins();
+          addWire("psu-pos", "dmm1-pos");
+          addWire("dmm1-com", "n-2-1");
+          addWire("n-2-10", "psu-neg");
+          addWire("n-2-1", "dmm2-pos");
+          addWire("n-2-10", "dmm2-com");
+          evaluateCircuit();
+          syncAllUI();
+        },
+      },
+      {
+        id: "lab05-parallele-ohm",
+        title: "Test 2 · Parallèle (71,3 Ω) à l'Ohmmètre direct",
+        desc: "R1 // R2 // R3 (100 Ω // 330 Ω // 1 kΩ) hors alimentation, mesuré directement par DMM-3 en mode Ohmmètre (Ω).",
+        testHint: "DMM-3 affiche directement Req ≈ 71,3 Ω (hors tension).",
+        apply: () => {
+          clearAllLab05();
+          state.resValues = { r1: 100, r2: 330, r3: 1000 };
+          Object.assign(state.plugins.r1, { placed: true, onBoard: true, r1: 2, c1: 2, r2: 2, c2: 6, orientation: "h" });
+          Object.assign(state.plugins.r2, { placed: true, onBoard: true, r1: 4, c1: 2, r2: 4, c2: 6, orientation: "h" });
+          Object.assign(state.plugins.r3, { placed: true, onBoard: true, r1: 6, c1: 2, r2: 6, c2: 6, orientation: "h" });
+          state.devices.dmm3.placed = true;
+          state.devices.dmm3.mode = "ohm";
+          state.devices.dmm3.unit = "Ω";
+          renderDevices();
+          renderPlugins();
+          addWire("n-2-2", "n-4-2");
+          addWire("n-4-2", "n-6-2");
+          addWire("n-2-6", "n-4-6");
+          addWire("n-4-6", "n-6-6");
+          addWire("dmm3-pos", "n-2-2");
+          addWire("dmm3-com", "n-2-6");
+          evaluateCircuit();
+          syncAllUI();
+        },
+      },
+      {
+        id: "lab05-mixte",
+        title: "Test 3 · Groupement Mixte R1 + (R2 // R3) · 10 V",
+        desc: "R1 (100 Ω) en série avec R2 // R3 (330 Ω // 1 kΩ ≈ 248,1 Ω) sous 10 V + mesure I total et U aux bornes de R2 // R3.",
+        testHint: "Vérifiez I ≈ 28,72 mA et U(R2//R3) ≈ 7,13 V (Req ≈ 348,1 Ω).",
+        apply: () => {
+          clearAllLab05();
+          state.us = 10.0;
+          state.psuOn = true;
+          state.resValues = { r1: 100, r2: 330, r3: 1000 };
+          Object.assign(state.plugins.r1, { placed: true, onBoard: true, r1: 3, c1: 1, r2: 3, c2: 4, orientation: "h" });
+          Object.assign(state.plugins.r2, { placed: true, onBoard: true, r1: 3, c1: 4, r2: 3, c2: 8, orientation: "h" });
+          Object.assign(state.plugins.r3, { placed: true, onBoard: true, r1: 6, c1: 4, r2: 6, c2: 8, orientation: "h" });
+          state.devices.psu.placed = true;
+          state.devices.dmm1.placed = true;
+          state.devices.dmm1.mode = "a";
+          state.devices.dmm1.unit = "mA";
+          state.devices.dmm2.placed = true;
+          state.devices.dmm2.mode = "v";
+          state.devices.dmm2.unit = "V";
+          renderDevices();
+          renderPlugins();
+          addWire("n-3-4", "n-6-4");
+          addWire("n-3-8", "n-6-8");
+          addWire("psu-pos", "dmm1-pos");
+          addWire("dmm1-com", "n-3-1");
+          addWire("n-3-8", "psu-neg");
+          addWire("n-3-4", "dmm2-pos");
+          addWire("n-3-8", "dmm2-com");
+          evaluateCircuit();
+          syncAllUI();
+        },
+      },
+    ],
+    onLoadPreset: (preset) => preset.apply(),
+    onReset: () => {
+      clearAllLab05();
+      evaluateCircuit();
+      syncAllUI();
+    },
+  });
 });
