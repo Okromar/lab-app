@@ -743,8 +743,15 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
-    // Bornier X21 (Wago TOPJOB S 2006 gris/bleu/terre + butées Legrand 375-13, dégradés 3D)
+    // Bornier X21 (Wago TOPJOB S 2006 gris/bleu/terre + pontages cliquables + témoins de potentiel)
     tb_x21: (c) => {
+      const liveMap = c.liveMap || {};
+      const bridges = c.bridges || {};
+      const liveDot = (cx, cy, st) => {
+        if (!st) return `<circle cx="${cx}" cy="${cy}" r="1.9" fill="#334155" opacity="0.28"/>`;
+        const col = st === 1 ? "#ef4444" : st === 2 ? "#38bdf8" : "#4ade80";
+        return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="${col}" opacity="0.32"/><circle cx="${cx}" cy="${cy}" r="2.1" fill="${col}" stroke="#ffffff" stroke-width="0.5"/>`;
+      };
       const slices = [
         { fill: "url(#gWagoGrey)", dark: "#6c7480", earth: false },
         { fill: "url(#gWagoGrey)", dark: "#6c7480", earth: false },
@@ -762,12 +769,33 @@ export function buildIndusDrawers(eng) {
                    <line x1="${10 + i * 23}" y1="52" x2="${28 + i * 23}" y2="61" stroke="#facc15" stroke-width="3"/>`
                 : ""
             }
-            <rect x="${12 + i * 23}" y="19" width="14" height="7" rx="1.2" fill="${dark}" opacity="0.7"/>
-            <rect x="${14 + i * 23}" y="28" width="10" height="6" rx="1" fill="#1e242b" opacity="0.6"/>
-            <rect x="${12 + i * 23}" y="38" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#64748b" stroke-width="0.7"/>
-            <text x="${19 + i * 23}" y="47" text-anchor="middle" fill="#1b1a17" font-size="7.5" font-family="monospace" font-weight="800">${i + 1}</text>
+            <rect x="${12 + i * 23}" y="19" width="14" height="6.5" rx="1.2" fill="${dark}" opacity="0.7"/>
+            <rect x="${14 + i * 23}" y="27.5" width="10" height="5.5" rx="1" fill="#1e242b" opacity="0.6"/>
+            ${liveDot(19 + i * 23, 55.5, liveMap[i + 1])}
+            <rect x="${12 + i * 23}" y="37" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#64748b" stroke-width="0.7"/>
+            <text x="${19 + i * 23}" y="46" text-anchor="middle" fill="#1b1a17" font-size="7.5" font-family="monospace" font-weight="800">${i + 1}</text>
           </g>`
         )
+        .join("");
+      const bridgeHtml = [1, 2, 3, 4]
+        .map((n) => {
+          const on = !!bridges[n];
+          const x1 = 19 + (n - 1) * 23;
+          const x2 = x1 + 23;
+          const mx = (x1 + x2) / 2;
+          return `
+            <g class="comp-action-btn tb-bridge-slot ${on ? "is-bridged" : ""}" data-action="tb-bridge" data-comp="${c.id}" data-idx="${n}">
+              <title>${on ? `Peigne de pontage ${c.id}:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un peigne de pontage Wago entre ${c.id}:${n} et ${c.id}:${n + 1}`}</title>
+              <rect x="${mx - 6}" y="24" width="12" height="12" rx="2" fill="transparent"/>
+              ${
+                on
+                  ? `<rect x="${x1 - 2}" y="27.8" width="${x2 - x1 + 4}" height="4.8" rx="1.6" fill="url(#gWagoOrange)" stroke="#7c2d12" stroke-width="0.8"/>
+                     <circle cx="${x1}" cy="30.2" r="1.6" fill="#fef3c7"/>
+                     <circle cx="${x2}" cy="30.2" r="1.6" fill="#fef3c7"/>`
+                  : `<rect class="tb-bridge-hint" x="${mx - 3.5}" y="28.6" width="7" height="3.2" rx="1" fill="#475569" opacity="0.32"/>`
+              }
+            </g>`;
+        })
         .join("");
       return `
         <rect x="0" y="14" width="9" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
@@ -775,13 +803,21 @@ export function buildIndusDrawers(eng) {
         <rect x="122" y="14" width="8" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         <rect x="123.5" y="23" width="5" height="26" rx="1" fill="#e2e8f0" opacity="0.85"/>
         ${slices}
+        ${bridgeHtml}
         <rect x="18" y="64" width="94" height="12" rx="3" fill="#f3f0e8" stroke="#cfc9bc" stroke-width="0.8"/>
         <text x="65" y="72.5" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="800">${c.id} · 1:L · 4:N · 5:PE</text>
       `;
     },
 
-    /* Bornier X23 puissance Wago TOPJOB S 2006 */
+    /* Bornier X23 puissance Wago TOPJOB S 2006 + pontages cliquables + témoins potentiel */
     tb_x23: (c) => {
+      const liveMap = c.liveMap || {};
+      const bridges = c.bridges || {};
+      const liveDot = (cx, cy, st) => {
+        if (!st) return `<circle cx="${cx}" cy="${cy}" r="1.9" fill="#334155" opacity="0.28"/>`;
+        const col = st === 1 ? "#ef4444" : st === 2 ? "#38bdf8" : "#4ade80";
+        return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="${col}" opacity="0.32"/><circle cx="${cx}" cy="${cy}" r="2.1" fill="${col}" stroke="#ffffff" stroke-width="0.5"/>`;
+      };
       const slices = Array.from({ length: 6 }, (_, i) => {
         const isEarth = i === 5;
         const isBlue = i === 4;
@@ -790,58 +826,163 @@ export function buildIndusDrawers(eng) {
         return `
           <rect x="${9 + i * 23}" y="8" width="20" height="58" rx="2" fill="${fill}" stroke="#334155" stroke-width="1"/>
           ${isEarth ? `<rect x="${10 + i * 23}" y="9" width="7" height="56" rx="1" fill="#facc15" opacity="0.9"/>` : ""}
-          <rect x="${12 + i * 23}" y="19" width="14" height="7" rx="1.2" fill="${dark}" opacity="0.7"/>
-          <rect x="${14 + i * 23}" y="28" width="10" height="6" rx="1" fill="#1e242b" opacity="0.6"/>
-          <rect x="${12 + i * 23}" y="38" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#64748b" stroke-width="0.7"/>
-          <text x="${19 + i * 23}" y="47" text-anchor="middle" fill="#1b1a17" font-size="7.5" font-family="monospace" font-weight="800">${i + 1}</text>
+          <rect x="${12 + i * 23}" y="19" width="14" height="6.5" rx="1.2" fill="${dark}" opacity="0.7"/>
+          <rect x="${14 + i * 23}" y="27.5" width="10" height="5.5" rx="1" fill="#1e242b" opacity="0.6"/>
+          ${liveDot(19 + i * 23, 55.5, liveMap[i + 1])}
+          <rect x="${12 + i * 23}" y="37" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#64748b" stroke-width="0.7"/>
+          <text x="${19 + i * 23}" y="46" text-anchor="middle" fill="#1b1a17" font-size="7.5" font-family="monospace" font-weight="800">${i + 1}</text>
         `;
       }).join("");
+      const bridgeHtml = [1, 2, 3, 4, 5]
+        .map((n) => {
+          const on = !!bridges[n];
+          const x1 = 19 + (n - 1) * 23;
+          const x2 = x1 + 23;
+          const mx = (x1 + x2) / 2;
+          return `
+            <g class="comp-action-btn tb-bridge-slot ${on ? "is-bridged" : ""}" data-action="tb-bridge" data-comp="${c.id}" data-idx="${n}">
+              <title>${on ? `Peigne de pontage ${c.id}:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un peigne de pontage Wago entre ${c.id}:${n} et ${c.id}:${n + 1}`}</title>
+              <rect x="${mx - 6}" y="24" width="12" height="12" rx="2" fill="transparent"/>
+              ${
+                on
+                  ? `<rect x="${x1 - 2}" y="27.8" width="${x2 - x1 + 4}" height="4.8" rx="1.6" fill="url(#gWagoOrange)" stroke="#7c2d12" stroke-width="0.8"/>
+                     <circle cx="${x1}" cy="30.2" r="1.6" fill="#fef3c7"/>
+                     <circle cx="${x2}" cy="30.2" r="1.6" fill="#fef3c7"/>`
+                  : `<rect class="tb-bridge-hint" x="${mx - 3.5}" y="28.6" width="7" height="3.2" rx="1" fill="#475569" opacity="0.32"/>`
+              }
+            </g>`;
+        })
+        .join("");
       return `
         <rect x="0" y="14" width="9" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         <rect x="2" y="23" width="5" height="26" rx="1" fill="#e2e8f0" opacity="0.85"/>
         <rect x="145" y="14" width="8" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         <rect x="146.5" y="23" width="5" height="26" rx="1" fill="#e2e8f0" opacity="0.85"/>
         ${slices}
+        ${bridgeHtml}
         <rect x="30" y="64" width="94" height="12" rx="3" fill="#f3f0e8" stroke="#cfc9bc" stroke-width="0.8"/>
         <text x="77" y="72.5" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="800">${c.id} · PUISSANCE</text>
       `;
     },
 
-    // Bornier X22 commande (Wago TOPJOB S 2002-1671)
+    // Bornier X22 commande (Wago TOPJOB S 2002-1671 : 10 sectionneurs orange cliquables + pontages + témoins potentiel)
     tb_x22: (c) => {
-      const slices = Array.from({ length: 10 }, (_, i) => `
-        <rect x="${7 + i * 21.5}" y="8" width="19" height="58" rx="2" fill="url(#gWagoGrey)" stroke="#334155" stroke-width="0.95"/>
-        <rect x="${10.5 + i * 21.5}" y="19" width="12" height="4.5" rx="1" fill="#5d6875" opacity="0.7"/>
-        <rect x="${11.5 + i * 21.5}" y="25.5" width="10" height="7" rx="1.4" fill="url(#gWagoOrange)" stroke="#9a3412" stroke-width="0.7"/>
-        <circle cx="${13 + i * 21.5}" cy="35" r="1.4" fill="#f97316"/>
-        <circle cx="${20 + i * 21.5}" cy="35" r="1.4" fill="#f97316"/>
-        <rect x="${10 + i * 21.5}" y="38.5" width="13" height="12" rx="1.2" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
-        <text x="${16.5 + i * 21.5}" y="47" text-anchor="middle" fill="#1b1a17" font-size="6.8" font-family="monospace" font-weight="800">${i + 1}</text>
-      `).join("");
+      const liveMap = c.liveMap || {};
+      const openKnives = c.openKnives || {};
+      const bridges = c.bridges || {};
+      const slices = Array.from({ length: 10 }, (_, i) => {
+        const num = i + 1;
+        const isOpen = !!openKnives[num];
+        const st = liveMap[num] || 0;
+        const cx = 16.5 + i * 21.5;
+        const ledCol = st === 1 ? "#ef4444" : st === 2 ? "#38bdf8" : st === 3 ? "#4ade80" : "";
+        return `
+          <rect x="${7 + i * 21.5}" y="8" width="19" height="58" rx="2" fill="url(#gWagoGrey)" stroke="${isOpen ? "#dc2626" : "#334155"}" stroke-width="${isOpen ? "1.1" : "0.95"}"/>
+          <rect x="${10.5 + i * 21.5}" y="19" width="12" height="4" rx="1" fill="#5d6875" opacity="0.68"/>
+          <!-- Sectionneur à couteau orange Wago 2002-1671 INTERACTIF -->
+          <g class="comp-action-btn" data-action="tb-knife" data-comp="${c.id}" data-idx="${num}">
+            <title>Sectionneur ${c.id}:${num} (${isOpen ? "OUVERT — liaison Poste 2 isolée" : "FERMÉ — liaison Poste 2 active"}) — Cliquer pour basculer</title>
+            <rect x="${10 + i * 21.5}" y="24" width="13" height="11" rx="1.5" fill="transparent"/>
+            ${
+              isOpen
+                ? `<rect x="${11.5 + i * 21.5}" y="25.5" width="10" height="7" rx="1.2" fill="#450a0a" stroke="#dc2626" stroke-width="0.7"/>
+                   <g transform="rotate(-38 ${cx} 29)">
+                     <rect x="${11.5 + i * 21.5}" y="23.5" width="10" height="4.8" rx="1.2" fill="#fb923c" stroke="#9a3412" stroke-width="0.7"/>
+                   </g>`
+                : `<rect x="${11.5 + i * 21.5}" y="25.5" width="10" height="7" rx="1.4" fill="url(#gWagoOrange)" stroke="#9a3412" stroke-width="0.7"/>
+                   <line x1="${13 + i * 21.5}" y1="27.2" x2="${20 + i * 21.5}" y2="27.2" stroke="#fed7aa" stroke-width="0.8" opacity="0.75"/>`
+            }
+          </g>
+          <circle cx="${13 + i * 21.5}" cy="35" r="1.35" fill="${isOpen ? "#dc2626" : "#f97316"}"/>
+          <circle cx="${20 + i * 21.5}" cy="35" r="1.35" fill="${isOpen ? "#dc2626" : "#f97316"}"/>
+          <rect x="${10 + i * 21.5}" y="38.5" width="13" height="12" rx="1.2" fill="${isOpen ? "#fee2e2" : "#ffffff"}" stroke="${isOpen ? "#dc2626" : "#64748b"}" stroke-width="0.65"/>
+          <text x="${cx}" y="47" text-anchor="middle" fill="${isOpen ? "#991b1b" : "#1b1a17"}" font-size="6.8" font-family="monospace" font-weight="800">${num}</text>
+          ${ledCol ? `<circle cx="${cx}" cy="56" r="3" fill="${ledCol}" opacity="0.3"/><circle cx="${cx}" cy="56" r="1.9" fill="${ledCol}" stroke="#ffffff" stroke-width="0.45"/>` : `<circle cx="${cx}" cy="56" r="1.6" fill="#334155" opacity="0.25"/>`}
+        `;
+      }).join("");
+      const bridgeHtml = Array.from({ length: 9 }, (_, i) => {
+        const n = i + 1;
+        const on = !!bridges[n];
+        const x1 = 16.5 + i * 21.5;
+        const x2 = x1 + 21.5;
+        const mx = (x1 + x2) / 2;
+        return `
+          <g class="comp-action-btn tb-bridge-slot ${on ? "is-bridged" : ""}" data-action="tb-bridge" data-comp="${c.id}" data-idx="${n}">
+            <title>${on ? `Peigne de pontage ${c.id}:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un peigne de pontage entre ${c.id}:${n} et ${c.id}:${n + 1}`}</title>
+            <rect x="${mx - 4}" y="18" width="8" height="6.5" rx="1.5" fill="transparent"/>
+            ${
+              on
+                ? `<rect x="${x1 - 1.5}" y="19.3" width="${x2 - x1 + 3}" height="3.8" rx="1.3" fill="url(#gWagoOrange)" stroke="#7c2d12" stroke-width="0.7"/>`
+                : `<rect class="tb-bridge-hint" x="${mx - 3}" y="19.8" width="6" height="2.6" rx="0.8" fill="#475569" opacity="0.28"/>`
+            }
+          </g>`;
+      }).join("");
       return `
         <rect x="0" y="14" width="7" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         <rect x="221" y="14" width="7" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         ${slices}
+        ${bridgeHtml}
         <rect x="44" y="64" width="140" height="12" rx="3" fill="#eaf4f2" stroke="#bfe0da" stroke-width="0.8"/>
         <text x="114" y="72.5" text-anchor="middle" fill="#0f6b5e" font-size="7.2" font-family="monospace" font-weight="800">${c.id} · POSTE 2 (1..10)</text>
       `;
     },
 
-    /* Bornier interne X22 dans le boîtier Poste 2 */
-    p2_x22: () => {
-      const slices = Array.from({ length: 10 }, (_, i) => `
-        <rect x="${6 + i * 23.5}" y="6" width="21" height="48" rx="2" fill="url(#gWagoGrey)" stroke="#334155" stroke-width="0.95"/>
-        <rect x="${10 + i * 23.5}" y="16" width="13" height="4" rx="1" fill="#5d6875" opacity="0.7"/>
-        <rect x="${11 + i * 23.5}" y="21.5" width="11" height="6.5" rx="1.3" fill="url(#gWagoOrange)" stroke="#9a3412" stroke-width="0.7"/>
-        <circle cx="${13 + i * 23.5}" cy="30.2" r="1.3" fill="#f97316"/>
-        <circle cx="${20 + i * 23.5}" cy="30.2" r="1.3" fill="#f97316"/>
-        <rect x="${9.5 + i * 23.5}" y="33" width="14" height="11" rx="1.2" fill="#ffffff" stroke="#64748b" stroke-width="0.65"/>
-        <text x="${16.5 + i * 23.5}" y="41" text-anchor="middle" fill="#1b1a17" font-size="6.8" font-family="monospace" font-weight="800">${i + 1}</text>
-      `).join("");
+    /* Bornier interne X22 dans le boîtier Poste 2 (sectionneurs orange + pontages + témoins potentiel) */
+    p2_x22: (c) => {
+      const liveMap = c.liveMap || {};
+      const openKnives = c.openKnives || {};
+      const bridges = c.bridges || {};
+      const slices = Array.from({ length: 10 }, (_, i) => {
+        const num = i + 1;
+        const isOpen = !!openKnives[num];
+        const st = liveMap[num] || 0;
+        const cx = 16.5 + i * 23.5;
+        const ledCol = st === 1 ? "#ef4444" : st === 2 ? "#38bdf8" : st === 3 ? "#4ade80" : "";
+        return `
+          <rect x="${6 + i * 23.5}" y="6" width="21" height="48" rx="2" fill="url(#gWagoGrey)" stroke="${isOpen ? "#dc2626" : "#334155"}" stroke-width="${isOpen ? "1.1" : "0.95"}"/>
+          <rect x="${10 + i * 23.5}" y="15.5" width="13" height="3.8" rx="1" fill="#5d6875" opacity="0.68"/>
+          <g class="comp-action-btn" data-action="tb-knife" data-comp="${c.id}" data-idx="${num}">
+            <title>Sectionneur Poste 2 X22:${num} (${isOpen ? "OUVERT — isolé du tableau" : "FERMÉ — relié au tableau"}) — Cliquer pour basculer</title>
+            <rect x="${10 + i * 23.5}" y="20" width="13" height="10" rx="1.5" fill="transparent"/>
+            ${
+              isOpen
+                ? `<rect x="${11 + i * 23.5}" y="21.2" width="11" height="6.5" rx="1.2" fill="#450a0a" stroke="#dc2626" stroke-width="0.7"/>
+                   <g transform="rotate(-38 ${cx} 24.5)">
+                     <rect x="${11 + i * 23.5}" y="19.5" width="11" height="4.4" rx="1.1" fill="#fb923c" stroke="#9a3412" stroke-width="0.7"/>
+                   </g>`
+                : `<rect x="${11 + i * 23.5}" y="21.2" width="11" height="6.5" rx="1.3" fill="url(#gWagoOrange)" stroke="#9a3412" stroke-width="0.7"/>
+                   <line x1="${12.5 + i * 23.5}" y1="22.8" x2="${20.5 + i * 23.5}" y2="22.8" stroke="#fed7aa" stroke-width="0.8" opacity="0.75"/>`
+            }
+          </g>
+          <circle cx="${13 + i * 23.5}" cy="30" r="1.25" fill="${isOpen ? "#dc2626" : "#f97316"}"/>
+          <circle cx="${20 + i * 23.5}" cy="30" r="1.25" fill="${isOpen ? "#dc2626" : "#f97316"}"/>
+          <rect x="${9.5 + i * 23.5}" y="32.8" width="14" height="11" rx="1.2" fill="${isOpen ? "#fee2e2" : "#ffffff"}" stroke="${isOpen ? "#dc2626" : "#64748b"}" stroke-width="0.65"/>
+          <text x="${cx}" y="40.8" text-anchor="middle" fill="${isOpen ? "#991b1b" : "#1b1a17"}" font-size="6.8" font-family="monospace" font-weight="800">${num}</text>
+          ${ledCol ? `<circle cx="${cx}" cy="48.2" r="2.7" fill="${ledCol}" opacity="0.32"/><circle cx="${cx}" cy="48.2" r="1.7" fill="${ledCol}" stroke="#ffffff" stroke-width="0.4"/>` : `<circle cx="${cx}" cy="48.2" r="1.4" fill="#334155" opacity="0.25"/>`}
+        `;
+      }).join("");
+      const bridgeHtml = Array.from({ length: 9 }, (_, i) => {
+        const n = i + 1;
+        const on = !!bridges[n];
+        const x1 = 16.5 + i * 23.5;
+        const x2 = x1 + 23.5;
+        const mx = (x1 + x2) / 2;
+        return `
+          <g class="comp-action-btn tb-bridge-slot ${on ? "is-bridged" : ""}" data-action="tb-bridge" data-comp="${c.id}" data-idx="${n}">
+            <title>${on ? `Peigne de pontage Poste 2 X22:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un peigne de pontage entre Poste 2 X22:${n} et ${n + 1}`}</title>
+            <rect x="${mx - 4}" y="14.5" width="8" height="6.2" rx="1.5" fill="transparent"/>
+            ${
+              on
+                ? `<rect x="${x1 - 1.5}" y="15.6" width="${x2 - x1 + 3}" height="3.6" rx="1.2" fill="url(#gWagoOrange)" stroke="#7c2d12" stroke-width="0.7"/>`
+                : `<rect class="tb-bridge-hint" x="${mx - 3}" y="16.1" width="6" height="2.4" rx="0.8" fill="#475569" opacity="0.28"/>`
+            }
+          </g>`;
+      }).join("");
       return `
         <rect x="0" y="12" width="6" height="38" rx="1.5" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         <rect x="239" y="12" width="6" height="38" rx="1.5" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         ${slices}
+        ${bridgeHtml}
         <rect x="34" y="51" width="176" height="12" rx="3" fill="#eaf4f2" stroke="#bfe0da" stroke-width="0.8"/>
         <text x="122" y="59.5" text-anchor="middle" fill="#0f6b5e" font-size="7" font-family="monospace" font-weight="800">BORNIER X22 ↔ TABLEAU</text>
       `;

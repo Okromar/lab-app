@@ -140,15 +140,30 @@ class IndusEngine {
     }
 
     // Liaison interne par gaine verte entre bornier X22 (platine) et P2_X22 (boîtier Poste 2)
-    const hasX22 = this.comps.some((c) => c.id === "X22");
-    const hasP2 = this.comps.some((c) => c.id === "P2_X22");
-    if (hasX22 && hasP2) {
+    // Respecte l'état des sectionneurs à couteau orange (Wago 2002-1671)
+    const x22 = this.comps.find((c) => c.id === "X22");
+    const p2 = this.comps.find((c) => c.id === "P2_X22");
+    if (x22 && p2) {
       for (let i = 1; i <= 10; i += 1) {
-        union(`X22.${i}`, `P2_X22.${i}`);
+        if (!x22.openKnives?.[i] && !p2.openKnives?.[i]) {
+          union(`X22.${i}`, `P2_X22.${i}`);
+        }
       }
     }
 
-    // Alimentation sur bornier X21 (1 = Phase L, 4 = Neutre N)
+    // Peignes de pontage Wago TOPJOB S posés sur les borniers (X21, X23, X22, P2_X22)
+    for (const c of this.comps) {
+      if (c.bridges && (c.type.startsWith("tb_") || c.type === "p2_x22")) {
+        for (const [k, active] of Object.entries(c.bridges)) {
+          if (active) {
+            const idx = Number(k);
+            union(`${c.id}.${idx}`, `${c.id}.${idx + 1}`);
+          }
+        }
+      }
+    }
+
+    // Alimentation sur bornier X21 (1 = Phase L, 4 = Neutre N, 5 = Terre PE)
     if (includeSupply && this.power && !this.tripped) {
       const x21 = this.comps.find((c) => c.id === "X21");
       if (x21) {
@@ -397,9 +412,23 @@ class IndusEngine {
       motor.peakA = Math.max(motor.peakA || 0, motor.currentA);
     }
 
-    // 4) État sous tension de chaque fil
+    // 4) État sous tension de chaque fil et de chaque tranche de bornier (L/N/PE)
     for (const w of this.wires) {
       w.live = isHi(w.a) ? 1 : isLo(w.a) ? 2 : 0;
+    }
+    const peRoot = find("X21.5");
+    for (const c of this.comps) {
+      if (c.type.startsWith("tb_") || c.type === "p2_x22") {
+        const lm = {};
+        for (const t of c.terms || []) {
+          const tid = `${c.id}.${t}`;
+          if (isHi(tid)) lm[t] = 1;
+          else if (isLo(tid)) lm[t] = 2;
+          else if (pw && find(tid) === peRoot) lm[t] = 3;
+          else lm[t] = 0;
+        }
+        c.liveMap = lm;
+      }
     }
   }
 }
@@ -610,8 +639,21 @@ export function initIndusWorkbench({
       Math.round((c.currentA || 0) * 10),
       Math.round((c.peakA || 0) * 10),
       c.mode || "",
+      c.bridges ? Object.keys(c.bridges).filter((k) => c.bridges[k]).join(",") : "",
+      c.openKnives ? Object.keys(c.openKnives).filter((k) => c.openKnives[k]).join(",") : "",
+      c.liveMap ? Object.values(c.liveMap).join("") : "",
       c.id,
     ].join("|");
+  }
+
+  function setTwinHighlight(termId, on) {
+    if (!termId) return;
+    let twinId = null;
+    if (termId.startsWith("X22.")) twinId = `P2_X22.${termId.slice(4)}`;
+    else if (termId.startsWith("P2_X22.")) twinId = `X22.${termId.slice(7)}`;
+    if (!twinId) return;
+    const el = cl.querySelector(`.term-group[data-id="${CSS.escape(twinId)}"]`);
+    if (el) el.classList.toggle("is-twin-hl", on);
   }
 
   function placeComp(c, x, y) {
@@ -635,6 +677,12 @@ export function initIndusWorkbench({
 
     g.addEventListener("pointerenter", () => { hoveredCompId = c.id; });
     g.addEventListener("pointerleave", () => { if (hoveredCompId === c.id) hoveredCompId = null; });
+    if (c.id === "X22" || c.id === "P2_X22") {
+      g.querySelectorAll(".term-group").forEach((tg) => {
+        tg.addEventListener("pointerenter", () => setTwinHighlight(tg.dataset.id, true));
+        tg.addEventListener("pointerleave", () => setTwinHighlight(tg.dataset.id, false));
+      });
+    }
 
     cl.appendChild(g);
     c.g = g;
@@ -871,8 +919,19 @@ export function initIndusWorkbench({
     };
 
     for (const w of eng.wires) union(w.a, w.b);
-    for (let i = 1; i <= 10; i += 1) union(`X22.${i}`, `P2_X22.${i}`);
+    const x22Comp = eng.comps.find((c) => c.id === "X22");
+    const p2Comp = eng.comps.find((c) => c.id === "P2_X22");
+    for (let i = 1; i <= 10; i += 1) {
+      if (!x22Comp?.openKnives?.[i] && !p2Comp?.openKnives?.[i]) {
+        union(`X22.${i}`, `P2_X22.${i}`);
+      }
+    }
     for (const c of eng.comps) {
+      if (c.bridges && (c.type.startsWith("tb_") || c.type === "p2_x22")) {
+        for (const [k, active] of Object.entries(c.bridges)) {
+          if (active) union(`${c.id}.${Number(k)}`, `${c.id}.${Number(k) + 1}`);
+        }
+      }
       if (c.type === "diff" || c.type === "mcb") {
         union(`${c.id}.1`, `${c.id}.2`);
         union(`${c.id}.3`, `${c.id}.4`);
@@ -1376,6 +1435,20 @@ export function initIndusWorkbench({
         }
       }
       if (usedX22.length) lines.push(`Bornier utilisé : ${usedX22.join(" · ")}`);
+      const activeBridges = [];
+      const openKnivesList = [];
+      for (const c of eng.comps) {
+        if (c.type.startsWith("tb_") || c.type === "p2_x22") {
+          for (const [k, on] of Object.entries(c.bridges || {})) {
+            if (on) activeBridges.push(`${c.id}:${k}-${Number(k) + 1}`);
+          }
+          for (const [k, open] of Object.entries(c.openKnives || {})) {
+            if (open) openKnivesList.push(`${c.id}:${k}`);
+          }
+        }
+      }
+      if (activeBridges.length) lines.push(`Pontages Wago : ${activeBridges.join(" · ")}`);
+      if (openKnivesList.length) lines.push(`Sectionneurs ouverts : ${openKnivesList.join(" · ")}`);
       xrefBox.textContent = lines.length ? lines.join("\n") : "Aucune bobine avec contacts croisés détectée pour l'instant.";
     }
   }
@@ -1689,6 +1762,29 @@ export function initIndusWorkbench({
         comp.pressed = !comp.pressed;
         playIndusSound("au");
         showMsg(comp.pressed ? `Arrêt d'urgence ${comp.id} verrouillé (11-12 ouvert)` : `Arrêt d'urgence ${comp.id} déverrouillé (1/4 de tour)`);
+      } else if (action === "tb-knife") {
+        const idx = Number(actBtn.dataset.idx);
+        comp.openKnives = comp.openKnives || {};
+        comp.openKnives[idx] = !comp.openKnives[idx];
+        playIndusSound("btn");
+        showMsg(
+          comp.openKnives[idx]
+            ? `Sectionneur ${comp.id}:${idx} OUVERT — liaison gaine verte isolée.`
+            : `Sectionneur ${comp.id}:${idx} FERMÉ — liaison gaine verte rétablie.`
+        );
+        lastFolioSig = "";
+      } else if (action === "tb-bridge") {
+        if (isLockedByPower()) return;
+        const idx = Number(actBtn.dataset.idx);
+        comp.bridges = comp.bridges || {};
+        comp.bridges[idx] = !comp.bridges[idx];
+        playIndusSound("dial");
+        showMsg(
+          comp.bridges[idx]
+            ? `Peigne de pontage Wago posé entre ${comp.id}:${idx} et ${comp.id}:${idx + 1}.`
+            : `Peigne de pontage retiré entre ${comp.id}:${idx} et ${comp.id}:${idx + 1}.`
+        );
+        lastFolioSig = "";
       }
 
       if (meterMode) updateMeterReadout();
@@ -2354,7 +2450,7 @@ export function initIndusWorkbench({
       rightFolioTab,
       eng.power ? 1 : 0,
       eng.wires.length,
-      ...eng.comps.map((c) => `${c.id}:${c.closed ? 1 : 0}:${c.on ? 1 : 0}:${c.manualPush ? 1 : 0}:${c.pressed ? 1 : 0}:${c.tripped ? 1 : 0}:${c.timedOut ? 1 : 0}:${Math.round((c.elapsed || 0) * 10)}:${Math.round((c.currentA || 0) * 10)}:${c.mode || ""}`),
+      ...eng.comps.map((c) => `${c.id}:${c.closed ? 1 : 0}:${c.on ? 1 : 0}:${c.manualPush ? 1 : 0}:${c.pressed ? 1 : 0}:${c.tripped ? 1 : 0}:${c.timedOut ? 1 : 0}:${Math.round((c.elapsed || 0) * 10)}:${Math.round((c.currentA || 0) * 10)}:${c.mode || ""}:${c.bridges ? Object.keys(c.bridges).filter((k) => c.bridges[k]).join(",") : ""}:${c.openKnives ? Object.keys(c.openKnives).filter((k) => c.openKnives[k]).join(",") : ""}`),
     ].join(";");
 
     if (folioSig !== lastFolioSig) {
@@ -2429,10 +2525,15 @@ export function initIndusWorkbench({
           irSetting: c.irSetting,
           resetMode: c.resetMode,
         })),
+      borniers: Object.fromEntries(
+        eng.comps
+          .filter((c) => c.fixed && (c.type.startsWith("tb_") || c.type === "p2_x22"))
+          .map((c) => [c.id, { bridges: { ...(c.bridges || {}) }, openKnives: { ...(c.openKnives || {}) } }])
+      ),
       wires: eng.wires.map((w) => ({
         a: w.a,
         b: w.b,
-        col: w.col,
+        color: w.color || w.col || "#d92626",
         custom: !!w.custom,
         pts: (w.pts || []).map((pt) => [Math.round(pt[0]), Math.round(pt[1])]),
       })),
@@ -2451,11 +2552,12 @@ export function initIndusWorkbench({
     pendingTerm = null;
     eng.load([], []);
 
+    const savedBorniers = snap.borniers || {};
     const fixedItems = [
-      { comp: C("X21", "tb_x21", ["1", "2", "3", "4", "5"], { fixed: true }), x: 424, y: 566 },
-      { comp: C("X23", "tb_x23", ["1", "2", "3", "4", "5", "6"], { fixed: true }), x: 626, y: 566 },
-      { comp: C("X22", "tb_x22", ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], { fixed: true }), x: 850, y: 566 },
-      { comp: C("P2_X22", "p2_x22", ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], { fixed: true }), x: 46, y: 356 },
+      { comp: C("X21", "tb_x21", ["1", "2", "3", "4", "5"], { fixed: true, bridges: { ...(savedBorniers.X21?.bridges || {}) } }), x: 424, y: 566 },
+      { comp: C("X23", "tb_x23", ["1", "2", "3", "4", "5", "6"], { fixed: true, bridges: { ...(savedBorniers.X23?.bridges || {}) } }), x: 626, y: 566 },
+      { comp: C("X22", "tb_x22", ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], { fixed: true, bridges: { ...(savedBorniers.X22?.bridges || {}) }, openKnives: { ...(savedBorniers.X22?.openKnives || {}) } }), x: 850, y: 566 },
+      { comp: C("P2_X22", "p2_x22", ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"], { fixed: true, bridges: { ...(savedBorniers.P2_X22?.bridges || {}) }, openKnives: { ...(savedBorniers.P2_X22?.openKnives || {}) } }), x: 46, y: 356 },
     ];
     if (showMotor) {
       fixedItems.push({ comp: C("M1", "motor3", [], { fixed: true, mode: "ARRÊT", dir: 0, angle: 0, currentA: 0, peakA: 0 }), x: 34, y: 464 });
@@ -2476,6 +2578,8 @@ export function initIndusWorkbench({
         elapsed: 0,
         timedOut: false,
         closed: sc.closed ?? true,
+        irSetting: sc.irSetting,
+        resetMode: sc.resetMode,
         on: false,
         pressed: false,
         tripped: false,
@@ -2489,7 +2593,7 @@ export function initIndusWorkbench({
       .map((w) => ({
         a: w.a,
         b: w.b,
-        col: w.col || "#d92626",
+        color: w.color || w.col || "#d92626",
         custom: !!w.custom,
         pts: Array.isArray(w.pts) ? w.pts.map((pt) => [pt[0], pt[1]]) : [],
         live: 0,
