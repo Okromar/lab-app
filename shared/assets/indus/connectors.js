@@ -195,40 +195,40 @@ export function geo(c) {
       };
     case "tb_x21":
       return {
-        w: 128,
+        w: 130,
         h: 72,
         t: [
-          ["1", 18, 14, "u"],
-          ["2", 41, 14, "u"],
-          ["3", 64, 14, "u"],
-          ["4", 87, 14, "u"],
-          ["5", 110, 14, "u"],
+          ["1", 19, 14, "u"],
+          ["2", 42, 14, "u"],
+          ["3", 65, 14, "u"],
+          ["4", 88, 14, "u"],
+          ["5", 111, 14, "u"],
         ],
       };
     case "tb_x23":
       return {
-        w: 152,
+        w: 153,
         h: 72,
         t: [
-          ["1", 18, 14, "u"],
-          ["2", 41, 14, "u"],
-          ["3", 64, 14, "u"],
-          ["4", 87, 14, "u"],
-          ["5", 110, 14, "u"],
-          ["6", 133, 14, "u"],
+          ["1", 19, 14, "u"],
+          ["2", 42, 14, "u"],
+          ["3", 65, 14, "u"],
+          ["4", 88, 14, "u"],
+          ["5", 111, 14, "u"],
+          ["6", 134, 14, "u"],
         ],
       };
     case "tb_x22":
       return {
-        w: 226,
+        w: 228,
         h: 72,
-        t: Array.from({ length: 10 }, (_, i) => [String(i + 1), 16 + i * 21.5, 14, "u"]),
+        t: Array.from({ length: 10 }, (_, i) => [String(i + 1), 16.5 + i * 21.5, 14, "u"]),
       };
     case "p2_x22":
       return {
-        w: 244,
+        w: 245,
         h: 64,
-        t: Array.from({ length: 10 }, (_, i) => [String(i + 1), 16 + i * 23.5, 12, "u"]),
+        t: Array.from({ length: 10 }, (_, i) => [String(i + 1), 16.5 + i * 23.5, 12, "u"]),
       };
     case "btn":
     case "au":
@@ -305,7 +305,8 @@ export function computeDuctRoute(pA, pB, dirA, dirB, wireIdx) {
   if (inBoxA && inBoxB) {
     const midY = pA[1] > 320 || pB[1] > 320 ? 344 + lane : Math.round((pA[1] + pB[1]) / 2 + lane);
     if (Math.abs(pA[1] - pB[1]) < 8) {
-      return simplifyPts([pA, [pA[0], pA[1] + 18 + lane], [pB[0], pB[1] + 18 + lane], pB]).slice(1, -1);
+      const yOff = pA[1] > 320 ? -18 + lane * 0.6 : 18 + lane;
+      return simplifyPts([pA, [pA[0], pA[1] + yOff], [pB[0], pB[1] + yOff], pB]).slice(1, -1);
     }
     const chX = Math.abs(pA[0] - pB[0]) < 16 ? pA[0] : boxChannelX + lane;
     if (pA[1] > 320) {
@@ -347,7 +348,23 @@ export function computeDuctRoute(pA, pB, dirA, dirB, wireIdx) {
 }
 
 
+function terminalTitle(c, t) {
+  if (c.type === "tb_x21") {
+    const roles = { "1": "Phase L (Alimentation)", "2": "Phase L2 / Distribution", "3": "Phase L3 / Distribution", "4": "Neutre N (0 V)", "5": "Terre PE" };
+    return `${c.id}:${t} — ${roles[t] || "Alimentation"}`;
+  }
+  if (c.type === "tb_x23") {
+    const roles = { "1": "U1 / L1 Puissance", "2": "V1 / L2 Puissance", "3": "W1 / L3 Puissance", "4": "Distribution 4", "5": "Neutre N", "6": "Terre PE" };
+    return `${c.id}:${t} — ${roles[t] || "Puissance"}`;
+  }
+  if (c.type === "tb_x22") return `X22:${t} ↔ Poste 2 borne ${t} (Gaine verte)`;
+  if (c.type === "p2_x22") return `Poste 2 X22:${t} ↔ Tableau X22:${t} (Gaine verte)`;
+  return `${c.id}.${t}`;
+}
+
 export function renderTerminalsSvg(c, G) {
+  const isTightTb = c.type === "tb_x22" || c.type === "p2_x22";
+  const hitR = isTightTb ? 9.2 : 10.5;
   return G.t
     .map(([t, tx, ty, dir]) => {
       const lx = tx + (dir === "l" ? -13 : dir === "r" ? 13 : 0);
@@ -356,7 +373,8 @@ export function renderTerminalsSvg(c, G) {
       const hideLabel = c.type === "tb_x21" || c.type === "tb_x23" || c.type === "tb_x22" || c.type === "p2_x22";
       return `
         <g class="term-group" data-id="${c.id}.${t}">
-          <circle class="term-hit" cx="${tx}" cy="${ty}" r="10.5" fill="transparent"/>
+          <title>${terminalTitle(c, t)}</title>
+          <circle class="term-hit" cx="${tx}" cy="${ty}" r="${hitR}" fill="transparent"/>
           <circle class="term-outer" cx="${tx}" cy="${ty}" r="6.8"/>
           <circle class="term-inner" cx="${tx}" cy="${ty}" r="3.6"/>
           ${hideLabel ? "" : `<text class="tl" x="${lx}" y="${ly}" text-anchor="${anchor}">${t}</text>`}

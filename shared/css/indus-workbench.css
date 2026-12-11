@@ -243,6 +243,18 @@
   fill: #e2e8f0;
 }
 
+.term-group.is-twin-hl .term-outer {
+  stroke: #0f6b5e;
+  stroke-width: 3px;
+  fill: #a7f3d0;
+  filter: drop-shadow(0 0 3.5px rgba(15, 107, 94, 0.75));
+}
+
+.tb-bridge-slot:hover .tb-bridge-hint {
+  fill: #f97316;
+  opacity: 0.95;
+}
+
 .indus-tl {
   font-family: var(--font-mono);
   font-size: 8.5px;
