@@ -93,8 +93,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js";
-import { INDUS_ADMIN_PRESETS } from "./admin-presets.js";
+import { initAdminMode } from "./admin-mode.js?v=admin2";
+import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin2";
 
 export { DUCTS, INDUS_CATALOG };
 
@@ -2762,7 +2762,12 @@ export function initIndusWorkbench({
 
   const saved = storage.load();
   if (saved && Array.isArray(saved.comps) && saved.comps.length > 0 && Array.isArray(saved.wires) && saved.wires.length > 0) {
-    applySnapshot(saved);
+    try {
+      applySnapshot(saved);
+    } catch (err) {
+      console.warn("Restauration sauvegarde industrielle impossible, réinitialisation :", err);
+      loadInitialEmptyBoard();
+    }
   } else {
     loadInitialEmptyBoard();
   }
@@ -2774,7 +2779,18 @@ export function initIndusWorkbench({
 
   initAdminMode({
     labId,
-    labTitle: labKind === "tp1" ? "Contacteur & Tempo" : labKind === "tp2" ? "Moteur 2 sens" : "Étoile-Triangle",
+    labTitle:
+      labKind === "tp1"
+        ? "Contacteur, Voyant & Tempo"
+        : labKind === "tp2"
+          ? "Moteur 2 sens & Thermique F1"
+          : "Démarrage Étoile-Triangle (Y → Δ)",
+    labSubtitle:
+      labKind === "tp1"
+        ? "Platine DIN, goulottes et borniers Wago X21/X22 : auto-maintien KM1, temporisation LADT0 et diagnostic sectionneurs."
+        : labKind === "tp2"
+          ? "Inversion de sens triphasée KM1/KM2, verrouillage électrique croisé 21-22 et protection thermique LRD08."
+          : "Commutation temporisée Y → Δ (KM1/KM2/KM3 + KT1), réduction du courant d'appel et protection thermique F1.",
     presets: INDUS_ADMIN_PRESETS[labKind] || [],
     supportsAutoPower: true,
     onLoadPreset: (preset, { autoPower } = {}) => {
@@ -2788,11 +2804,14 @@ export function initIndusWorkbench({
       applySnapshot(snap);
       if (autoPower) {
         eng.power = true;
+        eng.step(0.016);
       }
       updatePowerUI();
       drawWires();
       renderRightFolio();
-      storage.save(captureSnapshot());
+      const loadedSnap = captureSnapshot();
+      history.push(loadedSnap);
+      storage.save(loadedSnap);
     },
     onReset: () => {
       eng.power = false;
@@ -2800,6 +2819,8 @@ export function initIndusWorkbench({
       eng.tripReason = "";
       loadInitialEmptyBoard();
       updatePowerUI();
+      const emptySnap = captureSnapshot();
+      history.reset(emptySnap);
       storage.clear();
     },
   });

@@ -15,7 +15,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin2";
 
 const COLS = 12;
 const ROWS = 10;
@@ -1382,13 +1382,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   initAdminMode({
     labId: "lab05",
-    labTitle: "Résistances",
+    labTitle: "Groupement de résistances",
+    labSubtitle: "Platine DC 120 points : associations série, parallèle et mixte mesurées à l'ohmmètre direct ou par méthode voltampèremétrique (10 V).",
     presets: [
       {
         id: "lab05-serie",
-        title: "Test 1 · Groupement Série (1430 Ω · 10 V)",
-        desc: "R1 (100 Ω) + R2 (330 Ω) + R3 (1 kΩ) en série sous 10 V avec ampèremètre DMM-1 et voltmètre DMM-2.",
-        testHint: "Vérifiez I ≈ 6,99 mA et U = 10,000 V (Req = 1430 Ω).",
+        badge: "Voltampèremétrique",
+        badgeTone: "ok",
+        title: "Groupement Série (R1 + R2 + R3 = 1430 Ω · 10 V)",
+        desc: "Trois résistances (100 Ω, 330 Ω, 1 kΩ) montées en série sous 10 V avec ampèremètre DMM-1 en série et voltmètre DMM-2 aux bornes de l'ensemble.",
+        tags: ["100 Ω + 330 Ω + 1 kΩ", "Alim 10 V", "DMM-1 (mA)", "DMM-2 (V)"],
+        steps: [
+          "Lisez le courant total sur DMM-1 (~6,99 mA) et la tension totale sur DMM-2 (10,000 V).",
+          "Vérifiez la loi d'Ohm : Req = U / I = 10 / 0,00699 ≈ 1430 Ω.",
+          "Déplacez une pointe de DMM-2 sur les nœuds intermédiaires pour vérifier le pont diviseur.",
+        ],
+        expected: "DMM-1 affiche ≈ 6,99 mA et DMM-2 affiche 10,000 V, confirmant Req = 1430 Ω.",
         apply: () => {
           clearAllLab05();
           state.us = 10.0;
@@ -1417,9 +1426,17 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         id: "lab05-parallele-ohm",
-        title: "Test 2 · Parallèle (71,3 Ω) à l'Ohmmètre direct",
-        desc: "R1 // R2 // R3 (100 Ω // 330 Ω // 1 kΩ) hors alimentation, mesuré directement par DMM-3 en mode Ohmmètre (Ω).",
-        testHint: "DMM-3 affiche directement Req ≈ 71,3 Ω (hors tension).",
+        badge: "Ohmmètre direct",
+        badgeTone: "measure",
+        title: "Groupement Parallèle (R1 // R2 // R3 = 71,3 Ω)",
+        desc: "Montage parallèle hors tension de 100 Ω, 330 Ω et 1 kΩ mesuré directement à l'ohmmètre DMM-3 (Ω) aux bornes communes.",
+        tags: ["100 Ω // 330 Ω // 1 kΩ", "Hors tension", "DMM-3 (Ω)"],
+        steps: [
+          "Lisez directement la résistance équivalente sur l'écran de DMM-3.",
+          "Vérifiez que Req est inférieure à la plus petite résistance (100 Ω).",
+          "Modifiez une valeur de résistance pour voir Req se recalculer instantanément.",
+        ],
+        expected: "DMM-3 affiche directement Req ≈ 71,3 Ω (1/Req = 1/100 + 1/330 + 1/1000).",
         apply: () => {
           clearAllLab05();
           state.resValues = { r1: 100, r2: 330, r3: 1000 };
@@ -1443,9 +1460,17 @@ document.addEventListener("DOMContentLoaded", () => {
       },
       {
         id: "lab05-mixte",
-        title: "Test 3 · Groupement Mixte R1 + (R2 // R3) · 10 V",
-        desc: "R1 (100 Ω) en série avec R2 // R3 (330 Ω // 1 kΩ ≈ 248,1 Ω) sous 10 V + mesure I total et U aux bornes de R2 // R3.",
-        testHint: "Vérifiez I ≈ 28,72 mA et U(R2//R3) ≈ 7,13 V (Req ≈ 348,1 Ω).",
+        badge: "Montage Mixte",
+        badgeTone: "info",
+        title: "Groupement Mixte R1 + (R2 // R3) · 10 V",
+        desc: "R1 (100 Ω) en série avec le bloc parallèle R2 // R3 (330 Ω // 1 kΩ ≈ 248,1 Ω) sous 10 V, avec mesure du courant total I et de la tension partielle sur R2 // R3.",
+        tags: ["R1 + (R2 // R3)", "Req ≈ 348,1 Ω", "Alim 10 V", "DMM-1 / DMM-2"],
+        steps: [
+          "Relevez le courant total sur DMM-1 (~28,72 mA).",
+          "Relevez la tension aux bornes du bloc parallèle R2 // R3 sur DMM-2 (~7,13 V).",
+          "Vérifiez la loi des mailles : U(R1) ≈ 2,87 V + U(R2//R3) ≈ 7,13 V = 10,00 V.",
+        ],
+        expected: "DMM-1 affiche ≈ 28,72 mA et DMM-2 affiche ≈ 7,13 V, confirmant Req ≈ 348,1 Ω.",
         apply: () => {
           clearAllLab05();
           state.us = 10.0;
