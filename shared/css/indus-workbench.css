@@ -187,14 +187,26 @@
   opacity: 1;
 }
 
-/* Boutons internes cliquables sur composants (TEST/RESET relais thermique, +/- tempo) */
+/* Boutons et organes interactifs sur composants (T diff, manette, plongeur LC1D, molettes LADT0/LRD08, STOP/RESET, poussoirs XB5) */
 .comp-action-btn {
   cursor: pointer;
+  transition: filter 120ms ease;
 }
 
-.comp-action-btn:hover rect,
-.comp-action-btn:hover circle {
-  filter: brightness(1.1);
+.comp-action-btn:hover {
+  filter: brightness(1.13) drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.35));
+}
+
+.comp-action-btn:active {
+  filter: brightness(0.95);
+}
+
+.comp-dial-btn {
+  cursor: ns-resize;
+}
+
+.comp-dial-btn:active {
+  cursor: grabbing;
 }
 
 /* Bornes vis industrielles (un peu plus compactes pour tenir sur les contacteurs/borniers) */

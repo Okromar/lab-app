@@ -12,9 +12,79 @@ import {
   renderTerminalsSvg,
 } from "../assets/indus/connectors.js";
 import {
+  INDUS_SVG_DEFS,
   drawStaticPanelBackdrop as defaultDrawStaticPanelBackdrop,
   buildDrawers as defaultBuildDrawers,
 } from "../assets/indus/images.js";
+
+// Synthétiseur Web Audio léger (clics mécaniques, claquements de contacteur, bip Ω)
+let _audioCtx = null;
+function playIndusSound(kind) {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!_audioCtx) _audioCtx = new AudioCtx();
+    if (_audioCtx.state === "suspended") _audioCtx.resume().catch(() => {});
+    const now = _audioCtx.currentTime;
+    const osc = _audioCtx.createOscillator();
+    const gain = _audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(_audioCtx.destination);
+
+    if (kind === "breaker" || kind === "trip") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(kind === "trip" ? 420 : 620, now);
+      osc.frequency.exponentialRampToValueAtTime(95, now + 0.048);
+      gain.gain.setValueAtTime(kind === "trip" ? 0.14 : 0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    } else if (kind === "contactor_on" || kind === "contactor_off") {
+      osc.type = "sawtooth";
+      const f0 = kind === "contactor_on" ? 185 : 135;
+      osc.frequency.setValueAtTime(f0, now);
+      osc.frequency.exponentialRampToValueAtTime(52, now + 0.045);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    } else if (kind === "au") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(260, now);
+      osc.frequency.exponentialRampToValueAtTime(70, now + 0.065);
+      gain.gain.setValueAtTime(0.13, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.07);
+      osc.start(now);
+      osc.stop(now + 0.075);
+    } else if (kind === "dial") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(1150, now);
+      osc.frequency.exponentialRampToValueAtTime(680, now + 0.018);
+      gain.gain.setValueAtTime(0.045, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.022);
+      osc.start(now);
+      osc.stop(now + 0.025);
+    } else if (kind === "beep") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(2350, now);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    } else {
+      // btn micro-switch click
+      osc.type = "square";
+      osc.frequency.setValueAtTime(920, now);
+      osc.frequency.exponentialRampToValueAtTime(280, now + 0.022);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.025);
+      osc.start(now);
+      osc.stop(now + 0.03);
+    }
+  } catch {
+    // Audio non disponible
+  }
+}
 import {
   createHistoryStack,
   createAutoStorage,
@@ -99,7 +169,7 @@ class IndusEngine {
         const closed = c.no ? !!c.pressed : !c.pressed;
         if (closed) union(T(c.terms[0]), T(c.terms[1]));
       } else if (c.type === "contactor") {
-        if (c.on) {
+        if (c.on || c.manualPush) {
           union(T("13"), T("14"));
           union(T("33"), T("34"));
         } else {
@@ -195,8 +265,20 @@ class IndusEngine {
     const isHi = (x) => pw && find(x) === find("L");
     const isLo = (x) => pw && find(x) === find("N");
 
-    // 2) Mise à jour bobines, voyants, temporisations
+    // 2) Mise à jour bobines, voyants, temporisations & réarmement auto thermique
     for (const c of this.comps) {
+      if (c.type === "thermal") {
+        if (c.tripped && c.resetMode === "A") {
+          c._autoResetT = (c._autoResetT || 0) + dt;
+          if (c._autoResetT >= 3.0) {
+            c.tripped = false;
+            c._autoResetT = 0;
+            playIndusSound("breaker");
+          }
+        } else {
+          c._autoResetT = 0;
+        }
+      }
       if (c.coils) {
         const [a, b] = c.coils[0];
         const Ta = `${c.id}.${a}`;
@@ -213,7 +295,11 @@ class IndusEngine {
             c.timedOut = false;
           }
         } else {
+          const prevOn = !!c.on;
           c.on = energized;
+          if (c.type === "contactor" && prevOn !== energized) {
+            playIndusSound(energized ? "contactor_on" : "contactor_off");
+          }
         }
       }
     }
@@ -337,6 +423,24 @@ export function initIndusWorkbench({
   const $ = (id) => document.getElementById(id);
 
   const sv = $("sv");
+  // Injecter les dégradés 3D partagés (INDUS_SVG_DEFS) dans le <defs> du SVG principal
+  if (sv) {
+    let defsEl = sv.querySelector("defs");
+    if (!defsEl) {
+      defsEl = document.createElementNS(NS, "defs");
+      sv.insertBefore(defsEl, sv.firstChild);
+    }
+    const tmpSvg = document.createElementNS(NS, "svg");
+    tmpSvg.innerHTML = INDUS_SVG_DEFS;
+    const srcDefs = tmpSvg.querySelector("defs");
+    if (srcDefs) {
+      Array.from(srcDefs.children).forEach((node) => {
+        if (node.id && !defsEl.querySelector(`#${CSS.escape(node.id)}`)) {
+          defsEl.appendChild(node.cloneNode(true));
+        }
+      });
+    }
+  }
   const viewport = $("viewport");
   const bl = $("bl");
   const cl = $("cl");
@@ -352,6 +456,9 @@ export function initIndusWorkbench({
   let meterMode = false;
   let probeA = null;
   let probeB = null;
+  let lastMeterStatus = "";
+  let heldPlunger = null;
+  let draggingDial = null; // { comp, startX, startY, startDelay }
 
   let dragTerm = null;
   let pendingTerm = null;
@@ -488,12 +595,16 @@ export function initIndusWorkbench({
     return [
       c.closed ? 1 : 0,
       c.on ? 1 : 0,
+      c.manualPush ? 1 : 0,
       c.pressed ? 1 : 0,
       c.latch ? 1 : 0,
       c.tripped ? 1 : 0,
+      c._testTripped ? 1 : 0,
       c.timedOut ? 1 : 0,
       Math.round((c.elapsed || 0) * 10),
       Math.round((c.delay || 0) * 10),
+      Math.round((c.irSetting || 3.25) * 100),
+      c.resetMode || "H",
       c.dir || 0,
       Math.round(c.angle || 0),
       Math.round((c.currentA || 0) * 10),
@@ -1149,7 +1260,7 @@ export function initIndusWorkbench({
         let closed = false;
         if (srcComp) {
           if (srcComp.type === "btn" || srcComp.type === "au") closed = srcComp.no ? !!srcComp.pressed : !srcComp.pressed;
-          else if (srcComp.type === "contactor") closed = isNF ? !srcComp.on : !!srcComp.on;
+          else if (srcComp.type === "contactor") closed = isNF ? !(srcComp.on || srcComp.manualPush) : !!(srcComp.on || srcComp.manualPush);
           else if (srcComp.type === "timer") closed = isNF ? !srcComp.timedOut : !!srcComp.timedOut;
           else if (srcComp.type === "thermal") closed = isNF ? !srcComp.tripped : !!srcComp.tripped;
         }
@@ -1380,6 +1491,10 @@ export function initIndusWorkbench({
     info.textContent = `${probeA} ↔ ${probeB}`;
     lcd.textContent = res.label;
     lcd.classList.toggle("is-short", res.status === "BIP" && ((probeA === "X21.1" && probeB === "X21.4") || (probeA === "X21.4" && probeB === "X21.1")));
+    if (res.status === "BIP" && lastMeterStatus !== "BIP") {
+      playIndusSound("beep");
+    }
+    lastMeterStatus = res.status;
   }
 
   let pointerDownPos = { x: 0, y: 0 };
@@ -1482,7 +1597,7 @@ export function initIndusWorkbench({
       return;
     }
 
-    // 3) Boutons d'action internes (+/- tempo, TEST/RESET relais thermique) même si un fil passe à proximité
+    // 3) Boutons et organes d'action internes (T test diff, manette, plongeur LC1D, molette LADT0, STOP/RESET/Ir/H-A LRD08, poussoirs XB5)
     const stackEls = document.elementsFromPoint(e.clientX, e.clientY);
     const actBtn = stackEls.map((el) => el.closest && el.closest(".comp-action-btn")).find(Boolean);
     if (actBtn) {
@@ -1490,9 +1605,93 @@ export function initIndusWorkbench({
       const comp = eng.comps.find((k) => k.id === actBtn.dataset.comp);
       if (!comp) return;
       const action = actBtn.dataset.action;
-      if (action === "timer-minus") comp.delay = Math.max(0.5, Math.round((comp.delay - 0.5) * 10) / 10);
-      else if (action === "timer-plus") comp.delay = Math.min(10, Math.round((comp.delay + 0.5) * 10) / 10);
-      else if (action === "thermal-toggle") comp.tripped = !comp.tripped;
+
+      if (action === "diff-test") {
+        if (comp.closed) {
+          comp.closed = false;
+          comp._testTripped = true;
+          playIndusSound("trip");
+          showMsg(`Test différentiel 30 mA (T) : ${comp.id} déclenché ! Réarmez la manette.`);
+        } else {
+          playIndusSound("btn");
+          showMsg(`${comp.id} est déjà ouvert — réarmez d'abord la manette pour tester.`);
+        }
+      } else if (action === "breaker-toggle") {
+        comp.closed = !comp.closed;
+        if (comp.closed) comp._testTripped = false;
+        playIndusSound("breaker");
+      } else if (action === "contactor-test") {
+        if (e.shiftKey) {
+          comp.manualPush = !comp.manualPush;
+          comp._manualLatch = comp.manualPush;
+          playIndusSound(comp.manualPush ? "contactor_on" : "contactor_off");
+          showMsg(comp.manualPush ? `Plongeur ${comp.id} maintenu (test manuel contacts)` : `Plongeur ${comp.id} relâché`);
+        } else {
+          comp.manualPush = true;
+          comp._manualLatch = false;
+          heldPlunger = comp;
+          playIndusSound("contactor_on");
+        }
+      } else if (action === "timer-dial") {
+        draggingDial = { comp, startX: e.clientX, startY: e.clientY, startDelay: comp.delay || 3.0 };
+        playIndusSound("dial");
+      } else if (action === "timer-minus") {
+        comp.delay = Math.max(0.3, Math.round((comp.delay - 0.5) * 10) / 10);
+        playIndusSound("dial");
+      } else if (action === "timer-plus") {
+        comp.delay = Math.min(10, Math.round((comp.delay + 0.5) * 10) / 10);
+        playIndusSound("dial");
+      } else if (action === "thermal-stop") {
+        comp.tripped = true;
+        comp._autoResetT = 0;
+        playIndusSound("trip");
+        showMsg(
+          comp.resetMode === "A"
+            ? `Défaut thermique ${comp.id} simulé (95-96 ouvert · 97-98 fermé) — réarmement auto dans 3 s.`
+            : `Défaut thermique ${comp.id} simulé (95-96 ouvert · 97-98 fermé) — appuyez sur RESET bleu.`
+        );
+      } else if (action === "thermal-reset") {
+        if (comp.tripped) {
+          comp.tripped = false;
+          comp._autoResetT = 0;
+          playIndusSound("breaker");
+          showMsg(`Relais thermique ${comp.id} réarmé (95-96 fermé · 97-98 ouvert).`);
+        } else {
+          playIndusSound("btn");
+        }
+      } else if (action === "thermal-dial") {
+        const cur = Number(comp.irSetting || 3.25);
+        const next = cur >= 4.0 ? 2.5 : Math.round((cur + 0.25) * 100) / 100;
+        comp.irSetting = next;
+        playIndusSound("dial");
+        showMsg(`Calibre thermique ${comp.id} réglé sur Ir = ${next.toFixed(2)} A.`);
+      } else if (action === "thermal-mode") {
+        comp.resetMode = comp.resetMode === "A" ? "H" : "A";
+        playIndusSound("btn");
+        showMsg(
+          comp.resetMode === "A"
+            ? `${comp.id} en mode A (Auto) : réarmement automatique 3 s après déclenchement.`
+            : `${comp.id} en mode H (Manuel) : réarmement par le bouton RESET bleu.`
+        );
+      } else if (action === "thermal-toggle") {
+        comp.tripped = !comp.tripped;
+        playIndusSound(comp.tripped ? "trip" : "breaker");
+      } else if (action === "btn-press") {
+        if (e.shiftKey || comp.latch) {
+          comp.latch = !comp.latch;
+          comp.pressed = comp.latch;
+        } else {
+          comp.pressed = true;
+          heldBtn = comp;
+        }
+        playIndusSound("btn");
+      } else if (action === "au-toggle") {
+        comp.pressed = !comp.pressed;
+        playIndusSound("au");
+        showMsg(comp.pressed ? `Arrêt d'urgence ${comp.id} verrouillé (11-12 ouvert)` : `Arrêt d'urgence ${comp.id} déverrouillé (1/4 de tour)`);
+      }
+
+      if (meterMode) updateMeterReadout();
       return;
     }
 
@@ -1570,8 +1769,10 @@ export function initIndusWorkbench({
       document.querySelectorAll(".c").forEach((el) => el.classList.toggle("is-selected", el.dataset.id === selectedCompId));
       drawWires();
 
-      if (c.type === "diff" || c.type === "mcb") {
+      if (eng.power && (c.type === "diff" || c.type === "mcb")) {
         c.closed = !c.closed;
+        if (c.closed) c._testTripped = false;
+        playIndusSound("breaker");
         return;
       }
       if (eng.power && (c.type === "btn" || c.type === "au")) {
@@ -1631,6 +1832,18 @@ export function initIndusWorkbench({
   });
 
   window.addEventListener("pointermove", (e) => {
+    if (draggingDial) {
+      const dx = e.clientX - draggingDial.startX;
+      const dy = draggingDial.startY - e.clientY;
+      const delta = (dx + dy * 0.6) * 0.04;
+      const next = Math.min(10, Math.max(0.3, Math.round((draggingDial.startDelay + delta) * 10) / 10));
+      if (next !== draggingDial.comp.delay) {
+        draggingDial.comp.delay = next;
+        if (Math.round(next * 10) % 5 === 0) playIndusSound("dial");
+      }
+      return;
+    }
+
     if (rightBendPending) {
       if (Math.hypot(e.clientX - rightBendPending.startClientX, e.clientY - rightBendPending.startClientY) > 4) {
         const { wireIdx, startSvg, shiftKey } = rightBendPending;
@@ -1668,6 +1881,7 @@ export function initIndusWorkbench({
           <div class="gh-head">+ ${comp.id} (${item.name})</div>
           <div class="gh-body">
             <svg width="${Math.min(130, G.w * 0.7)}" height="${Math.min(90, G.h * 0.7)}" viewBox="0 0 ${G.w} ${G.h}">
+              ${INDUS_SVG_DEFS}
               ${DR[comp.type](comp)}
             </svg>
           </div>
@@ -1712,6 +1926,10 @@ export function initIndusWorkbench({
   window.addEventListener("pointerup", (e) => {
     isPanning = false;
     draggingHandle = null;
+    if (draggingDial) {
+      showMsg(`Temporisation ${draggingDial.comp.id} réglée sur ${draggingDial.comp.delay.toFixed(1)} s.`);
+      draggingDial = null;
+    }
 
     if (rightBendPending) {
       const { wireIdx, wasSelected, startSvg, shiftKey } = rightBendPending;
@@ -1731,6 +1949,16 @@ export function initIndusWorkbench({
     if (heldBtn && !heldBtn.latch) {
       heldBtn.pressed = false;
       heldBtn = null;
+      if (meterMode) updateMeterReadout();
+    }
+
+    if (heldPlunger) {
+      if (!heldPlunger._manualLatch) {
+        heldPlunger.manualPush = false;
+        playIndusSound("contactor_off");
+      }
+      heldPlunger = null;
+      if (meterMode) updateMeterReadout();
     }
 
     if (palDragging) {
@@ -2032,6 +2260,22 @@ export function initIndusWorkbench({
   sv.addEventListener(
     "wheel",
     (e) => {
+      const dialEl = e.target.closest && e.target.closest(".comp-dial-btn");
+      if (dialEl) {
+        e.preventDefault();
+        const comp = eng.comps.find((k) => k.id === dialEl.dataset.comp);
+        if (!comp) return;
+        const dir = e.deltaY < 0 ? 1 : -1;
+        if (dialEl.dataset.action === "timer-dial") {
+          comp.delay = Math.min(10, Math.max(0.3, Math.round((comp.delay + dir * 0.2) * 10) / 10));
+          playIndusSound("dial");
+        } else if (dialEl.dataset.action === "thermal-dial") {
+          const cur = Number(comp.irSetting || 3.25);
+          comp.irSetting = Math.min(4.0, Math.max(2.5, Math.round((cur + dir * 0.25) * 100) / 100));
+          playIndusSound("dial");
+        }
+        return;
+      }
       e.preventDefault();
       const rawFactor = Math.exp(-e.deltaY * 0.0018);
       const factor = Math.min(1.22, Math.max(0.82, rawFactor));
@@ -2110,7 +2354,7 @@ export function initIndusWorkbench({
       rightFolioTab,
       eng.power ? 1 : 0,
       eng.wires.length,
-      ...eng.comps.map((c) => `${c.id}:${c.closed ? 1 : 0}:${c.on ? 1 : 0}:${c.pressed ? 1 : 0}:${c.tripped ? 1 : 0}:${c.timedOut ? 1 : 0}:${Math.round((c.elapsed || 0) * 10)}:${Math.round((c.currentA || 0) * 10)}:${c.mode || ""}`),
+      ...eng.comps.map((c) => `${c.id}:${c.closed ? 1 : 0}:${c.on ? 1 : 0}:${c.manualPush ? 1 : 0}:${c.pressed ? 1 : 0}:${c.tripped ? 1 : 0}:${c.timedOut ? 1 : 0}:${Math.round((c.elapsed || 0) * 10)}:${Math.round((c.currentA || 0) * 10)}:${c.mode || ""}`),
     ].join(";");
 
     if (folioSig !== lastFolioSig) {
@@ -2131,12 +2375,12 @@ export function initIndusWorkbench({
             const st = c.timedOut ? "FIN" : c.on ? `${(c.elapsed || 0).toFixed(1)}s` : `${c.delay.toFixed(1)}s`;
             items.push(`<div class="erea-diag-item ${c.on ? "is-active" : ""}"><b>${c.id}</b><span>${st}</span></div>`);
           } else if (c.type === "thermal") {
-            items.push(`<div class="erea-diag-item ${c.tripped ? "" : "is-active"}"><b>${c.id}</b><span>${c.tripped ? "DÉFAUT" : "OK"}</span></div>`);
+            items.push(`<div class="erea-diag-item ${c.tripped ? "" : "is-active"}"><b>${c.id}</b><span>${c.tripped ? "DÉFAUT" : `OK (${c.resetMode || "H"})`}</span></div>`);
           } else if (c.type === "motor3") {
             const iTxt = c.currentA > 0.05 ? ` · ${c.currentA.toFixed(1)} A` : "";
             items.push(`<div class="erea-diag-item ${c.dir ? "is-active" : ""}"><b>${c.id}</b><span>${c.mode || "ARRÊT"}${iTxt}</span></div>`);
-          } else if (c.on) {
-            items.push(`<div class="erea-diag-item is-active"><b>${c.id}</b><span>ON</span></div>`);
+          } else if (c.on || c.manualPush) {
+            items.push(`<div class="erea-diag-item is-active"><b>${c.id}</b><span>${c.on ? "ON" : "TEST"}</span></div>`);
           } else if (c.pressed) {
             items.push(`<div class="erea-diag-item is-active"><b>${c.id}</b><span>Appuyé</span></div>`);
           } else {
@@ -2148,7 +2392,7 @@ export function initIndusWorkbench({
     }
 
     // Auto-capture historique (Ctrl+Z / Ctrl+Y) & sauvegarde locale dès qu'aucun glisser n'est en cours
-    if (!movingComp && !draggingHandle && !rightBendPending && !history.isApplying()) {
+    if (!movingComp && !draggingHandle && !rightBendPending && !draggingDial && !history.isApplying()) {
       const snapStr = JSON.stringify(captureSnapshot());
       if (snapStr !== lastPersistedSig) {
         lastPersistedSig = snapStr;
@@ -2182,6 +2426,8 @@ export function initIndusWorkbench({
           coils: c.coils,
           delay: c.delay,
           closed: c.closed,
+          irSetting: c.irSetting,
+          resetMode: c.resetMode,
         })),
       wires: eng.wires.map((w) => ({
         a: w.a,
