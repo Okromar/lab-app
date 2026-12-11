@@ -1,96 +1,280 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -4 116 122" width="116" height="122">
 
   <defs>
-    <filter id="lampGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="4"/>
+    <filter id="lampGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
     </filter>
+    <!-- Matériaux Hager (gris satiné RAL 7035, bleu corporate, porte-étiquette translucide) -->
+    <linearGradient id="gHagerBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f4f7"/>
+      <stop offset="48%" stop-color="#e5e9ee"/>
+      <stop offset="100%" stop-color="#d4dae2"/>
+    </linearGradient>
+    <linearGradient id="gHagerFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafbfd"/>
+      <stop offset="100%" stop-color="#eceff4"/>
+    </linearGradient>
+    <linearGradient id="gHagerBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1ca0e6"/>
+      <stop offset="45%" stop-color="#0082c8"/>
+      <stop offset="100%" stop-color="#00649d"/>
+    </linearGradient>
+    <linearGradient id="gHagerLever" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c3cbd4"/>
+      <stop offset="35%" stop-color="#9ca5b0"/>
+      <stop offset="100%" stop-color="#6e7782"/>
+    </linearGradient>
+    <linearGradient id="gHagerGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bce7fa" stop-opacity="0.72"/>
+      <stop offset="40%" stop-color="#7ec8e8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#4ba7d1" stop-opacity="0.58"/>
+    </linearGradient>
+
+    <!-- Matériaux Schneider TeSys (anthracite mat moulé, vert Schneider, capot fumé noir) -->
+    <linearGradient id="gTesysBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#454e58"/>
+      <stop offset="45%" stop-color="#363e47"/>
+      <stop offset="100%" stop-color="#272d34"/>
+    </linearGradient>
+    <linearGradient id="gTesysDeck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#242a31"/>
+      <stop offset="100%" stop-color="#313942"/>
+    </linearGradient>
+    <linearGradient id="gTesysGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16b847"/>
+      <stop offset="45%" stop-color="#009530"/>
+      <stop offset="100%" stop-color="#007324"/>
+    </linearGradient>
+    <linearGradient id="gTesysSmoke" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2a313a"/>
+      <stop offset="40%" stop-color="#181c22"/>
+      <stop offset="100%" stop-color="#111418"/>
+    </linearGradient>
+
+    <!-- Visserie métal (chrome Pozidriv & bronze laiton) + broches cuivre LRD08 -->
+    <radialGradient id="gChromeScrew" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd4de"/>
+      <stop offset="100%" stop-color="#7f8a96"/>
+    </radialGradient>
+    <radialGradient id="gBronzeScrew" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ecd19b"/>
+      <stop offset="55%" stop-color="#b48d53"/>
+      <stop offset="100%" stop-color="#6b4e24"/>
+    </radialGradient>
+    <linearGradient id="gCopperPin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8c3f1c"/>
+      <stop offset="32%" stop-color="#f4b58c"/>
+      <stop offset="65%" stop-color="#d87544"/>
+      <stop offset="100%" stop-color="#733012"/>
+    </linearGradient>
+
+    <!-- Boutons LRD08 RESET (bleu) & STOP (rouge) -->
+    <linearGradient id="gBlueReset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4d94ff"/>
+      <stop offset="45%" stop-color="#1d6fe2"/>
+      <stop offset="100%" stop-color="#124ca3"/>
+    </linearGradient>
+    <linearGradient id="gRedStop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f25757"/>
+      <stop offset="45%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+
+    <!-- Cadran LADT0 -->
+    <radialGradient id="gDialBezel" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2c333c"/>
+      <stop offset="60%" stop-color="#15191f"/>
+      <stop offset="100%" stop-color="#0b0d10"/>
+    </radialGradient>
+    <radialGradient id="gDialFace" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#434d58"/>
+      <stop offset="100%" stop-color="#2a313a"/>
+    </radialGradient>
+
+    <!-- Collerette & têtes Harmony XB5 -->
+    <radialGradient id="gXb5Bezel" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#5a6470"/>
+      <stop offset="55%" stop-color="#353d46"/>
+      <stop offset="100%" stop-color="#1c2127"/>
+    </radialGradient>
+    <radialGradient id="gBtnGreen" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#3de072"/>
+      <stop offset="55%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#0d6b30"/>
+    </radialGradient>
+    <radialGradient id="gBtnRed" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#f86363"/>
+      <stop offset="55%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#8f1818"/>
+    </radialGradient>
+    <radialGradient id="gBtnAmber" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </radialGradient>
+    <radialGradient id="gYellowCollar" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </radialGradient>
+
+    <!-- Rails DIN, goulottes, coffret Legrand, borniers Wago & moteur 3~ -->
+    <linearGradient id="gDinSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce1e7"/>
+      <stop offset="16%" stop-color="#eef1f5"/>
+      <stop offset="28%" stop-color="#b4bcc6"/>
+      <stop offset="55%" stop-color="#cfd6de"/>
+      <stop offset="85%" stop-color="#a2abb6"/>
+      <stop offset="100%" stop-color="#7f8894"/>
+    </linearGradient>
+    <linearGradient id="gDuctGrey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3e7ec"/>
+      <stop offset="50%" stop-color="#cfd5dc"/>
+      <stop offset="100%" stop-color="#b9c0ca"/>
+    </linearGradient>
+    <linearGradient id="gBoxShell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaedf1"/>
+      <stop offset="100%" stop-color="#d2d7de"/>
+    </linearGradient>
+    <linearGradient id="gWagoGrey" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfd5dc"/>
+      <stop offset="50%" stop-color="#b8bfc7"/>
+      <stop offset="100%" stop-color="#9ea6b0"/>
+    </linearGradient>
+    <linearGradient id="gWagoBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22a7e8"/>
+      <stop offset="55%" stop-color="#0088cc"/>
+      <stop offset="100%" stop-color="#006aa0"/>
+    </linearGradient>
+    <linearGradient id="gWagoGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#37b84f"/>
+      <stop offset="60%" stop-color="#27943c"/>
+      <stop offset="100%" stop-color="#1b6e2b"/>
+    </linearGradient>
+    <linearGradient id="gWagoOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gMotorBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="28%" stop-color="#4b5868"/>
+      <stop offset="72%" stop-color="#36414e"/>
+      <stop offset="100%" stop-color="#1f2730"/>
+    </linearGradient>
+    <linearGradient id="gShaftSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="40%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
   </defs>
 
 
-        <rect x="4" y="8" width="112" height="98" rx="5" fill="rgba(15,18,22,0.18)"/>
-        <!-- 3 broches cuivre rigides supérieures + pattes isolantes (photo 057) -->
-        <rect x="15" y="4" width="6" height="6" rx="1" fill="#2c333b" stroke="#181c20" stroke-width="0.7"/>
-        <rect x="95" y="4" width="6" height="6" rx="1" fill="#2c333b" stroke="#181c20" stroke-width="0.7"/>
-        <rect x="24.8" y="-3" width="6.4" height="12" rx="1.2" fill="#d97a4a" stroke="#7c3618" stroke-width="0.9"/>
-               <rect x="26.4" y="-2" width="1.8" height="9.5" rx="0.6" fill="#f4b38b" opacity="0.75"/><rect x="54.8" y="-3" width="6.4" height="12" rx="1.2" fill="#d97a4a" stroke="#7c3618" stroke-width="0.9"/>
-               <rect x="56.4" y="-2" width="1.8" height="9.5" rx="0.6" fill="#f4b38b" opacity="0.75"/><rect x="84.8" y="-3" width="6.4" height="12" rx="1.2" fill="#d97a4a" stroke="#7c3618" stroke-width="0.9"/>
-               <rect x="86.4" y="-2" width="1.8" height="9.5" rx="0.6" fill="#f4b38b" opacity="0.75"/>
+        <rect x="4" y="9" width="112" height="98" rx="5" fill="rgba(12,16,20,0.24)"/>
+        <!-- 3 broches cuivre cylindriques 3D + ergots isolants (photo 057) -->
+        <rect x="15" y="3" width="6" height="6" rx="1" fill="#2b323a" stroke="#14181d" stroke-width="0.7"/>
+        <rect x="95" y="3" width="6" height="6" rx="1" fill="#2b323a" stroke="#14181d" stroke-width="0.7"/>
+        <rect x="24.8" y="-3" width="6.4" height="12" rx="1.2" fill="url(#gCopperPin)" stroke="#703012" stroke-width="0.85"/><rect x="54.8" y="-3" width="6.4" height="12" rx="1.2" fill="url(#gCopperPin)" stroke="#703012" stroke-width="0.85"/><rect x="84.8" y="-3" width="6.4" height="12" rx="1.2" fill="url(#gCopperPin)" stroke="#703012" stroke-width="0.85"/>
 
-        <!-- Corps anthracite foncé Schneider LRD08 -->
-        <rect x="2" y="7" width="112" height="98" rx="4.5" fill="#373f47" stroke="#181c20" stroke-width="1.5"/>
+        <!-- Corps anthracite foncé 3D Schneider LRD08 -->
+        <rect x="2" y="7" width="112" height="98" rx="4.5" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.5"/>
         <!-- Bandeau vert Schneider Electric TeSys -->
-        <path d="M 4,11 Q 4,8.5 6.5,8.5 L 109.5,8.5 Q 112,8.5 112,11 L 112,21.5 L 4,21.5 Z" fill="#009530"/>
-        <line x1="6" y1="9.8" x2="110" y2="9.8" stroke="#34d366" stroke-width="0.8" opacity="0.6"/>
+        <path d="M 4,11 Q 4,8.5 6.5,8.5 L 109.5,8.5 Q 112,8.5 112,11 L 112,21.5 L 4,21.5 Z" fill="url(#gTesysGreen)"/>
+        <line x1="6" y1="9.8" x2="110" y2="9.8" stroke="#6ee787" stroke-width="0.8" opacity="0.6"/>
         <text x="9" y="17.8" fill="#ffffff" font-size="7.6" font-weight="800">TeSys</text>
-        <text x="82" y="16.5" text-anchor="end" fill="#e8fce8" font-size="5.4" font-weight="700">Schneider</text>
+        <text x="82" y="16.5" text-anchor="end" fill="#ecfdf5" font-size="5.4" font-weight="700">Schneider</text>
         <rect x="85" y="10.2" width="23" height="9.2" rx="2" fill="#ffffff"/>
         <text x="96.5" y="17.1" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">F1</text>
 
-        <!-- Capot transparent fumé à gauche : LRD 08 + molette ampères + curseur H / A (photo 057) -->
-        <rect x="7" y="25" width="54" height="54" rx="3" fill="#46505b" stroke="#222830" stroke-width="1"/>
-        <path d="M 8,26 L 34,26 L 20,78 L 8,78 Z" fill="#ffffff" opacity="0.06"/>
-        <text x="11" y="34.5" fill="#f1f5f9" font-size="7" font-family="monospace" font-weight="800">LRD 08</text>
-        <!-- Cadran de réglage thermique 2.5 - 3 - 4 A -->
-        <text x="28.5" y="45.5" text-anchor="middle" fill="#e2e8f0" font-size="5" font-family="monospace">3</text>
-        <text x="14.5" y="59" text-anchor="middle" fill="#e2e8f0" font-size="4.6" font-family="monospace">2.5</text>
-        <text x="41.5" y="59" text-anchor="middle" fill="#e2e8f0" font-size="4.8" font-family="monospace">4</text>
-        <circle cx="28.5" cy="57" r="8.2" fill="#3a434d" stroke="#cbd5e1" stroke-width="0.9"/>
-        <!-- Croix de réglage tournevis -->
-        <line x1="25.2" y1="57" x2="31.8" y2="57" stroke="#1b2026" stroke-width="1.8" stroke-linecap="round"/>
-        <line x1="28.5" y1="53.7" x2="28.5" y2="60.3" stroke="#1b2026" stroke-width="1.8" stroke-linecap="round"/>
-        <polygon points="20.6,57 24,55.4 24,58.6" fill="#ffffff"/>
-        <!-- Sélecteur H / A + voyant drapeau état à droite du capot -->
-        <rect x="46" y="34" width="11" height="39" rx="1.8" fill="#303841" stroke="#222830" stroke-width="0.7"/>
-        <text x="51.5" y="43.5" text-anchor="middle" fill="#e2e8f0" font-size="6.4" font-weight="800">H</text>
-        <rect x="48" y="47" width="7" height="9" rx="1.2" fill="#10b981" stroke="#181c20" stroke-width="0.6"/>
-        <text x="51.5" y="69" text-anchor="middle" fill="#e2e8f0" font-size="6.4" font-weight="800">A</text>
+        <!-- Capot transparent fumé à gauche (LRD 08 + molette Ir interactive + sélecteur H/A interactif) -->
+        <rect x="7" y="25" width="54" height="54" rx="3" fill="#444e5a" stroke="#1e242b" stroke-width="1"/>
+        <path d="M 8,26 L 35,26 L 20,78 L 8,78 Z" fill="#ffffff" opacity="0.07"/>
+        <text x="11" y="34.2" fill="#f1f5f9" font-size="6.8" font-family="monospace" font-weight="800">LRD 08</text>
+        <text x="28.5" y="75.5" text-anchor="middle" fill="#93c5fd" font-size="5.2" font-family="monospace" font-weight="800">Ir 3.25A</text>
 
-        <!-- Colonne droite : bouton bleu RESET + statut + bouton rouge STOP (photo 057) -->
-        <g class="comp-action-btn" data-action="thermal-toggle" data-comp="F1">
+        <!-- Molette rotative réglage courant 2.5 - 4.0 A INTERACTIVE -->
+        <g class="comp-action-btn comp-dial-btn" data-action="thermal-dial" data-comp="F1">
+          <title>Réglage thermique Ir (3.25 A) — Cliquer ou molette souris pour ajuster (2.5–4.0 A)</title>
+          <text x="28.5" y="45" text-anchor="middle" fill="#e2e8f0" font-size="4.8" font-family="monospace">3.2</text>
+          <text x="14.2" y="58.5" text-anchor="middle" fill="#e2e8f0" font-size="4.5" font-family="monospace">2.5</text>
+          <text x="41.8" y="58.5" text-anchor="middle" fill="#e2e8f0" font-size="4.6" font-family="monospace">4</text>
+          <circle cx="28.5" cy="56.5" r="8.4" fill="url(#gDialFace)" stroke="#cbd5e1" stroke-width="0.95"/>
+          <g transform="rotate(0.0 28.5 56.5)">
+            <line x1="25.2" y1="56.5" x2="31.8" y2="56.5" stroke="#14181d" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="28.5" y1="53.2" x2="28.5" y2="59.8" stroke="#14181d" stroke-width="1.8" stroke-linecap="round"/>
+            <polygon points="28.5,48.6 26.8,52.2 30.2,52.2" fill="#ffffff"/>
+          </g>
+        </g>
+
+        <!-- Sélecteur H (Manuel) / A (Auto) INTERACTIF -->
+        <g class="comp-action-btn" data-action="thermal-mode" data-comp="F1">
+          <title>Mode réarmement : H (Manuel — appuyer sur RESET) — Cliquer pour basculer</title>
+          <rect x="46" y="33" width="11.5" height="41" rx="2" fill="#2a313a" stroke="#181c20" stroke-width="0.75"/>
+          <text x="51.8" y="42.5" text-anchor="middle" fill="#ffffff" font-size="6.4" font-weight="900">H</text>
+          <rect x="48" y="45.5" width="7.5" height="9" rx="1.4" fill="#10b981" stroke="#14181d" stroke-width="0.65"/>
+          <text x="51.8" y="70.5" text-anchor="middle" fill="#94a3b8" font-size="6.4" font-weight="900">A</text>
+        </g>
+
+        <!-- Bouton BLEU RESET dédié (réarme le relais thermique) -->
+        <g class="comp-action-btn" data-action="thermal-reset" data-comp="F1">
+          <title>Bouton RESET bleu — Cliquer pour réarmer le relais thermique F1</title>
           <text x="77" y="34" text-anchor="end" fill="#e2e8f0" font-size="5.8" font-weight="800">RESET</text>
-          <rect x="81" y="25.5" width="23" height="12.5" rx="2.5" fill="#1d5fbf" stroke="#0f2e66" stroke-width="1"/>
-          <rect x="82.5" y="26.8" width="20" height="3.2" rx="1" fill="#60a5fa" opacity="0.6"/>
-          <text x="92.5" y="34.2" text-anchor="middle" fill="#ffffff" font-size="5.2" font-weight="900">R</text>
+          <rect x="81" y="25.5" width="23" height="12.5" rx="2.5" fill="url(#gBlueReset)" stroke="#0e2d5e" stroke-width="1"/>
+          <line x1="83" y1="27.2" x2="102" y2="27.2" stroke="#93c5fd" stroke-width="1" opacity="0.7"/>
+          <text x="92.5" y="34.2" text-anchor="middle" fill="#ffffff" font-size="5.3" font-weight="900">R</text>
         </g>
 
         <!-- Badge état 95-96 / 97-98 -->
         <rect x="65" y="42" width="43" height="12" rx="2" fill="#14532d" stroke="#4ade80" stroke-width="0.8"/>
-        <text x="86.5" y="50.2" text-anchor="middle" fill="#ffffff" font-size="5.7" font-family="monospace" font-weight="800">OK · 95-96</text>
+        <text x="86.5" y="50.2" text-anchor="middle" fill="#ffffff" font-size="5.6" font-family="monospace" font-weight="800">OK · 95-96</text>
 
-        <!-- Bouton rouge STOP saillant (photo 057) -->
-        <g class="comp-action-btn" data-action="thermal-toggle" data-comp="F1">
+        <!-- Bouton ROUGE STOP dédié (déclenche le défaut thermique F1) -->
+        <g class="comp-action-btn" data-action="thermal-stop" data-comp="F1">
+          <title>Bouton STOP / TEST rouge — Cliquer pour simuler une surcharge thermique</title>
           <text x="79" y="68" text-anchor="end" fill="#e2e8f0" font-size="5.8" font-weight="800">STOP</text>
-          <rect x="82" y="58" width="22" height="16" rx="2.5" fill="#dc2626" stroke="#7f1d1d" stroke-width="1"/>
-          <rect x="83.5" y="59.3" width="19" height="4" rx="1" fill="#f87171" opacity="0.55"/>
-          <text x="93" y="69" text-anchor="middle" fill="#ffffff" font-size="5.5" font-weight="900">TEST</text>
+          <rect x="82" y="58" width="22" height="16" rx="2.5" fill="url(#gRedStop)" stroke="#7f1d1d" stroke-width="1"/>
+          <line x1="84" y1="59.8" x2="102" y2="59.8" stroke="#fca5a5" stroke-width="1" opacity="0.7"/>
+          <text x="93" y="68.8" text-anchor="middle" fill="#ffffff" font-size="5.4" font-weight="900">STOP</text>
         </g>
 
         <!-- Étage inférieur bornes auxiliaires 95-96-97-98 + vis chrome -->
-        <rect x="4" y="84" width="108" height="20" rx="3" fill="#2b323a"/>
+        <rect x="4" y="84" width="108" height="20" rx="3" fill="url(#gTesysDeck)"/>
         
-      <circle cx="20" cy="96" r="6.1" fill="#1f252c" stroke="#47525e" stroke-width="0.7"/>
-      <circle cx="20" cy="96" r="3.8" fill="#cfd6de" stroke="#64707d" stroke-width="0.8"/>
-      <path d="M 17.9,93.9 A 3.8,3.8 0 0,1 21.7,93.7" fill="none" stroke="#f1f5f9" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
-      <line x1="17.5" y1="96" x2="22.5" y2="96" stroke="#3a434d" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="20" y1="93.5" x2="20" y2="98.5" stroke="#3a434d" stroke-width="1.25" stroke-linecap="round"/>
+      <circle cx="20" cy="96" r="6.2" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
+      <circle cx="20" cy="96" r="4.9" fill="#262d36"/>
+      <circle cx="20" cy="96" r="3.8" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
+      <line x1="17.5" y1="96" x2="22.5" y2="96" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="20" y1="93.5" x2="20" y2="98.5" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="18.8" y1="94.8" x2="21.2" y2="97.2" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
+      <line x1="21.2" y1="94.8" x2="18.8" y2="97.2" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
     
-      <circle cx="46" cy="96" r="6.1" fill="#1f252c" stroke="#47525e" stroke-width="0.7"/>
-      <circle cx="46" cy="96" r="3.8" fill="#cfd6de" stroke="#64707d" stroke-width="0.8"/>
-      <path d="M 43.9,93.9 A 3.8,3.8 0 0,1 47.7,93.7" fill="none" stroke="#f1f5f9" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
-      <line x1="43.5" y1="96" x2="48.5" y2="96" stroke="#3a434d" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="46" y1="93.5" x2="46" y2="98.5" stroke="#3a434d" stroke-width="1.25" stroke-linecap="round"/>
+      <circle cx="46" cy="96" r="6.2" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
+      <circle cx="46" cy="96" r="4.9" fill="#262d36"/>
+      <circle cx="46" cy="96" r="3.8" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
+      <line x1="43.5" y1="96" x2="48.5" y2="96" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="46" y1="93.5" x2="46" y2="98.5" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="44.8" y1="94.8" x2="47.2" y2="97.2" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
+      <line x1="47.2" y1="94.8" x2="44.8" y2="97.2" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
     
-      <circle cx="72" cy="96" r="6.1" fill="#1f252c" stroke="#47525e" stroke-width="0.7"/>
-      <circle cx="72" cy="96" r="3.8" fill="#cfd6de" stroke="#64707d" stroke-width="0.8"/>
-      <path d="M 69.9,93.9 A 3.8,3.8 0 0,1 73.7,93.7" fill="none" stroke="#f1f5f9" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
-      <line x1="69.5" y1="96" x2="74.5" y2="96" stroke="#3a434d" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="72" y1="93.5" x2="72" y2="98.5" stroke="#3a434d" stroke-width="1.25" stroke-linecap="round"/>
+      <circle cx="72" cy="96" r="6.2" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
+      <circle cx="72" cy="96" r="4.9" fill="#262d36"/>
+      <circle cx="72" cy="96" r="3.8" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
+      <line x1="69.5" y1="96" x2="74.5" y2="96" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="72" y1="93.5" x2="72" y2="98.5" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="70.8" y1="94.8" x2="73.2" y2="97.2" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
+      <line x1="73.2" y1="94.8" x2="70.8" y2="97.2" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
     
-      <circle cx="98" cy="96" r="6.1" fill="#1f252c" stroke="#47525e" stroke-width="0.7"/>
-      <circle cx="98" cy="96" r="3.8" fill="#cfd6de" stroke="#64707d" stroke-width="0.8"/>
-      <path d="M 95.9,93.9 A 3.8,3.8 0 0,1 99.7,93.7" fill="none" stroke="#f1f5f9" stroke-width="1" stroke-linecap="round" opacity="0.75"/>
-      <line x1="95.5" y1="96" x2="100.5" y2="96" stroke="#3a434d" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="98" y1="93.5" x2="98" y2="98.5" stroke="#3a434d" stroke-width="1.25" stroke-linecap="round"/>
+      <circle cx="98" cy="96" r="6.2" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
+      <circle cx="98" cy="96" r="4.9" fill="#262d36"/>
+      <circle cx="98" cy="96" r="3.8" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
+      <line x1="95.5" y1="96" x2="100.5" y2="96" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="98" y1="93.5" x2="98" y2="98.5" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="96.8" y1="94.8" x2="99.2" y2="97.2" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
+      <line x1="99.2" y1="94.8" x2="96.8" y2="97.2" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
     
       
 </svg>
