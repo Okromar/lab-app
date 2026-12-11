@@ -17,6 +17,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
+import { initAdminMode } from "./admin-mode.js";
+import { EREA_ADMIN_PRESETS } from "./admin-presets.js";
 
 export { EREA_CATALOG };
 
@@ -2711,6 +2713,34 @@ export function initEreaWorkbench({
   updateViewModeButtons();
   updateEmptyHint();
   renderRightDiagram();
+
+  initAdminMode({
+    labId: mode === "elec" ? "lab01" : mode === "pneu" ? "lab02" : "lab03",
+    labTitle: mode === "elec" ? "Logique 24V" : mode === "pneu" ? "Pneumatique" : "Électropneumatique",
+    presets: EREA_ADMIN_PRESETS[mode] || [],
+    supportsAutoPower: true,
+    onLoadPreset: (preset, { autoPower } = {}) => {
+      eng.power = false;
+      eng.short = false;
+      const snap = preset.build();
+      applySnapshot(snap);
+      if (autoPower) {
+        eng.power = true;
+      }
+      updatePowerUI();
+      drawWires();
+      renderRightDiagram();
+      storage.save(captureSnapshot());
+    },
+    onReset: () => {
+      eng.power = false;
+      eng.short = false;
+      applySnapshot({ comps: [], wires: [] });
+      updatePowerUI();
+      storage.clear();
+    },
+  });
+
   requestAnimationFrame(mainLoop);
 }
 
