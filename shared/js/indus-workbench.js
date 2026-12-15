@@ -90,8 +90,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js?v=admin5";
-import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin5";
+import { initAdminMode } from "./admin-mode.js?v=admin6";
+import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin6";
 
 export { DUCTS, INDUS_CATALOG };
 
@@ -1210,7 +1210,7 @@ export function initIndusWorkbench({
       <rect x="0" y="0" width="${W}" height="${H}" fill="#fbfaf6"/>
       <rect x="4" y="22" width="${W - 8}" height="${H - 26}" rx="4" fill="url(#indusFolioGrid)" stroke="#e2ddd2" stroke-width="1"/>
       <rect x="0" y="0" width="${W}" height="20" fill="#f3f0e8" stroke="#e3ded3" stroke-width="1"/>
-      <text x="10" y="13.5" fill="#0f6b5e" font-size="9" font-weight="700" font-family="monospace">SCHÉMA DE COMMANDE — BORNES, BORNIERS &amp; POTENCES</text>
+      <text x="10" y="13.5" fill="#0f6b5e" font-size="9" font-weight="700" font-family="monospace">SCHÉMA DE COMMANDE — BORNES &amp; BORNIERS</text>
       <line x1="38" y1="${topY}" x2="${W - 16}" y2="${topY}" stroke="${pw ? "#dc2626" : "#b91c1c"}" stroke-width="2.4"/>
       <text x="8" y="${topY + 4}" fill="#b91c1c" font-size="9.5" font-family="monospace" font-weight="800">L / +</text>
       <line x1="38" y1="${botY}" x2="${W - 16}" y2="${botY}" stroke="#1d4ed8" stroke-width="2.4"/>
@@ -1224,7 +1224,7 @@ export function initIndusWorkbench({
           Câblez depuis X21 (1:L, 4:N) via Q0/Q1, boutons et contacteurs.
         </text>
         <text x="${W / 2}" y="176" text-anchor="middle" fill="#868077" font-size="9.4" font-family="monospace">
-          Les colonnes, borniers X22 et potences apparaîtront automatiquement ici.
+          Les colonnes et borniers X22 apparaîtront automatiquement ici.
         </text>
       `;
       folio.innerHTML = svg;
@@ -1388,7 +1388,7 @@ export function initIndusWorkbench({
       const lines = [];
       for (const [cid, rec] of xrefs.entries()) {
         if (cid.startsWith("KM") || cid.startsWith("KT")) {
-          lines.push(`Potence ${cid} → NO: ${rec.no.join(", ") || "—"} | NF: ${rec.nf.join(", ") || "—"}`);
+          lines.push(`Contacts ${cid} → NO: ${rec.no.join(", ") || "—"} | NF: ${rec.nf.join(", ") || "—"}`);
         }
       }
       const usedX22 = [];
@@ -1410,7 +1410,7 @@ export function initIndusWorkbench({
           }
         }
       }
-      if (activeBridges.length) lines.push(`Pontages Wago : ${activeBridges.join(" — ")}`);
+      if (activeBridges.length) lines.push(`Pontages : ${activeBridges.join(" — ")}`);
       if (openKnivesList.length) lines.push(`Sectionneurs ouverts : ${openKnivesList.join(" — ")}`);
       xrefBox.textContent = lines.length ? lines.join("\n") : "Aucune bobine avec contacts croisés détectée pour l'instant.";
     }
@@ -1738,7 +1738,7 @@ export function initIndusWorkbench({
         playIndusSound("dial");
         showMsg(
           comp.bridges[idx]
-            ? `Peigne de pontage Wago posé entre ${comp.id}:${idx} et ${comp.id}:${idx + 1}.`
+            ? `Pontage posé entre ${comp.id}:${idx} et ${comp.id}:${idx + 1}.`
             : `Peigne de pontage retiré entre ${comp.id}:${idx} et ${comp.id}:${idx + 1}.`
         );
         lastFolioSig = "";
@@ -2638,7 +2638,7 @@ export function initIndusWorkbench({
         svgEl: $("folio-svg"),
         labBadge,
         title: document.querySelector(".erea-topbar__title")?.textContent?.trim() || "Schéma industriel",
-        subtitle: rightFolioTab === "pwr" ? "Schéma de puissance triphasé 400 V" : "Schéma de commande développé — Bornes, Borniers X22 & Potences",
+        subtitle: rightFolioTab === "pwr" ? "Schéma de puissance triphasé 400 V" : "Schéma de commande développé — Bornes & Borniers X22",
         notesText: $("eq-readonly")?.textContent || "",
         filename: `${labId}-${rightFolioTab === "pwr" ? "puissance" : "commande"}.svg`,
       });
@@ -2719,9 +2719,9 @@ export function initIndusWorkbench({
           : "Démarrage Étoile-Triangle (Y → Δ)",
     labSubtitle:
       labKind === "tp1"
-        ? "Platine DIN, goulottes et borniers Wago X21/X22 : auto-maintien KM1, temporisation LADT0 et diagnostic sectionneurs."
+        ? "Goulottes et borniers X21/X22 : auto-maintien KM1, temporisation KT1 et test des sectionneurs."
         : labKind === "tp2"
-          ? "Inversion de sens triphasée KM1/KM2, verrouillage électrique croisé 21-22 et protection thermique LRD08."
+          ? "Inversion de sens triphasée KM1/KM2, verrouillage électrique croisé 21-22 et relais thermique F1."
           : "Commutation temporisée Y → Δ (KM1/KM2/KM3 + KT1), réduction du courant d'appel et protection thermique F1.",
     presets: INDUS_ADMIN_PRESETS[labKind] || [],
     supportsAutoPower: true,

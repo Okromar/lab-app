@@ -13,7 +13,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin5";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin6";
 
 const COLS = 12;
 const ROWS = 10;
@@ -1367,11 +1367,11 @@ document.addEventListener("DOMContentLoaded", () => {
   initAdminMode({
     labId: "lab05",
     labTitle: "Groupement de résistances",
-    labSubtitle: "Platine DC 120 points : associations série, parallèle et mixte mesurées à l'ohmmètre direct ou par méthode voltampèremétrique (10 V).",
+    labSubtitle: "Platine DC : associations série, parallèle et mixte mesurées à l'ohmmètre direct ou par mesure tension / courant (10 V).",
     presets: [
       {
         id: "lab05-serie",
-        badge: "Voltampèremétrique",
+        badge: "Mesure V / I",
         badgeTone: "ok",
         title: "Groupement Série (R1 + R2 + R3 = 1430 Ω — 10 V)",
         desc: "Trois résistances (100 Ω, 330 Ω, 1 kΩ) montées en série sous 10 V avec ampèremètre DMM-1 en série et voltmètre DMM-2 aux bornes de l'ensemble.",

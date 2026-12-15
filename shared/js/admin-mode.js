@@ -12,15 +12,15 @@ const SECRET_SEQ = [
 const STORAGE_KEY = "laboapp_admin_mode";
 
 const ADMIN_LABS = [
-  { id: "lab01", num: "01", track: "Labo 1 — Bancs EREA", name: "Logique câblée 24 V", tests: 2 },
-  { id: "lab02", num: "02", track: "Labo 1 — Bancs EREA", name: "Pneumatique 6 bar", tests: 2 },
-  { id: "lab03", num: "03", track: "Labo 1 — Bancs EREA", name: "Électropneumatique", tests: 2 },
-  { id: "lab04", num: "04", track: "Labo 2 — Mesures DC", name: "Pile 9 V & Ligne NiCr", tests: 2 },
-  { id: "lab05", num: "05", track: "Labo 2 — Mesures DC", name: "Groupement de résistances", tests: 3 },
-  { id: "lab06", num: "06", track: "Labo 2 — Mesures DC", name: "Circuit RC & Oscilloscope", tests: 2 },
-  { id: "lab07", num: "07", track: "Labo 3 — Connectique Indus", name: "Contacteur, H1 & Tempo KT1", tests: 3 },
-  { id: "lab08", num: "08", track: "Labo 3 — Connectique Indus", name: "Moteur 2 sens & Thermique F1", tests: 2 },
-  { id: "lab09", num: "09", track: "Labo 3 — Connectique Indus", name: "Démarrage Étoile-Triangle", tests: 2 },
+  { id: "lab01", num: "01", track: "Labo 1 — Logique câblée", name: "Logique câblée 24 V", tests: 2 },
+  { id: "lab02", num: "02", track: "Labo 1 — Logique câblée", name: "Pneumatique 6 bar", tests: 2 },
+  { id: "lab03", num: "03", track: "Labo 1 — Logique câblée", name: "Électropneumatique", tests: 2 },
+  { id: "lab04", num: "04", track: "Labo 2 — Électricité DC & Mesures", name: "Pile 9 V & Ligne NiCr", tests: 2 },
+  { id: "lab05", num: "05", track: "Labo 2 — Électricité DC & Mesures", name: "Groupement de résistances", tests: 3 },
+  { id: "lab06", num: "06", track: "Labo 2 — Électricité DC & Mesures", name: "Circuit RC & Oscilloscope", tests: 2 },
+  { id: "lab07", num: "07", track: "Labo 3 — Connectique Industrielle", name: "Contacteur, H1 & Tempo KT1", tests: 3 },
+  { id: "lab08", num: "08", track: "Labo 3 — Connectique Industrielle", name: "Moteur 2 sens & Thermique F1", tests: 2 },
+  { id: "lab09", num: "09", track: "Labo 3 — Connectique Industrielle", name: "Démarrage Étoile-Triangle", tests: 2 },
 ];
 
 function escapeHtml(str) {
@@ -962,9 +962,9 @@ export function initAdminMode({
 
   function buildLabSwitcherHtml() {
     const groups = [
-      { label: "EREA", ids: ["lab01", "lab02", "lab03"] },
-      { label: "DC", ids: ["lab04", "lab05", "lab06"] },
-      { label: "Indus", ids: ["lab07", "lab08", "lab09"] },
+      { label: "Labo 1", ids: ["lab01", "lab02", "lab03"] },
+      { label: "Labo 2", ids: ["lab04", "lab05", "lab06"] },
+      { label: "Labo 3", ids: ["lab07", "lab08", "lab09"] },
     ];
     return groups
       .map((g, gi) => {
@@ -983,9 +983,9 @@ export function initAdminMode({
   function buildPresetsGridHtml() {
     if (isHome || presets.length === 0) {
       const tracks = [
-        "Labo 1 — Bancs EREA",
-        "Labo 2 — Mesures DC",
-        "Labo 3 — Connectique Indus",
+        "Labo 1 — Logique câblée",
+        "Labo 2 — Électricité DC & Mesures",
+        "Labo 3 — Connectique Industrielle",
       ];
       return `
         <div class="adm-tracks">

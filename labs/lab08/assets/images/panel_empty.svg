@@ -190,7 +190,7 @@
 
       <rect x="52" y="60" width="232" height="22" rx="4" fill="#e5e8ec" stroke="#c3cad3" stroke-width="0.9"/>
       <text x="60" y="74.5" fill="#1b1a17" font-size="9.5" font-family="monospace" font-weight="800">POSTE 2 · COMMANDE</text>
-      <text x="276" y="74.5" text-anchor="end" fill="#0f6b5e" font-size="8.2" font-family="monospace" font-weight="700">LEGRAND IP65</text>
+      <text x="276" y="74.5" text-anchor="end" fill="#0f6b5e" font-size="8.2" font-family="monospace" font-weight="700">POSTE 2</text>
 
       <rect x="44" y="378" width="248" height="16" rx="2" fill="url(#gDinSteel)" stroke="#6c7580" stroke-width="0.9"/>
 
@@ -203,7 +203,7 @@
     <g>
       <rect x="346" y="47" width="798" height="632" rx="12" fill="rgba(18,22,27,0.1)"/>
       <rect x="342" y="42" width="798" height="632" rx="12" fill="#f6f4ee" stroke="#2b2d31" stroke-width="1.8"/>
-      <text x="360" y="59" fill="#57534c" font-size="9.5" font-family="monospace" font-weight="700">PLATINE INDUSTRIELLE · RAILS DIN &amp; GOULOTTES HAGER</text>
+      <text x="360" y="59" fill="#57534c" font-size="9.5" font-family="monospace" font-weight="700">PLATINE INDUSTRIELLE — RAILS &amp; GOULOTTES</text>
       <text x="1122" y="59" text-anchor="end" fill="#868077" font-size="8.5" font-family="monospace">CÂBLAGE 1 mm²</text>
 
       <rect x="359" y="65" width="26" height="450" rx="2" fill="#d3d8de" stroke="#7c8692" stroke-width="1.1"/>
@@ -491,7 +491,7 @@
                 <rect x="985" y="175.7" width="15" height="4.8" rx="2.3" fill="#88919c"/><rect x="1016" y="174.4" width="17" height="7.2" rx="3.4" fill="#5e6772" stroke="#3f4750" stroke-width="0.7"/>
                 <rect x="1017" y="175.7" width="15" height="4.8" rx="2.3" fill="#88919c"/><rect x="1048" y="174.4" width="17" height="7.2" rx="3.4" fill="#5e6772" stroke="#3f4750" stroke-width="0.7"/>
                 <rect x="1049" y="175.7" width="15" height="4.8" rx="2.3" fill="#88919c"/>
-        <text x="1082" y="161" text-anchor="end" fill="#6f7782" font-size="8.5" font-family="monospace" font-weight="700">RAIL DIN 1 · PROTECTION</text>
+        <text x="1082" y="161" text-anchor="end" fill="#6f7782" font-size="8.5" font-family="monospace" font-weight="700">RAIL 1 · PROTECTION</text>
       </g>
 
       <g>
@@ -520,7 +520,7 @@
                 <rect x="985" y="387.7" width="15" height="4.8" rx="2.3" fill="#88919c"/><rect x="1016" y="386.4" width="17" height="7.2" rx="3.4" fill="#5e6772" stroke="#3f4750" stroke-width="0.7"/>
                 <rect x="1017" y="387.7" width="15" height="4.8" rx="2.3" fill="#88919c"/><rect x="1048" y="386.4" width="17" height="7.2" rx="3.4" fill="#5e6772" stroke="#3f4750" stroke-width="0.7"/>
                 <rect x="1049" y="387.7" width="15" height="4.8" rx="2.3" fill="#88919c"/>
-        <text x="1082" y="373" text-anchor="end" fill="#6f7782" font-size="8.5" font-family="monospace" font-weight="700">RAIL DIN 2 · CONTACTEURS &amp; TEMPO</text>
+        <text x="1082" y="373" text-anchor="end" fill="#6f7782" font-size="8.5" font-family="monospace" font-weight="700">RAIL 2 · CONTACTEURS &amp; TEMPO</text>
       </g>
 
       <g>
@@ -549,7 +549,7 @@
                 <rect x="985" y="599.7" width="15" height="4.8" rx="2.3" fill="#88919c"/><rect x="1016" y="598.4" width="17" height="7.2" rx="3.4" fill="#5e6772" stroke="#3f4750" stroke-width="0.7"/>
                 <rect x="1017" y="599.7" width="15" height="4.8" rx="2.3" fill="#88919c"/><rect x="1048" y="598.4" width="17" height="7.2" rx="3.4" fill="#5e6772" stroke="#3f4750" stroke-width="0.7"/>
                 <rect x="1049" y="599.7" width="15" height="4.8" rx="2.3" fill="#88919c"/>
-        <text x="1082" y="585" text-anchor="end" fill="#6f7782" font-size="8.5" font-family="monospace" font-weight="700">RAIL DIN 3 · BORNIERS X21 / X23 / X22</text>
+        <text x="1082" y="585" text-anchor="end" fill="#6f7782" font-size="8.5" font-family="monospace" font-weight="700">RAIL 3 · BORNIERS X21 / X23 / X22</text>
       </g>
 
     </g>

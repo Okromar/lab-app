@@ -1,4 +1,4 @@
-import { initIndusWorkbench } from "../../shared/js/indus-workbench.js?v=admin5";
+import { initIndusWorkbench } from "../../shared/js/indus-workbench.js?v=admin6";
 import { labImages } from "./assets/images.js";
 import { labConnectors, LAB_CONNECTOR_KEYS, LAB_INITIAL_COMPS } from "./assets/connectors.js";
 
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
           },
           {
                 "id": "din",
-                "label": "Rail DIN"
+                "label": "Tableau"
           },
           {
                 "id": "cmd",

@@ -11,7 +11,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin5";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin6";
 
 const LAB_ID = "lab06";
 const COLS = 12;
@@ -164,7 +164,7 @@ const state = {
   activeDrag: null,
 
   plugins: {
-    switch: { placed: false, onBoard: true, r: 1, c: 2, x: 580, y: 110, label: "Inverseur AOIP" },
+    switch: { placed: false, onBoard: true, r: 1, c: 2, x: 580, y: 110, label: "Inverseur" },
     resistor: { placed: false, onBoard: true, r1: 2, c1: 5, r2: 2, c2: 8, orientation: "h", x: 590, y: 220, label: "Résistance R" },
     c1: { placed: false, onBoard: true, r1: 3, c1: 8, r2: 6, c2: 8, orientation: "v", x: 640, y: 310, label: "Condensateur C1" },
     c2: { placed: false, onBoard: true, r1: 3, c1: 10, r2: 6, c2: 10, orientation: "v", x: 740, y: 310, label: "Condensateur C2" },
@@ -172,7 +172,7 @@ const state = {
 
   devices: {
     psu: { placed: false, x: 526, y: 14, z: 16, label: "Alimentation DC", sockets: ["psu-pos", "psu-neg"] },
-    scope: { placed: false, x: 526, y: 248, z: 16, label: "Oscilloscope MP720781", sockets: ["osc-ch1", "osc-com"] },
+    scope: { placed: false, x: 526, y: 248, z: 16, label: "Oscilloscope", sockets: ["osc-ch1", "osc-com"] },
   },
   topZ: 20,
 
@@ -2412,14 +2412,14 @@ function initLab06() {
   initAdminMode({
     labId: "lab06",
     labTitle: "Circuit RC — Charge & Décharge",
-    labSubtitle: "Observation à l'oscilloscope MP720781 de la réponse transitoire u_C(t) et mesure de la constante de temps τ = RC.",
+    labSubtitle: "Observation à l'oscilloscope de la charge et décharge u_C(t) et mesure de la constante de temps τ = RC.",
     presets: [
       {
         id: "lab06-rc-simple",
-        badge: "Transitoire τ = 1 s",
+        badge: "Charge τ = 1 s",
         badgeTone: "ok",
         title: "Circuit RC (100 kΩ — 10 µF — τ = 1,0 s)",
-        desc: "Inverseur AOIP + résistance 100 kΩ + condensateur C1 (10 µF) sous 5 V, sonde oscilloscope CH1/COM aux bornes de C1 avec charge lancée automatiquement.",
+        desc: "Inverseur + résistance 100 kΩ + condensateur C1 (10 µF) sous 5 V, sonde oscilloscope CH1/COM aux bornes de C1 avec charge lancée automatiquement.",
         tags: ["R = 100 kΩ", "C1 = 10 µF", "τ = 1,0 s", "Oscillo CH1 (1 V/div — 1 s/div)"],
         steps: [
           "Observez la courbe exponentielle u_C(t) grimper sur l'oscilloscope jusqu'à 5,0 V (régime permanent atteint à ~5τ = 5 s).",

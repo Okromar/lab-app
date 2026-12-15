@@ -22,7 +22,7 @@ export const INDUS_CATALOG = [
   {
     key: "diff",
     cat: "prot",
-    name: "Différentiel Hager",
+    name: "Différentiel Q0",
     desc: "Protection Q0 (1-2 / 3-4)",
     prefix: "Q",
     create: (id) => C(id, "diff", ["1", "2", "3", "4"], { closed: true }),
@@ -38,7 +38,7 @@ export const INDUS_CATALOG = [
   {
     key: "contactor",
     cat: "din",
-    name: "Contacteur LC1D",
+    name: "Contacteur",
     desc: "A1-A2, 13-14, 21-22, 33-34",
     prefix: "KM",
     create: (id) =>
@@ -50,8 +50,8 @@ export const INDUS_CATALOG = [
   {
     key: "timer",
     cat: "din",
-    name: "Tempo ON-DELAY",
-    desc: "LA2 DT0, 55-56 NF / 67-68 NO",
+    name: "Temporisateur",
+    desc: "KT1, 55-56 NF / 67-68 NO",
     prefix: "KT",
     create: (id) =>
       C(id, "timer", ["A1", "55", "67", "A2", "56", "68"], {

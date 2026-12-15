@@ -177,8 +177,8 @@
 
         <path d="M 4,11 Q 4,8.5 6.5,8.5 L 109.5,8.5 Q 112,8.5 112,11 L 112,21.5 L 4,21.5 Z" fill="url(#gTesysGreen)"/>
         <line x1="6" y1="9.8" x2="110" y2="9.8" stroke="#6ee787" stroke-width="0.8" opacity="0.6"/>
-        <text x="9" y="17.8" fill="#ffffff" font-size="7.6" font-weight="800">TeSys</text>
-        <text x="82" y="16.5" text-anchor="end" fill="#ecfdf5" font-size="5.4" font-weight="700">Schneider</text>
+        <text x="9" y="17.8" fill="#ffffff" font-size="7.6" font-weight="800">CONT.</text>
+        <text x="82" y="16.5" text-anchor="end" fill="#ecfdf5" font-size="5.4" font-weight="700"></text>
         <rect x="85" y="10.2" width="23" height="9.2" rx="2" fill="#ffffff"/>
         <text x="96.5" y="17.1" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">F1</text>
 
