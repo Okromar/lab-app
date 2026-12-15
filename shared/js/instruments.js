@@ -1,11 +1,3 @@
-// Composants utilitaires d'affichage (mesures, bornes, jauges).
-
-/**
- * Formate une mesure numérique pour affichage stable.
- * @param {number|null|undefined} value
- * @param {{ decimals?: number, fallback?: string }} [options]
- * @returns {string}
- */
 export function formatMeasurement(value, options = {}) {
   const { decimals = 2, fallback = "—" } = options;
   if (typeof value !== "number" || Number.isNaN(value) || !Number.isFinite(value)) {
@@ -14,11 +6,6 @@ export function formatMeasurement(value, options = {}) {
   return value.toFixed(decimals);
 }
 
-/**
- * Crée un afficheur numérique dans le conteneur fourni.
- * @param {HTMLElement} container
- * @param {{ label?: string, unit?: string, decimals?: number, initialValue?: number|null }} [options]
- */
 export function createDigitalDisplay(container, options = {}) {
   const { label = "Mesure", unit = "", decimals = 2, initialValue = null } = options;
 
@@ -64,11 +51,6 @@ export function createDigitalDisplay(container, options = {}) {
   };
 }
 
-/**
- * Crée une borne de connexion interactive (prête pour le futur système de câblage).
- * @param {HTMLElement} container
- * @param {{ id: string, label?: string, polarity?: 'positive'|'negative'|'signal'|'ground' }} options
- */
 export function createTerminal(container, options) {
   const { id, label = id, polarity = "signal" } = options;
 
@@ -100,11 +82,6 @@ export function createTerminal(container, options) {
   };
 }
 
-/**
- * Crée une jauge linéaire.
- * @param {HTMLElement} container
- * @param {{ label?: string, min?: number, max?: number, unit?: string, decimals?: number }} [options]
- */
 export function createGauge(container, options = {}) {
   let { label = "Jauge", min = 0, max = 100, unit = "%", decimals = 1 } = options;
 
@@ -173,11 +150,6 @@ export function createGauge(container, options = {}) {
   };
 }
 
-/**
- * Prépare un emplacement de graphe/oscilloscope basé sur <canvas>.
- * @param {HTMLElement} container
- * @param {{ title?: string, width?: number, height?: number }} [options]
- */
 export function createGraphSlot(container, options = {}) {
   const { title = "Graphe", width = 480, height = 200 } = options;
 

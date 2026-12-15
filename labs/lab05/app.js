@@ -1,5 +1,3 @@
-// Labo 05 : groupement de résistances (série, parallèle, mixte) sur platine 120 points.
-
 import {
   DMM_UNITS,
   formatDmmReading,
@@ -15,7 +13,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin4";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin5";
 
 const COLS = 12;
 const ROWS = 10;
@@ -35,7 +33,6 @@ function nodeId(r, c) { return `n-${r}-${c}`; }
 function tileNum(r, c) { return r * COLS + c + 1; }
 function edgeKey(a, b) { return a < b ? `${a}|${b}` : `${b}|${a}`; }
 
-// Index géométrique de tous les points & bornes
 const BOARD_SOCKET_POS = new Map();
 const BOARD_SOCKETS = [];
 
@@ -113,7 +110,6 @@ for (let r = 0; r < ROWS - 1; r += 1) {
   }
 }
 
-// État global (Labo 05 — Groupement de résistances R1/R2/R3)
 const state = {
   us: 10.0,
   psuOn: true,
@@ -194,7 +190,6 @@ function formatSocketName(id) {
   return formatLabSocketName(id, BOARD_SOCKET_POS);
 }
 
-// Solveur électrique DC MNA + Ohmmètre exact
 function buildNetMap() {
   const parent = new Map();
   ALL_SOCKETS.forEach((s) => parent.set(s, s));
@@ -419,7 +414,6 @@ function evaluateCircuit() {
   });
 }
 
-// Construction de la platine 120 points & rendu cavaliers / résistances
 function buildStaticPatchPanel() {
   const slotsLayer = document.getElementById("elo-slots-layer");
   const nodesLayer = document.getElementById("elo-nodes-layer");
@@ -657,7 +651,6 @@ function rotatePlugin(kind) {
   syncAllUI();
 }
 
-// Magnétisme (Snap) sur la platine & dépôt libre hors platine
 function getSurfaceCoords(clientX, clientY) {
   const surf = document.getElementById("elo-grid-surface");
   if (!surf) return null;
@@ -906,7 +899,6 @@ function startPluginDrag(kind, e, { fromElement = null, fromPalette = true } = {
   window.addEventListener("pointercancel", onUp);
 }
 
-// Cordons banane (via createCableManager)
 function addWire(from, to) {
   if (from === to) return;
   if (state.wires.some((w) => (w.from === from && w.to === to) || (w.from === to && w.to === from))) return;
@@ -921,7 +913,6 @@ function removeWire(wireId) {
   syncAllUI();
 }
 
-// Appareils déplaçables, schéma en direct & UI
 function clampDevicePos(devId, rawX, rawY) {
   const layer = document.getElementById("platine-modules-layer");
   const el = document.getElementById(`mod-${devId}`);
@@ -1056,7 +1047,6 @@ function updateLiveSchematic() {
 function syncAllUI() {
   const el = (id) => document.getElementById(id);
 
-  // Alimentation DC-300 partagée
   syncSharedPsuUI({
     us: state.us,
     psuOn: state.psuOn,
@@ -1065,7 +1055,6 @@ function syncAllUI() {
     max: 15,
   });
 
-  // Valeurs & unités R1 / R2 / R3 dans la palette
   ["r1", "r2", "r3"].forEach((k) => {
     const inp = el(`input-${k}`);
     const sel = el(`unit-${k}`);
@@ -1077,7 +1066,6 @@ function syncAllUI() {
     }
   });
 
-  // Multimètres dessinés DMM-1, DMM-2, DMM-3
   ["dmm1", "dmm2", "dmm3"].forEach((id) => {
     const dmm = state.devices[id];
     const read = state.dmmReadings[id];
@@ -1119,13 +1107,11 @@ function syncAllUI() {
   updateLiveSchematic();
 }
 
-// Événements
 function bindEvents() {
   const bench = document.getElementById("workbench");
   const layer = document.getElementById("platine-modules-layer");
   const ghost = document.getElementById("drag-ghost");
 
-  // Raccourci clavier R / Ctrl+R pour pivoter la résistance survolée, sélectionnée ou en glisser-déposer
   window.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -1273,7 +1259,6 @@ function bindEvents() {
     syncAllUI();
   });
 
-  // Valeurs & unités R1, R2, R3
   ["r1", "r2", "r3"].forEach((k) => {
     const inp = document.getElementById(`input-${k}`);
     const sel = document.getElementById(`unit-${k}`);
@@ -1291,7 +1276,6 @@ function bindEvents() {
     });
   });
 
-  // Multimètres V / A / Ω (boutons + repères SVG du cadran)
   document.querySelectorAll("[data-dmm][data-mode]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();

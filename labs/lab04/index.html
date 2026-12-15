@@ -13,14 +13,14 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="../../shared/css/base.css?v=clean2" />
-    <link rel="stylesheet" href="../../shared/css/shell.css?v=clean2" />
-    <link rel="stylesheet" href="../../shared/css/instruments.css?v=clean2" />
-    <link rel="stylesheet" href="./style.css?v=clean2" />
+    <link rel="stylesheet" href="../../shared/css/base.css?v=clean3" />
+    <link rel="stylesheet" href="../../shared/css/shell.css?v=clean3" />
+    <link rel="stylesheet" href="../../shared/css/instruments.css?v=clean3" />
+    <link rel="stylesheet" href="./style.css?v=clean3" />
   </head>
   <body class="lab-dc-body">
     <div class="lab-dc-app">
-      <!-- BARRE SUPÉRIEURE ÉPURÉE -->
+
       <header class="bench-topbar">
         <div class="bench-topbar__left">
           <a href="../../index.html" class="topbar__brand" id="nav-brand">
@@ -49,7 +49,6 @@
         </div>
       </header>
 
-      <!-- STUDIO PLEIN ÉCRAN : PALETTE LATÉRALE + PLAN DE TRAVAIL VIRTUEL -->
       <div class="studio-layout">
         <aside class="sidebar-palette" aria-label="Composants et appareils du Labo 04">
           <div class="sidebar-palette__head">
@@ -162,7 +161,6 @@
           </div>
         </aside>
 
-        <!-- PLAN DE TRAVAIL VIRTUEL -->
         <main class="virtual-bench" id="workbench" aria-label="Plan de travail virtuel Labo 04">
           <div class="bench-canvas-layer" id="platine-modules-layer">
             <svg class="wires-layer" id="wires-svg" aria-hidden="true">
@@ -171,7 +169,6 @@
               <path id="wire-preview" class="wire-preview" d="" hidden></path>
             </svg>
 
-            <!-- PLATINE 120 POINTS -->
             <section class="ln-panel" id="ln-panel" aria-label="Platine de montage 120 points">
               <div class="ln-grid-surface" id="elo-grid-surface">
                 <div class="ln-bus-bar ln-bus-bar--red1" aria-hidden="true"></div>
@@ -192,7 +189,6 @@
               </div>
             </section>
 
-            <!-- SCHÉMA ÉQUIVALENT EN DIRECT SOUS LA PLATINE -->
             <section class="live-schematic-card" id="live-schematic-card" aria-label="Diagramme schématique en direct">
               <div class="live-schematic__head">
                 <span class="live-schematic__title mono">SCHÉMA EN DIRECT</span>
@@ -201,10 +197,8 @@
               <svg class="live-schematic__svg" id="live-schematic-svg" viewBox="0 0 476 164" aria-hidden="true"></svg>
             </section>
 
-            <!-- Composants et jumpers posés librement hors platine -->
             <div class="bench-free-layer" id="bench-free-layer"></div>
 
-            <!-- PILE 9 V RÉALISTE (6LR61 + R_pile interne) -->
             <article class="hw-device hw-battery" id="mod-battery" data-module="battery" hidden>
               <div class="hw-device__bar">
                 <span class="hw-grip" aria-hidden="true">&#8942;&#8942;</span>
@@ -250,7 +244,6 @@
               </div>
             </article>
 
-            <!-- BOÎTE À DÉCADES R_charge (1 à 9999 Ω) -->
             <article class="hw-device hw-decade" id="mod-decade" data-module="decade" hidden>
               <div class="hw-device__bar">
                 <span class="hw-grip" aria-hidden="true">&#8942;&#8942;</span>
@@ -310,7 +303,6 @@
               </div>
             </article>
 
-            <!-- PLATINE LIGNE DE DISTRIBUTION (2×50 cm NiCr + AMPOULE INCANDESCENTE) -->
             <article class="hw-device hw-lineboard" id="mod-lineboard" data-module="lineboard" hidden>
               <div class="hw-device__bar">
                 <span class="hw-grip" aria-hidden="true">&#8942;&#8942;</span>
@@ -391,10 +383,8 @@
               </div>
             </article>
 
-            <!-- Alimentation DC-300 -->
             <article class="hw-device hw-psu" id="mod-psu" data-module="psu" hidden></article>
 
-            <!-- Multimètres -->
             <article class="hw-device hw-dmm" id="mod-dmm1" data-module="dmm1" hidden></article>
             <article class="hw-device hw-dmm" id="mod-dmm2" data-module="dmm2" hidden></article>
             <article class="hw-device hw-dmm hw-dmm--alt" id="mod-dmm3" data-module="dmm3" hidden></article>
@@ -405,6 +395,6 @@
 
     <div class="drag-ghost" id="drag-ghost" hidden aria-hidden="true"></div>
 
-    <script type="module" src="./app.js?v=admin4"></script>
+    <script type="module" src="./app.js?v=admin5"></script>
   </body>
 </html>

@@ -1,8 +1,3 @@
-/**
- * labs/lab08/assets/connectors.js — Bornes à vis, borniers X21/X22/X23,
- * goulottes à peignes et montage initial (Labo 08 · Connectique industrielle TP 2 (Moteur 2 sens & relais thermique F1)).
- */
-
 import { createIndusConnectors } from "../../../shared/assets/indus/connectors.js";
 
 export const LAB_CONNECTOR_KEYS = [

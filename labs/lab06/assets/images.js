@@ -1,8 +1,3 @@
-/**
- * labs/lab06/assets/images.js — Ressources graphiques vectorielles (Labo 06 · Circuit RC)
- * Icônes SVG autonomes dans ./images/*.svg + résistance 3D, condensateurs & inverseur AOIP.
- */
-
 export {
   renderSharedPsuInto,
   syncSharedPsuUI,

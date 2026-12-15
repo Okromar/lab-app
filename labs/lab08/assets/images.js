@@ -1,8 +1,3 @@
-/**
- * labs/lab08/assets/images.js — Ressources graphiques vectorielles (Labo 08 · Connectique industrielle TP 2 (Moteur 2 sens & relais thermique F1))
- * Chaque composant et la platine vide sont disponibles en SVG autonome dans ./images/*.svg.
- */
-
 import { createIndusImages } from "../../../shared/assets/indus/images.js";
 
 export const LAB_IMAGE_KEYS = [

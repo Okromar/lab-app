@@ -1,8 +1,3 @@
-/**
- * labs/lab05/assets/images.js — Ressources graphiques vectorielles (Labo 05 · Groupement de résistances)
- * Icônes SVG autonomes dans ./images/*.svg + résistances 3D à anneaux IEC dynamiques.
- */
-
 export {
   fmtNum,
   DMM_UNITS,

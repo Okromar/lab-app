@@ -1,8 +1,3 @@
-/**
- * shared/js/admin-mode.js — Mode Admin minimaliste (séquence clavier flèches)
- * Permet de charger des schémas pré-câblés et guidés sur chacun des 9 laboratoires.
- */
-
 const SECRET_SEQ = [
   "ArrowUp",
   "ArrowDown",
@@ -63,7 +58,7 @@ function playAdminChime(unlock = true) {
       osc.stop(now + i * 0.055 + 0.13);
     });
   } catch {
-    // Audio ignoré
+
   }
 }
 
@@ -72,7 +67,6 @@ function injectAdminStyles() {
   const style = document.createElement("style");
   style.id = "laboapp-admin-styles";
   style.textContent = `
-    /* ===== BARRE FLOTTANTE MINIMALISTE BAS-GAUCHE ===== */
     .adm-dock {
       position: fixed;
       left: 16px;
@@ -147,7 +141,6 @@ function injectAdminStyles() {
       color: #111318;
     }
 
-    /* ===== GUIDE ACTIF MINIMALISTE ===== */
     .adm-guide {
       position: fixed;
       left: 16px;
@@ -274,7 +267,6 @@ function injectAdminStyles() {
       margin-bottom: 2px;
     }
 
-    /* ===== MODALE ADMIN NEUTRE (BLANC & GRIS ARCHITECTURAL) ===== */
     .adm-backdrop {
       position: fixed;
       inset: 0;
@@ -305,7 +297,6 @@ function injectAdminStyles() {
       font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
     }
 
-    /* En-tête neutre sans surtitre */
     .adm-head {
       background: #ffffff;
       padding: 16px 22px 14px;
@@ -358,7 +349,6 @@ function injectAdminStyles() {
       color: #b42318;
     }
 
-    /* Onglets de navigation rapide des 9 TP */
     .adm-nav {
       display: flex;
       align-items: center;
@@ -411,7 +401,6 @@ function injectAdminStyles() {
       font-weight: 600;
     }
 
-    /* Corps scrollable */
     .adm-body {
       padding: 16px 22px 18px;
       overflow-y: auto;
@@ -420,7 +409,6 @@ function injectAdminStyles() {
       gap: 14px;
     }
 
-    /* Grille de cartes de tests */
     .adm-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
@@ -593,7 +581,6 @@ function injectAdminStyles() {
       background: #262b34;
     }
 
-    /* Vue Catalogue (sur index.html) */
     .adm-tracks {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -645,7 +632,6 @@ function injectAdminStyles() {
       white-space: nowrap;
     }
 
-    /* Pied de modale */
     .adm-foot {
       padding: 11px 22px;
       background: #ffffff;
@@ -704,7 +690,6 @@ function injectAdminStyles() {
       color: #b42318;
     }
 
-    /* Toast discret */
     .adm-toast {
       position: fixed;
       top: 14px;
@@ -771,7 +756,7 @@ function writeUnlockedFlag(val) {
       sessionStorage.removeItem(STORAGE_KEY);
     }
   } catch {
-    // Stockage indisponible
+
   }
 }
 

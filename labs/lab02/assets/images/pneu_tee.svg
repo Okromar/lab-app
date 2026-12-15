@@ -12,11 +12,10 @@
     </filter>
   </defs>
 
-
         <path d="M12,16 H76 V32 H52 V58 H36 V32 H12 Z" fill="#475569" stroke="#111827" stroke-width="1.6" stroke-linejoin="round" filter="url(#dropShadow)"/>
         <line x1="18" y1="24" x2="70" y2="24" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
         <line x1="44" y1="24" x2="44" y2="52" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
         <circle cx="44" cy="24" r="4.5" fill="#cbd5e1" stroke="#0c4a6e" stroke-width="1"/>
         <text x="44" y="11" text-anchor="middle" fill="#1b1a17" font-size="9.5" font-weight="700">T1</text>
-      
+
 </svg>

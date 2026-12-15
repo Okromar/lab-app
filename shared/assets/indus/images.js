@@ -1,11 +1,3 @@
-/**
- * shared/assets/indus/images.js — Dessins vectoriels haute définition (dégradés 3D,
- * matériaux métalliques/polycarbonate/verre fumé) inspirés des photos réelles du
- * matériel industriel (Hager CDA 440E / MWN 206A / BA760040G, Schneider TeSys
- * LC1D09 / LADT0 / LRD08, Harmony XB5, Wago TOPJOB S 2002/2006, Legrand 035960 / 375-13,
- * presse-étoupe OBO M20, rail DIN Huppertz) pour Labos 07, 08 et 09.
- */
-
 import { DUCTS } from "./connectors.js";
 
 export const INDUS_SVG_DEFS = `
@@ -17,7 +9,7 @@ export const INDUS_SVG_DEFS = `
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <!-- Matériaux Hager (gris satiné RAL 7035, bleu corporate, porte-étiquette translucide) -->
+
     <linearGradient id="gHagerBody" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#f2f4f7"/>
       <stop offset="48%" stop-color="#e5e9ee"/>
@@ -43,7 +35,6 @@ export const INDUS_SVG_DEFS = `
       <stop offset="100%" stop-color="#4ba7d1" stop-opacity="0.58"/>
     </linearGradient>
 
-    <!-- Matériaux Schneider TeSys (anthracite mat moulé, vert Schneider, capot fumé noir) -->
     <linearGradient id="gTesysBody" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#454e58"/>
       <stop offset="45%" stop-color="#363e47"/>
@@ -64,7 +55,6 @@ export const INDUS_SVG_DEFS = `
       <stop offset="100%" stop-color="#111418"/>
     </linearGradient>
 
-    <!-- Visserie métal (chrome Pozidriv & bronze laiton) + broches cuivre LRD08 -->
     <radialGradient id="gChromeScrew" cx="35%" cy="32%" r="68%">
       <stop offset="0%" stop-color="#f8fafc"/>
       <stop offset="50%" stop-color="#cbd4de"/>
@@ -82,7 +72,6 @@ export const INDUS_SVG_DEFS = `
       <stop offset="100%" stop-color="#733012"/>
     </linearGradient>
 
-    <!-- Boutons LRD08 RESET (bleu) & STOP (rouge) -->
     <linearGradient id="gBlueReset" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#4d94ff"/>
       <stop offset="45%" stop-color="#1d6fe2"/>
@@ -94,7 +83,6 @@ export const INDUS_SVG_DEFS = `
       <stop offset="100%" stop-color="#991b1b"/>
     </linearGradient>
 
-    <!-- Cadran LADT0 -->
     <radialGradient id="gDialBezel" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#2c333c"/>
       <stop offset="60%" stop-color="#15191f"/>
@@ -105,7 +93,6 @@ export const INDUS_SVG_DEFS = `
       <stop offset="100%" stop-color="#2a313a"/>
     </radialGradient>
 
-    <!-- Collerette & têtes Harmony XB5 -->
     <radialGradient id="gXb5Bezel" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#5a6470"/>
       <stop offset="55%" stop-color="#353d46"/>
@@ -132,7 +119,6 @@ export const INDUS_SVG_DEFS = `
       <stop offset="100%" stop-color="#ca8a04"/>
     </radialGradient>
 
-    <!-- Rails DIN, goulottes, coffret Legrand, borniers Wago & moteur 3~ -->
     <linearGradient id="gDinSteel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#dce1e7"/>
       <stop offset="16%" stop-color="#eef1f5"/>
@@ -186,7 +172,6 @@ export const INDUS_SVG_DEFS = `
 export function drawStaticPanelBackdrop(showMotor) {
   const { panelX, panelY, panelW, panelH, topY, midY, botY, leftX, rightX, boxX, boxY, boxW, boxH } = DUCTS;
 
-  // Goulottes à peignes Hager BA760040G (PVC gris clair RAL 7035 avec relief 3D)
   const hComb = (x1, x2, cy) => {
     let s = `<rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" rx="2" fill="url(#gDuctGrey)" stroke="#7c8692" stroke-width="1.1"/>
              <rect x="${x1 + 2}" y="${cy - 8.5}" width="${x2 - x1 - 4}" height="17" fill="#b4bcc6"/>
@@ -209,7 +194,6 @@ export function drawStaticPanelBackdrop(showMotor) {
     return s;
   };
 
-  // Rail DIN Omega symétrique perforé M6 (HUPPERTZ TS35F6) avec reflet acier galvanisé
   const dinRail = (y, label) => {
     let slots = "";
     for (let x = 408; x < 1072; x += 32) {
@@ -227,7 +211,6 @@ export function drawStaticPanelBackdrop(showMotor) {
     `;
   };
 
-  // Gaine verte multi-conducteurs reliant le bornier X22 (platine) au Boîtier Poste 2
   const greenCable = `
     <path d="M 168,${boxY + boxH} L 168,698 Q 168,714 184,714 L 948,714 Q 964,714 964,698 L 964,638" fill="none" stroke="#14532d" stroke-width="10.5" stroke-linecap="round" opacity="0.92"/>
     <path d="M 168,${boxY + boxH} L 168,698 Q 168,714 184,714 L 948,714 Q 964,714 964,698 L 964,638" fill="none" stroke="#22c55e" stroke-width="4.6" stroke-linecap="round" opacity="0.62"/>
@@ -236,7 +219,6 @@ export function drawStaticPanelBackdrop(showMotor) {
     <text x="664" y="717" text-anchor="middle" fill="#0f6b5e" font-size="8.5" font-family="monospace" font-weight="700">GAINE VERTE / POSTE 2 ↔ X22</text>
   `;
 
-  // Câble d'alimentation secteur / 24V arrivant sous X21 (gauche)
   const supplyCable = `
     <path d="M 488,638 L 488,676 Q 488,692 470,692 L 368,692" fill="none" stroke="#475569" stroke-width="8" stroke-linecap="round"/>
     <path d="M 488,638 L 488,676 Q 488,692 470,692 L 368,692" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round" opacity="0.45"/>
@@ -247,9 +229,9 @@ export function drawStaticPanelBackdrop(showMotor) {
   `;
 
   return `
-    <!-- Boîtier de commande déporté IP65 Legrand 035960 (Poste 2) -->
+
     <g>
-      <!-- Pattes de fixation murales aux angles (Legrand 035960) -->
+
       ${[
         [boxX + 18, boxY - 5],
         [boxX + boxW - 44, boxY - 5],
@@ -263,12 +245,12 @@ export function drawStaticPanelBackdrop(showMotor) {
         )
         .join("")}
       <rect x="${boxX + 4}" y="${boxY + 5}" width="${boxW}" height="${boxH}" rx="13" fill="rgba(18,22,27,0.14)"/>
-      <!-- Coque grise Legrand RAL 7035 -->
+
       <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="13" fill="url(#gBoxShell)" stroke="#475569" stroke-width="1.7"/>
-      <!-- Joint d'étanchéité IP65 noir périmétrique -->
+
       <rect x="${boxX + 6}" y="${boxY + 6}" width="${boxW - 12}" height="${boxH - 12}" rx="9.5" fill="#ebedf0" stroke="#262c33" stroke-width="2.5"/>
       <rect x="${boxX + 12}" y="${boxY + 12}" width="${boxW - 24}" height="${boxH - 24}" rx="6.5" fill="#f7f8fa" stroke="#cbd5e1" stroke-width="0.9"/>
-      <!-- 2 charnières noires à gauche + 2 vis quart-de-tour à droite -->
+
       ${[boxY + 12, boxY + boxH - 24]
         .map(
           (hy) =>
@@ -283,13 +265,13 @@ export function drawStaticPanelBackdrop(showMotor) {
              <line x1="${boxX + boxW - 15.8}" y1="${vy}" x2="${boxX + boxW - 10.2}" y2="${vy}" stroke="#334155" stroke-width="1.3"/>`
         )
         .join("")}
-      <!-- Entête étiquette gravée Poste 2 -->
+
       <rect x="${boxX + 24}" y="${boxY + 16}" width="${boxW - 48}" height="22" rx="4" fill="#e5e8ec" stroke="#c3cad3" stroke-width="0.9"/>
       <text x="${boxX + 32}" y="${boxY + 30.5}" fill="#1b1a17" font-size="9.5" font-family="monospace" font-weight="800">POSTE 2 / COMMANDE</text>
       <text x="${boxX + boxW - 32}" y="${boxY + 30.5}" text-anchor="end" fill="#0f6b5e" font-size="8.2" font-family="monospace" font-weight="700">LEGRAND IP65</text>
-      <!-- Rail DIN interne miniature sous X22 -->
+
       <rect x="${boxX + 16}" y="${boxY + 334}" width="${boxW - 32}" height="16" rx="2" fill="url(#gDinSteel)" stroke="#6c7580" stroke-width="0.9"/>
-      <!-- Presse-étoupe OBO Bettermann M20x1.5 gris strié en bas du boîtier -->
+
       <rect x="${boxX + boxW / 2 - 17}" y="${boxY + boxH - 5}" width="34" height="8" rx="1.8" fill="url(#gBoxShell)" stroke="#475569" stroke-width="1.1"/>
       <rect x="${boxX + boxW / 2 - 14}" y="${boxY + boxH + 3}" width="28" height="10" rx="2.5" fill="url(#gHagerBody)" stroke="#475569" stroke-width="1.1"/>
       ${[-9, -6, -3, 3, 6, 9]
@@ -307,21 +289,18 @@ export function drawStaticPanelBackdrop(showMotor) {
       <text x="${boxX + boxW / 2}" y="550" text-anchor="middle" fill="#a8a296" font-size="9">Glissez boutons, voyants ou accessoires</text>
     `}
 
-    <!-- Platine industrielle principale -->
     <g>
       <rect x="${panelX + 4}" y="${panelY + 5}" width="${panelW}" height="${panelH}" rx="12" fill="rgba(18,22,27,0.1)"/>
       <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="12" fill="#f6f4ee" stroke="#2b2d31" stroke-width="1.8"/>
       <text x="${panelX + 18}" y="${panelY + 17}" fill="#57534c" font-size="9.5" font-family="monospace" font-weight="700">PLATINE INDUSTRIELLE / RAILS DIN &amp; GOULOTTES HAGER</text>
       <text x="${panelX + panelW - 18}" y="${panelY + 17}" text-anchor="end" fill="#868077" font-size="8.5" font-family="monospace">CÂBLAGE 1 mm²</text>
 
-      <!-- Goulottes à peignes (Haut, Milieu, Bas, Gauche, Droite) -->
       ${vComb(leftX, topY - 13, botY + 13)}
       ${vComb(rightX, topY - 13, botY + 13)}
       ${hComb(leftX - 13, rightX + 13, topY)}
       ${hComb(leftX - 13, rightX + 13, midY)}
       ${hComb(leftX - 13, rightX + 13, botY)}
 
-      <!-- 3 Rails DIN horizontaux -->
       ${dinRail(178, "RAIL DIN 1 / PROTECTION")}
       ${dinRail(390, "RAIL DIN 2 / CONTACTEURS &amp; TEMPO")}
       ${dinRail(602, "RAIL DIN 3 / BORNIERS X21 / X23 / X22")}
@@ -333,7 +312,7 @@ export function drawStaticPanelBackdrop(showMotor) {
 }
 
 export function buildIndusDrawers(eng) {
-  // Puits de vis métallique réaliste (chrome Pozidriv pour Hager MWN / Schneider TeSys, bronze pour Hager CDA 440E)
+
   const screwPocket = (cx, cy, r = 4.6, variant = "chrome") => {
     const isBronze = variant === "bronze";
     const headFill = isBronze ? "url(#gBronzeScrew)" : "url(#gChromeScrew)";
@@ -351,19 +330,19 @@ export function buildIndusDrawers(eng) {
   };
 
   return {
-    /* Différentiel Hager CDA 440E (photo 001 — haute fidélité + bouton T test interactif + manette basculante) */
+
     diff: (c) => {
       const cl = !!c.closed;
       const testTrip = !!c._testTripped && !cl;
       return `
         <rect x="4" y="10" width="108" height="106" rx="5" fill="rgba(18,22,27,0.16)"/>
-        <!-- Corps modulaire Hager satiné 3D -->
+
         <rect x="2" y="7" width="108" height="106" rx="4.5" fill="url(#gHagerBody)" stroke="#47525e" stroke-width="1.4"/>
-        <!-- Rainures de modules (4P) -->
+
         <line x1="30" y1="7" x2="30" y2="113" stroke="#c8cfd8" stroke-width="0.75"/>
         <line x1="56" y1="7" x2="56" y2="113" stroke="#c8cfd8" stroke-width="0.75"/>
         <line x1="82" y1="7" x2="82" y2="113" stroke="#c8cfd8" stroke-width="0.75"/>
-        <!-- Épaulements bornes haut & bas + vis bronze -->
+
         <rect x="2" y="7" width="108" height="20" rx="3.5" fill="#d7dce3" stroke="#9aa3ae" stroke-width="0.8"/>
         <rect x="2" y="93" width="108" height="20" rx="3.5" fill="#d7dce3" stroke="#9aa3ae" stroke-width="0.8"/>
         ${screwPocket(32, 16, 4.3, "bronze")}
@@ -371,23 +350,20 @@ export function buildIndusDrawers(eng) {
         ${screwPocket(32, 104, 4.3, "bronze")}
         ${screwPocket(80, 104, 4.3, "bronze")}
 
-        <!-- Plastron avant surélevé avec ombre portée interne -->
         <rect x="4" y="27" width="104" height="66" rx="2.5" fill="url(#gHagerFace)" stroke="#a3adb8" stroke-width="0.95"/>
         <line x1="5" y1="28" x2="107" y2="28" stroke="#ffffff" stroke-width="1"/>
-        <!-- Logo hager + bande bleue brillante -->
+
         <text x="8" y="36.5" fill="#0077be" font-size="7.8" font-weight="900" letter-spacing="-0.2">hager</text>
         <rect x="35" y="31.5" width="69" height="4.2" rx="0.9" fill="url(#gHagerBlue)"/>
-        <!-- Référence CDA 440E + calibre + repère -->
+
         <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="700">CDA 440E</text>
         <text x="45" y="45" fill="#64707d" font-size="5.8" font-family="monospace">40A / 30mA</text>
         <rect x="85" y="37.5" width="19" height="9.5" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
         <text x="94.5" y="44.5" text-anchor="middle" fill="#1b1a17" font-size="7" font-family="monospace" font-weight="900">${c.id}</text>
 
-        <!-- Fenêtre drapeau défaut différentiel sous CDA 440E -->
         <rect x="8" y="48.5" width="22" height="4.8" rx="1" fill="#262d36" stroke="#94a3b8" stroke-width="0.6"/>
         <rect x="9.5" y="49.7" width="19" height="2.4" rx="0.6" fill="${testTrip ? "#facc15" : cl ? "#16a34a" : "#dc2626"}"/>
 
-        <!-- Bouton TEST bleu rectangulaire interactif (déclenche réellement le différentiel !) -->
         <g class="comp-action-btn" data-action="diff-test" data-comp="${c.id}">
           <title>Bouton TEST différentiel 30 mA — Cliquer pour tester le déclenchement</title>
           <rect x="46.5" y="47.5" width="25" height="11.5" rx="2.2" fill="rgba(0,0,0,0.22)"/>
@@ -396,7 +372,6 @@ export function buildIndusDrawers(eng) {
           <text x="59" y="54.8" text-anchor="middle" fill="#062842" font-size="7.4" font-weight="900">T</text>
         </g>
 
-        <!-- Zone centrale bombée : manette interactive à gauche + schéma gravé à droite -->
         <rect x="4" y="60" width="104" height="21" fill="#e6eaef" stroke="#c3cad3" stroke-width="0.7"/>
         <g class="comp-action-btn" data-action="breaker-toggle" data-comp="${c.id}">
           <title>Manette ${c.id} (${cl ? "Fermé / ON" : "Ouvert / OFF"}) — Cliquer pour basculer</title>
@@ -414,7 +389,6 @@ export function buildIndusDrawers(eng) {
           }
         </g>
 
-        <!-- Schéma différentiel gravé + Type A (photo 001) -->
         <g stroke="#75808d" stroke-width="0.8" fill="none">
           <line x1="48" y1="63" x2="48" y2="77"/>
           <line x1="56" y1="63" x2="56" y2="77"/>
@@ -426,22 +400,20 @@ export function buildIndusDrawers(eng) {
         </g>
         <text x="92.5" y="67.2" text-anchor="middle" fill="#5e6875" font-size="6.8" font-weight="800">A</text>
 
-        <!-- Volet porte-étiquette bleu ciel translucide avec reflet vitré (photo 001) -->
         <rect x="6" y="81.5" width="100" height="10.5" rx="1.8" fill="url(#gHagerGlass)" stroke="#58a8cc" stroke-width="0.9"/>
         <line x1="8" y1="83.2" x2="104" y2="83.2" stroke="#ffffff" stroke-width="1.3" opacity="0.8"/>
         <text x="56" y="89.2" text-anchor="middle" fill="#13425a" font-size="5.8" font-family="monospace" font-weight="800">${testTrip ? "TEST T / DÉCLENCHÉ" : "DIFFÉRENTIEL 30 mA"}</text>
       `;
     },
 
-    /* Disjoncteur Magnétothermique 2P Hager MWN 206A C6 (photo 002 — finition 3D + manette interactive) */
     mcb: (c) => {
       const cl = !!c.closed;
       return `
         <rect x="4" y="10" width="80" height="106" rx="5" fill="rgba(18,22,27,0.16)"/>
-        <!-- Corps 2 modules Hager satiné -->
+
         <rect x="2" y="7" width="80" height="106" rx="4.5" fill="url(#gHagerBody)" stroke="#47525e" stroke-width="1.4"/>
         <line x1="42" y1="7" x2="42" y2="113" stroke="#b6bfca" stroke-width="1"/>
-        <!-- Zones bornes haut & bas + vis chrome Pozidriv -->
+
         <rect x="2" y="7" width="80" height="20" rx="3.5" fill="#d7dce3" stroke="#9aa3ae" stroke-width="0.8"/>
         <rect x="2" y="93" width="80" height="20" rx="3.5" fill="#d7dce3" stroke="#9aa3ae" stroke-width="0.8"/>
         ${screwPocket(24, 16, 4.3, "chrome")}
@@ -449,19 +421,16 @@ export function buildIndusDrawers(eng) {
         ${screwPocket(24, 104, 4.3, "chrome")}
         ${screwPocket(60, 104, 4.3, "chrome")}
 
-        <!-- Plastron avant Hager MWN 206A -->
         <rect x="4" y="27" width="76" height="66" rx="2.5" fill="url(#gHagerFace)" stroke="#a3adb8" stroke-width="0.95"/>
         <line x1="42" y1="27" x2="42" y2="93" stroke="#d5dbe2" stroke-width="0.85"/>
         <rect x="7" y="31.5" width="42" height="4.2" rx="0.9" fill="url(#gHagerBlue)"/>
         <text x="77" y="36.3" text-anchor="end" fill="#0077be" font-size="7.4" font-weight="900" letter-spacing="-0.2">:hager</text>
 
-        <!-- Marquages MWN 206A / C6 + badge repère -->
         <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="800">MWN 206A</text>
         <text x="8" y="53" fill="#27313c" font-size="7.2" font-family="monospace" font-weight="900">C6</text>
         <rect x="57" y="40" width="20" height="10" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
         <text x="67" y="47.3" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">${c.id}</text>
 
-        <!-- Manette jumelée 2P grise crantée interactive (photo 002) -->
         <g class="comp-action-btn" data-action="breaker-toggle" data-comp="${c.id}">
           <title>Disjoncteur ${c.id} (${cl ? "Fermé / ON" : "Ouvert / OFF"}) — Cliquer pour basculer</title>
           <rect x="9" y="57" width="66" height="23" rx="3" fill="#d9dfe6" stroke="#8e98a4" stroke-width="0.85"/>
@@ -486,13 +455,11 @@ export function buildIndusDrawers(eng) {
           }
         </g>
 
-        <!-- Volet porte-étiquette bleu translucide Hager (photo 002) -->
         <rect x="6" y="81.5" width="72" height="10.5" rx="1.8" fill="url(#gHagerGlass)" stroke="#58a8cc" stroke-width="0.9"/>
         <line x1="8" y1="83.2" x2="76" y2="83.2" stroke="#ffffff" stroke-width="1.3" opacity="0.8"/>
       `;
     },
 
-    /* Contacteur Schneider Electric TeSys LC1D09 (photo 050 — dégradés 3D + plongeur de test manuel interactif !) */
     contactor: (c) => {
       const on = !!c.on;
       const man = !!c.manualPush;
@@ -509,23 +476,21 @@ export function buildIndusDrawers(eng) {
         .join("");
       return `
         <rect x="4" y="10" width="128" height="112" rx="6" fill="rgba(12,16,20,0.24)"/>
-        <!-- Corps principal Schneider TeSys anthracite 3D -->
+
         <rect x="2" y="7" width="128" height="112" rx="5" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.5"/>
-        <!-- Épaulements latéraux moulés -->
+
         <rect x="2" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
         <rect x="124" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
-        <!-- Étages bornes haut & bas + cloisons + vis chrome -->
+
         <rect x="4" y="8" width="124" height="20" rx="3" fill="url(#gTesysDeck)"/>
         <rect x="4" y="98" width="124" height="20" rx="3" fill="url(#gTesysDeck)"/>
         ${topScrews}
         ${botScrews}
         ${fins}
 
-        <!-- Bande intermédiaire LC1 D09 -->
         <text x="12" y="36" fill="#e8edf2" font-size="7.2" font-family="monospace" font-weight="800">LC1 D09</text>
         <text x="119" y="36" text-anchor="end" fill="#9aa4b0" font-size="5.8" font-family="monospace" font-weight="700">13 NO / 21 NC</text>
 
-        <!-- Capot avant Schneider Electric TeSys (bandeau vert brillant + vitre fumée Control) -->
         <rect x="9" y="39" width="114" height="46" rx="4.5" fill="url(#gTesysSmoke)" stroke="#0d1014" stroke-width="1.4"/>
         <path d="M 10,43.5 Q 10,40 13.5,40 L 118.5,40 Q 122,40 122,43.5 L 122,52 L 10,52 Z" fill="url(#gTesysGreen)"/>
         <line x1="12" y1="41.4" x2="120" y2="41.4" stroke="#6ee787" stroke-width="0.9" opacity="0.65"/>
@@ -535,14 +500,12 @@ export function buildIndusDrawers(eng) {
         <rect x="90" y="41.5" width="29" height="9" rx="2" fill="#ffffff"/>
         <text x="104.5" y="48.3" text-anchor="middle" fill="#1b1a17" font-size="7.4" font-family="monospace" font-weight="900">${c.id}</text>
 
-        <!-- Vitre fumée noire Control + reflet vitré diagonal -->
         <rect x="12" y="53" width="108" height="30" rx="2.5" fill="#14181d" stroke="#2c353f" stroke-width="0.8"/>
         <path d="M 14,54 L 46,54 L 28,82 L 14,82 Z" fill="#ffffff" opacity="0.06"/>
         <text x="16" y="62.5" fill="#d2dae2" font-size="6.4" font-weight="700">Control</text>
         <text x="16" y="71.5" fill="${on ? "#34d399" : man ? "#fbbf24" : "#64748b"}" font-size="5.6" font-family="monospace" font-weight="800">${on ? "● BOBINE" : man ? "● MANUEL" : "○ REPOS"}</text>
         <text x="16" y="79" fill="#64748b" font-size="5.3" font-family="monospace">A1–A2</text>
 
-        <!-- Plongeur mécanique central INTERACTIF (cliquer/maintenir ou Maj+clic pour test manuel hors tension !) -->
         <g class="comp-action-btn" data-action="contactor-test" data-comp="${c.id}">
           <title>Plongeur ${c.id} — Maintenir (ou Maj+clic) pour actionner mécaniquement les contacts hors tension</title>
           <rect x="56" y="56" width="60" height="24" rx="2.8" fill="#0a0d10" stroke="${active ? (on ? "#10b981" : "#f59e0b") : "#3b4550"}" stroke-width="1"/>
@@ -553,7 +516,6 @@ export function buildIndusDrawers(eng) {
           <text x="86" y="${active ? 66.4 : 65.8}" text-anchor="middle" fill="${active ? "#ffffff" : "#d4dce4"}" font-size="6.1" font-family="monospace" font-weight="900">${on ? "COLLÉ" : man ? "TEST" : "OUVERT"}</text>
         </g>
 
-        <!-- QR code blanc fidèle photo 050 + légende contacts -->
         <rect x="11" y="86.5" width="10" height="10" rx="1" fill="#e2e8f0"/>
         <rect x="12.2" y="87.7" width="2.8" height="2.8" fill="#1b2026"/>
         <rect x="17" y="87.7" width="2.8" height="2.8" fill="#1b2026"/>
@@ -564,7 +526,6 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
-    /* Bloc temporisé travail Schneider Electric TeSys LADT0 (photo 053 — molette rotative interactive au glisser/molette souris !) */
     timer: (c) => {
       const on = !!c.on;
       const done = !!c.timedOut;
@@ -577,7 +538,6 @@ export function buildIndusDrawers(eng) {
       const circ = 2 * Math.PI * (rOuter + 2.4);
       const dashOff = circ * (1 - pct);
 
-      // Crans de préhension discrets autour de la couronne noire LADT0
       const bezelRidges = Array.from({ length: 16 }, (_, i) => {
         const ang = (i * 22.5 * Math.PI) / 180;
         const x1 = cx + Math.cos(ang) * (rOuter - 1.8);
@@ -589,7 +549,7 @@ export function buildIndusDrawers(eng) {
 
       return `
         <rect x="4" y="10" width="112" height="112" rx="6" fill="rgba(12,16,20,0.24)"/>
-        <!-- Corps anthracite foncé 3D Schneider LADT0 -->
+
         <rect x="2" y="7" width="112" height="112" rx="5" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.5"/>
         <rect x="4" y="8" width="108" height="20" rx="3" fill="url(#gTesysDeck)"/>
         <rect x="4" y="98" width="108" height="20" rx="3" fill="url(#gTesysDeck)"/>
@@ -599,7 +559,6 @@ export function buildIndusDrawers(eng) {
         <rect x="39" y="100" width="3" height="19" fill="#4f5a66"/>
         <rect x="74" y="100" width="3" height="19" fill="#4f5a66"/>
 
-        <!-- Flèches blanches − ◄ ▼ ► + (photo 053) -->
         <text x="27" y="36" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="900">−</text>
         <path d="M 48,32.5 L 36,34.5 L 44,30.5 Z" fill="#e2e8f0"/>
         <polygon points="58,36.5 55.2,31 60.8,31" fill="#ffffff"/>
@@ -611,19 +570,16 @@ export function buildIndusDrawers(eng) {
         <text x="12" y="47" fill="#cbd5e1" font-size="5.6" font-family="monospace" font-weight="700">NC</text>
         <text x="104" y="47" text-anchor="end" fill="#cbd5e1" font-size="5.6" font-family="monospace" font-weight="700">NO</text>
 
-        <!-- Anneau de progression temps réel -->
         <circle cx="${cx}" cy="${cy}" r="${rOuter + 2.4}" fill="none" stroke="#1e242b" stroke-width="2.7"/>
         <circle cx="${cx}" cy="${cy}" r="${rOuter + 2.4}" fill="none" stroke="${done ? "#10b981" : on ? "#f59e0b" : "transparent"}" stroke-width="2.7"
           stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOff.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})" stroke-linecap="round"/>
 
-        <!-- Grande molette circulaire noire INTERACTIVE (glisser ou molette souris pour régler le temps !) -->
         <g class="comp-action-btn comp-dial-btn" data-action="timer-dial" data-comp="${c.id}">
           <title>Molette LADT0 (${c.delay.toFixed(1)} s) — Glisser ou utiliser la molette souris pour régler</title>
           <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="url(#gDialBezel)" stroke="#0a0d10" stroke-width="1.4"/>
           ${bezelRidges}
           <circle cx="${cx}" cy="${cy}" r="${rOuter - 2.6}" fill="url(#gDialFace)" stroke="#4d5865" stroke-width="0.8"/>
 
-          <!-- Arc blanc gradué rotatif (fidèle photo 053) -->
           <g transform="rotate(${dialDeg.toFixed(1)} ${cx} ${cy})">
             <circle cx="${cx}" cy="${cy}" r="${rArc}" fill="none" stroke="#f1f5f9" stroke-width="2.1"
               stroke-dasharray="84 40" stroke-dashoffset="-12" stroke-linecap="butt"/>
@@ -639,7 +595,6 @@ export function buildIndusDrawers(eng) {
           <text x="${cx}" y="${cy + 13.6}" text-anchor="middle" fill="${done ? "#34d399" : on ? "#fbbf24" : "#94a3b8"}" font-size="4.8" font-family="monospace" font-weight="800">${(c.elapsed || 0).toFixed(1)}s/${c.delay.toFixed(1)}s</text>
         </g>
 
-        <!-- Boutons rapides − / + sur les flancs -->
         <g class="comp-action-btn" data-action="timer-minus" data-comp="${c.id}">
           <title>Diminuer temporisation (−0.5 s)</title>
           <rect x="6" y="54" width="19" height="18" rx="4" fill="#232a32" stroke="#64748b" stroke-width="1"/>
@@ -656,17 +611,16 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
-    /* Relais Thermique Schneider TeSys LRD08 (photo 057 — broches cuivre 3D, molette ampères 2.5–4A interactive, sélecteur H/A interactif, boutons RESET bleu & STOP rouge séparés !) */
     thermal: (c) => {
       const tr = !!c.tripped;
       const ir = Number(c.irSetting || 3.25);
       const mode = c.resetMode === "A" ? "A" : "H";
-      // Angle de la flèche du cadran thermique (2.5 A -> -90°, 3.0 A -> 0°, 4.0 A -> +90°)
+
       const dialAngle = ((ir - 3.25) / 0.75) * 90;
 
       return `
         <rect x="4" y="9" width="112" height="98" rx="5" fill="rgba(12,16,20,0.24)"/>
-        <!-- 3 broches cuivre cylindriques 3D + ergots isolants (photo 057) -->
+
         <rect x="15" y="3" width="6" height="6" rx="1" fill="#2b323a" stroke="#14181d" stroke-width="0.7"/>
         <rect x="95" y="3" width="6" height="6" rx="1" fill="#2b323a" stroke="#14181d" stroke-width="0.7"/>
         ${[28, 58, 88]
@@ -676,9 +630,8 @@ export function buildIndusDrawers(eng) {
           )
           .join("")}
 
-        <!-- Corps anthracite foncé 3D Schneider LRD08 -->
         <rect x="2" y="7" width="112" height="98" rx="4.5" fill="url(#gTesysBody)" stroke="${tr ? "#ef4444" : "#14181d"}" stroke-width="1.5"/>
-        <!-- Bandeau vert Schneider Electric TeSys -->
+
         <path d="M 4,11 Q 4,8.5 6.5,8.5 L 109.5,8.5 Q 112,8.5 112,11 L 112,21.5 L 4,21.5 Z" fill="url(#gTesysGreen)"/>
         <line x1="6" y1="9.8" x2="110" y2="9.8" stroke="#6ee787" stroke-width="0.8" opacity="0.6"/>
         <text x="9" y="17.8" fill="#ffffff" font-size="7.6" font-weight="800">TeSys</text>
@@ -686,13 +639,11 @@ export function buildIndusDrawers(eng) {
         <rect x="85" y="10.2" width="23" height="9.2" rx="2" fill="#ffffff"/>
         <text x="96.5" y="17.1" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">${c.id}</text>
 
-        <!-- Capot transparent fumé à gauche (LRD 08 + molette Ir interactive + sélecteur H/A interactif) -->
         <rect x="7" y="25" width="54" height="54" rx="3" fill="#444e5a" stroke="#1e242b" stroke-width="1"/>
         <path d="M 8,26 L 35,26 L 20,78 L 8,78 Z" fill="#ffffff" opacity="0.07"/>
         <text x="11" y="34.2" fill="#f1f5f9" font-size="6.8" font-family="monospace" font-weight="800">LRD 08</text>
         <text x="28.5" y="75.5" text-anchor="middle" fill="#93c5fd" font-size="5.2" font-family="monospace" font-weight="800">Ir ${ir.toFixed(2)}A</text>
 
-        <!-- Molette rotative réglage courant 2.5 - 4.0 A INTERACTIVE -->
         <g class="comp-action-btn comp-dial-btn" data-action="thermal-dial" data-comp="${c.id}">
           <title>Réglage thermique Ir (${ir.toFixed(2)} A) — Cliquer ou molette souris pour ajuster (2.5–4.0 A)</title>
           <text x="28.5" y="45" text-anchor="middle" fill="#e2e8f0" font-size="4.8" font-family="monospace">3.2</text>
@@ -706,7 +657,6 @@ export function buildIndusDrawers(eng) {
           </g>
         </g>
 
-        <!-- Sélecteur H (Manuel) / A (Auto) INTERACTIF -->
         <g class="comp-action-btn" data-action="thermal-mode" data-comp="${c.id}">
           <title>Mode réarmement : ${mode === "H" ? "H (Manuel — appuyer sur RESET)" : "A (Automatique — réarmement auto 3s)"} — Cliquer pour basculer</title>
           <rect x="46" y="33" width="11.5" height="41" rx="2" fill="#2a313a" stroke="#181c20" stroke-width="0.75"/>
@@ -715,7 +665,6 @@ export function buildIndusDrawers(eng) {
           <text x="51.8" y="70.5" text-anchor="middle" fill="${mode === "A" ? "#ffffff" : "#94a3b8"}" font-size="6.4" font-weight="900">A</text>
         </g>
 
-        <!-- Bouton BLEU RESET dédié (réarme le relais thermique) -->
         <g class="comp-action-btn" data-action="thermal-reset" data-comp="${c.id}">
           <title>Bouton RESET bleu — Cliquer pour réarmer le relais thermique F1</title>
           <text x="77" y="34" text-anchor="end" fill="#e2e8f0" font-size="5.8" font-weight="800">RESET</text>
@@ -724,11 +673,9 @@ export function buildIndusDrawers(eng) {
           <text x="92.5" y="34.2" text-anchor="middle" fill="#ffffff" font-size="5.3" font-weight="900">R</text>
         </g>
 
-        <!-- Badge état 95-96 / 97-98 -->
         <rect x="65" y="42" width="43" height="12" rx="2" fill="${tr ? "#7f1d1d" : "#14532d"}" stroke="${tr ? "#f87171" : "#4ade80"}" stroke-width="0.8"/>
         <text x="86.5" y="50.2" text-anchor="middle" fill="#ffffff" font-size="5.6" font-family="monospace" font-weight="800">${tr ? "DÉFAUT 97-98" : "OK / 95-96"}</text>
 
-        <!-- Bouton ROUGE STOP dédié (déclenche le défaut thermique F1) -->
         <g class="comp-action-btn" data-action="thermal-stop" data-comp="${c.id}">
           <title>Bouton STOP / TEST rouge — Cliquer pour simuler une surcharge thermique</title>
           <text x="79" y="68" text-anchor="end" fill="#e2e8f0" font-size="5.8" font-weight="800">STOP</text>
@@ -737,13 +684,11 @@ export function buildIndusDrawers(eng) {
           <text x="93" y="68.8" text-anchor="middle" fill="#ffffff" font-size="5.4" font-weight="900">STOP</text>
         </g>
 
-        <!-- Étage inférieur bornes auxiliaires 95-96-97-98 + vis chrome -->
         <rect x="4" y="84" width="108" height="20" rx="3" fill="url(#gTesysDeck)"/>
         ${[20, 46, 72, 98].map((x) => screwPocket(x, 96, 3.8, "chrome")).join("")}
       `;
     },
 
-    // Bornier X21 (Wago TOPJOB S 2006 gris/bleu/terre + pontages cliquables + témoins de potentiel)
     tb_x21: (c) => {
       const liveMap = c.liveMap || {};
       const bridges = c.bridges || {};
@@ -809,7 +754,6 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
-    /* Bornier X23 puissance Wago TOPJOB S 2006 + pontages cliquables + témoins potentiel */
     tb_x23: (c) => {
       const liveMap = c.liveMap || {};
       const bridges = c.bridges || {};
@@ -865,7 +809,6 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
-    // Bornier X22 commande (Wago TOPJOB S 2002-1671 : 10 sectionneurs orange cliquables + pontages + témoins potentiel)
     tb_x22: (c) => {
       const liveMap = c.liveMap || {};
       const openKnives = c.openKnives || {};
@@ -879,7 +822,7 @@ export function buildIndusDrawers(eng) {
         return `
           <rect x="${7 + i * 21.5}" y="8" width="19" height="58" rx="2" fill="url(#gWagoGrey)" stroke="${isOpen ? "#dc2626" : "#334155"}" stroke-width="${isOpen ? "1.1" : "0.95"}"/>
           <rect x="${10.5 + i * 21.5}" y="19" width="12" height="4" rx="1" fill="#5d6875" opacity="0.68"/>
-          <!-- Sectionneur à couteau orange Wago 2002-1671 INTERACTIF -->
+
           <g class="comp-action-btn" data-action="tb-knife" data-comp="${c.id}" data-idx="${num}">
             <title>Sectionneur ${c.id}:${num} (${isOpen ? "OUVERT — liaison Poste 2 isolée" : "FERMÉ — liaison Poste 2 active"}) — Cliquer pour basculer</title>
             <rect x="${10 + i * 21.5}" y="24" width="13" height="11" rx="1.5" fill="transparent"/>
@@ -927,7 +870,6 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
-    /* Bornier interne X22 dans le boîtier Poste 2 (sectionneurs orange + pontages + témoins potentiel) */
     p2_x22: (c) => {
       const liveMap = c.liveMap || {};
       const openKnives = c.openKnives || {};
@@ -988,23 +930,22 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
-    /* Bouton poussoir Schneider Harmony XB5 (photos 064/065/069/070 — tête 3D interactive même hors tension pour test Ω !) */
     btn: (c) => {
       const p = !!c.pressed;
       const cy = p ? 35.4 : 34;
       const capGrad = c.color === "#dc2626" ? "url(#gBtnRed)" : c.color === "#16a34a" ? "url(#gBtnGreen)" : c.color;
       return `
         <text x="48" y="10.5" text-anchor="middle" fill="#1b1a17" font-size="10" font-family="monospace" font-weight="800">${c.id}${c.latch ? " [V]" : ""}</text>
-        <!-- Bloc contact arrière ZB5 anthracite + bague verte + cosses -->
+
         <rect x="19" y="24" width="58" height="20" rx="3" fill="url(#gTesysBody)" stroke="#181c20" stroke-width="1"/>
         <rect x="24" y="21" width="48" height="26" rx="4" fill="url(#gTesysGreen)" opacity="0.9"/>
         <line x1="14" y1="34" x2="24" y2="34" stroke="#94a3b8" stroke-width="2.4"/>
         <line x1="72" y1="34" x2="82" y2="34" stroke="#94a3b8" stroke-width="2.4"/>
-        <!-- Collerette plastique noir-anthracite 3D Harmony XB5 -->
+
         <circle cx="48" cy="34.8" r="21.2" fill="rgba(0,0,0,0.2)"/>
         <circle cx="48" cy="34" r="21" fill="url(#gXb5Bezel)" stroke="#14181d" stroke-width="1.4"/>
         <circle cx="48" cy="34" r="17.5" fill="#181d23"/>
-        <!-- Tête poussoir affleurante 3D INTERACTIVE (actif même hors tension pour testeur Ω !) -->
+
         <g class="comp-action-btn" data-action="btn-press" data-comp="${c.id}">
           <title>Bouton ${c.id} (${c.no ? "NO 13-14" : "NF 11-12"}) — Appuyer (ou Maj+clic pour maintenir, fonctionne aussi hors tension)</title>
           <circle cx="48" cy="${cy}" r="${p ? 14.5 : 16.3}" fill="${capGrad}" stroke="#14181d" stroke-width="1.1"/>
@@ -1016,7 +957,6 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
-    /* Arrêt d'urgence coup de poing Schneider Harmony XB5 XB5AS8445 (photo 075 — coup de poing + déverrouillage 1/4 de tour animé !) */
     au: (c) => {
       const p = !!c.pressed;
       const cy = p ? 35.4 : 34;
@@ -1033,11 +973,11 @@ export function buildIndusDrawers(eng) {
         <rect x="20" y="24" width="56" height="20" rx="3" fill="url(#gTesysBody)" stroke="#181c20" stroke-width="1"/>
         <line x1="14" y1="34" x2="24" y2="34" stroke="#94a3b8" stroke-width="2.4"/>
         <line x1="72" y1="34" x2="82" y2="34" stroke="#94a3b8" stroke-width="2.4"/>
-        <!-- Collerette verte XB5 + embase jaune sécurité 3D -->
+
         <circle cx="48" cy="34.8" r="21.6" fill="rgba(0,0,0,0.2)"/>
         <circle cx="48" cy="34" r="21.5" fill="url(#gTesysGreen)" stroke="#14532d" stroke-width="0.9"/>
         <circle cx="48" cy="34" r="19.5" fill="url(#gYellowCollar)" stroke="#a16207" stroke-width="1.2"/>
-        <!-- Tête champignon rouge crantée INTERACTIVE (actif même hors tension !) -->
+
         <g class="comp-action-btn" data-action="au-toggle" data-comp="${c.id}">
           <title>Arrêt d'urgence ${c.id} (${p ? "VERROUILLÉ — cliquer pour tourner 1/4 de tour et déverrouiller" : "Prêt — cliquer pour enclencher"})</title>
           ${notches}
@@ -1053,7 +993,6 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
-    /* Voyant LED Schneider Harmony XB5 (photos 071/072/073 — cabochon cylindrique translucide lumineux) */
     lamp: (c) => {
       const on = !!c.on;
       const lensGrad = c.color === "#16a34a" ? "url(#gBtnGreen)" : c.color === "#dc2626" ? "url(#gBtnRed)" : "url(#gBtnAmber)";
@@ -1073,7 +1012,6 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
-    /* Moteur Asynchrone Triphasé TEFC 3D + Ampèremètre temps réel */
     motor3: (c) => {
       const run = c.dir !== 0;
       const isFault = c.mode && c.mode.includes("DÉFAUT");
@@ -1092,33 +1030,27 @@ export function buildIndusDrawers(eng) {
         <text x="18" y="25" fill="#1b1a17" font-size="9" font-family="monospace" font-weight="800">MOTEUR 3~ / ${c.id}</text>
         <text x="248" y="25" text-anchor="end" fill="${modeCol}" font-size="9" font-family="monospace" font-weight="800">${c.mode || "ARRÊT"}</text>
 
-        <!-- Boîte à bornes supérieure + presse-étoupe -->
         <rect x="64" y="40" width="38" height="14" rx="2.5" fill="url(#gHagerBody)" stroke="#334155" stroke-width="1.3"/>
         <rect x="62" y="38" width="42" height="5" rx="1.5" fill="#94a3b8" stroke="#334155" stroke-width="1"/>
         <rect x="102" y="43" width="7" height="7" rx="1.5" fill="#64748b" stroke="#334155" stroke-width="0.9"/>
 
-        <!-- Capot ventilateur arrière -->
         <path d="M 38,55 L 24,60 Q 16,64 16,85 Q 16,106 24,110 L 38,115 Z" fill="url(#gMotorBody)" stroke="#1e293b" stroke-width="1.4"/>
         ${[68, 76, 85, 94, 102].map((y) => `<line x1="20" y1="${y}" x2="32" y2="${y}" stroke="#1e293b" stroke-width="1.7" stroke-linecap="round"/>`).join("")}
 
-        <!-- Carcasse statorique 3D à ailettes -->
         <rect x="38" y="53" width="88" height="64" rx="6" fill="url(#gMotorBody)" stroke="#1e293b" stroke-width="1.5"/>
         ${fins}
         <rect x="64" y="75" width="36" height="18" rx="1.5" fill="#f1f5f9" stroke="#1e293b" stroke-width="0.9"/>
         <text x="82" y="83" text-anchor="middle" fill="#1b1a17" font-size="5.5" font-family="monospace" font-weight="800">400V 50Hz</text>
         <text x="82" y="90" text-anchor="middle" fill="#0f6b5e" font-size="5.5" font-family="monospace" font-weight="800">In 7.2A</text>
 
-        <!-- Flasque avant + arbre acier brillant -->
         <path d="M 126,55 L 136,61 L 136,109 L 126,115 Z" fill="url(#gMotorBody)" stroke="#1e293b" stroke-width="1.4"/>
         <rect x="136" y="78" width="20" height="14" rx="2" fill="url(#gShaftSteel)" stroke="#334155" stroke-width="1.2"/>
         <rect x="141" y="82" width="12" height="3.5" rx="1" fill="#64748b"/>
 
-        <!-- Pattes de fixation + socle -->
         <path d="M 44,117 L 38,127 L 60,127 L 56,117 Z" fill="#475569" stroke="#1e293b" stroke-width="1.2"/>
         <path d="M 106,117 L 102,127 L 124,127 L 118,117 Z" fill="#475569" stroke="#1e293b" stroke-width="1.2"/>
         <line x1="24" y1="128" x2="144" y2="128" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
 
-        <!-- Tachymètre / vue en bout d'arbre animée -->
         <circle cx="208" cy="84" r="33" fill="${run ? "#eaf4f2" : "#f3f0e8"}" stroke="${modeCol}" stroke-width="2"/>
         <circle cx="208" cy="84" r="27" fill="none" stroke="${modeCol}" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.5"/>
         <g transform="rotate(${Math.round(c.angle || 0)} 208 84)">
@@ -1128,7 +1060,6 @@ export function buildIndusDrawers(eng) {
         </g>
         <circle cx="208" cy="84" r="9" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5"/>
 
-        <!-- Compteur de courant d'appel en temps réel (I / Pic) -->
         <rect x="12" y="135" width="242" height="30" rx="5" fill="#181715" stroke="#334155" stroke-width="1"/>
         <text x="20" y="147" fill="#94a3b8" font-size="7.2" font-family="monospace" font-weight="700">COURANT M3~</text>
         <text x="150" y="147" text-anchor="end" fill="${curA > 20 ? "#fca5a5" : "#6ee7b7"}" font-size="8.5" font-family="monospace" font-weight="800">I = ${curA.toFixed(1)} A</text>
@@ -1140,7 +1071,6 @@ export function buildIndusDrawers(eng) {
     },
   };
 }
-
 
 export { buildIndusDrawers as buildDrawers };
 

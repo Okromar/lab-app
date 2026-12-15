@@ -1,9 +1,6 @@
-/* base.css — Reset moderne, palette claire neutre et typographie — Socle partagé de LaboApp */
-
 :root {
   color-scheme: light;
 
-  /* Surfaces claires neutres (blanc pur + gris architecturaux neutres) */
   --color-bg: #ffffff;
   --color-bg-elevated: #ffffff;
   --color-surface: #ffffff;
@@ -11,19 +8,16 @@
   --color-surface-hover: #eceef2;
   --color-surface-recessed: #e6e9ef;
 
-  /* Filets et bordures neutres fines */
   --color-border: #e2e5ea;
   --color-border-subtle: #edf0f3;
   --color-border-strong: #cfd5dd;
   --color-border-hover: #adb5c0;
 
-  /* Encres & hiérarchie typographique */
   --color-text: #111318;
   --color-text-secondary: #4b5563;
   --color-text-muted: #6b7280;
   --color-text-faint: #9ca3af;
 
-  /* Action principale (noir neutre) & accent technique */
   --color-ink: #111318;
   --color-ink-hover: #262b34;
   --color-accent: #0f6b5e;
@@ -34,7 +28,6 @@
   --color-accent-border: #c4ddd8;
   --color-accent-ring: rgba(15, 107, 94, 0.16);
 
-  /* Sémantique (instruments, états, bornes) */
   --color-success: #166534;
   --color-success-soft: #eef7f1;
   --color-success-border: #c5e3cf;
@@ -48,13 +41,11 @@
   --color-signal-soft: #eef5f4;
   --color-ground: #374151;
 
-  /* Typographie sans-serif propre (zéro serif décoratif) */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco,
     Consolas, "Liberation Mono", monospace;
 
-  /* Échelle typographique */
   --text-2xs: 0.6875rem;
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
@@ -64,7 +55,6 @@
   --text-2xl: 1.5rem;
   --text-3xl: 2.25rem;
 
-  /* Espacements généreux */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -75,21 +65,18 @@
   --space-10: 2.75rem;
   --space-12: 3.5rem;
 
-  /* Rayons sobres */
   --radius-xs: 6px;
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-full: 9999px;
 
-  /* Ombres nettes et très discrètes (sans halo flou) */
   --shadow-xs: 0 1px 2px rgba(17, 19, 24, 0.04);
   --shadow-sm: 0 1px 3px rgba(17, 19, 24, 0.06);
   --shadow-md: 0 4px 12px rgba(17, 19, 24, 0.07);
   --shadow-inset: inset 0 1px 2px rgba(17, 19, 24, 0.05);
   --shadow-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 
-  /* Layout & rythme d'animation */
   --topbar-height: 60px;
   --container-max: 1120px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

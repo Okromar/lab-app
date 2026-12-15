@@ -12,7 +12,6 @@
     </filter>
   </defs>
 
-
         <text x="95" y="12" text-anchor="middle" fill="#111827" font-size="11" font-weight="700">V1</text>
         <line x1="65" y1="14" x2="65" y2="30" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
         <line x1="125" y1="14" x2="125" y2="30" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
@@ -24,12 +23,12 @@
         <rect x="45" y="30" width="50" height="50" fill="#ffffff" stroke="#111827" stroke-width="2"/><rect x="95" y="30" width="50" height="50" fill="#fef08a" stroke="#111827" stroke-width="2"/>
         <path d="M70,78 L62,34" stroke="#111827" stroke-width="1.8" fill="none" marker-end="url(#ar)"/><path d="M86,34 L88,78" stroke="#111827" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
         <path d="M120,78 L128,34" stroke="#111827" stroke-width="1.8" fill="none" marker-end="url(#ar)"/><path d="M106,34 L104,78" stroke="#111827" stroke-width="1.8" fill="none" marker-end="url(#ar)"/>
-      
+
           <rect x="24" y="30" width="21" height="50" fill="#cbd5e1" stroke="#111827" stroke-width="1.6"/>
           <line x1="24" y1="68" x2="45" y2="42" stroke="#111827" stroke-width="1.2"/>
           <rect x="145" y="30" width="21" height="50" fill="#cbd5e1" stroke="#111827" stroke-width="1.6"/>
           <line x1="145" y1="68" x2="166" y2="42" stroke="#111827" stroke-width="1.2"/>
           <line x1="16" y1="38" x2="24" y2="38" stroke="#111827" stroke-width="2" stroke-linecap="round"/><line x1="16" y1="72" x2="24" y2="72" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
           <line x1="174" y1="38" x2="166" y2="38" stroke="#111827" stroke-width="2" stroke-linecap="round"/><line x1="174" y1="72" x2="166" y2="72" stroke="#111827" stroke-width="2" stroke-linecap="round"/>
-        
+
 </svg>

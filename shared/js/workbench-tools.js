@@ -1,6 +1,3 @@
-// Outils communs aux bancs : historique (Ctrl+Z/Y), sauvegarde locale/JSON et export SVG/impression.
-
-// 1. HISTORIQUE ANNULER / RÉTABLIR (Ctrl+Z / Ctrl+Y)
 export function createHistoryStack({ max = 50, onApply, onUpdate } = {}) {
   let stack = [];
   let idx = -1;
@@ -96,14 +93,13 @@ export function createHistoryStack({ max = 50, onApply, onUpdate } = {}) {
   };
 }
 
-// 2. SAUVEGARDE LOCALE (localStorage) + EXPORT / IMPORT JSON
 export function createAutoStorage(storageKey) {
   return {
     save(data) {
       try {
         window.localStorage.setItem(storageKey, JSON.stringify({ v: 1, ts: Date.now(), data }));
       } catch (_) {
-        /* ignore quota / private mode */
+
       }
     },
     load() {
@@ -120,7 +116,7 @@ export function createAutoStorage(storageKey) {
       try {
         window.localStorage.removeItem(storageKey);
       } catch (_) {
-        /* ignore */
+
       }
     },
   };
@@ -163,7 +159,6 @@ export function promptImportJsonFile(onLoaded, onError) {
   inp.click();
 }
 
-// 3. EXPORT SVG AVEC CARTOUCHE & IMPRESSION PDF DU SCHÉMA
 function escXml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -216,7 +211,7 @@ function buildCartoucheSvgMarkup({ svgEl, title, labBadge, subtitle, notesText =
     ${innerContent}
   </svg>
   ${notesBlock}
-  <!-- Cartouche LaboApp -->
+
   <g transform="translate(${pad}, ${cartY})">
     <rect x="0" y="0" width="${totalW - pad * 2}" height="${cartH}" fill="#ffffff" stroke="#1b1a17" stroke-width="1.4"/>
     <line x1="126" y1="0" x2="126" y2="${cartH}" stroke="#1b1a17" stroke-width="1.1"/>
@@ -253,7 +248,7 @@ export function printFolioSheet(opts) {
   const markup = buildCartoucheSvgMarkup(opts);
   const win = window.open("", "_blank", "width=1020,height=740");
   if (!win) {
-    // Fallback si popup bloquée : télécharge le SVG avec cartouche
+
     exportFolioSvg(opts);
     return;
   }

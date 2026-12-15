@@ -1,7 +1,4 @@
-/**
- * labs/lab02/app.js — Labo 02 : Pneumatique (Air comprimé 6 bar)
- */
-import { initEreaWorkbench } from "../../shared/js/erea-workbench.js?v=admin4";
+import { initEreaWorkbench } from "../../shared/js/erea-workbench.js?v=admin5";
 import { labImages } from "./assets/images.js";
 import { labConnectors, LAB_CONNECTOR_KEYS } from "./assets/connectors.js";
 

@@ -1,5 +1,3 @@
-// Labo 06 : charge et décharge d'un condensateur (circuit RC et oscilloscope MP720781).
-
 import { createEngine } from "../../shared/js/engine.js";
 import {
   renderSharedPsuInto,
@@ -13,7 +11,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin4";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin5";
 
 const LAB_ID = "lab06";
 const COLS = 12;
@@ -119,7 +117,6 @@ for (let r = 0; r < ROWS - 1; r += 1) {
   }
 }
 
-// État global (Labo 06 — Circuit RC & Oscilloscope MP720781)
 const state = {
   us: 3.0,
   psuOn: true,
@@ -264,7 +261,6 @@ function formatSocketName(id) {
   return formatLabSocketName(id, BOARD_SOCKET_POS);
 }
 
-// Solveur électrique nodal MNA (Alim ON/OFF + Zin 10 MΩ / 1 MΩ + Couplage DC/GND)
 function buildNetMap() {
   const parent = new Map();
   ALL_SOCKETS.forEach((s) => parent.set(s, s));
@@ -484,7 +480,6 @@ function evaluateCircuit() {
   solveCircuitStep(0);
 }
 
-// Construction de la platine 120 points & rendu cavaliers
 function buildStaticPatchPanel() {
   const slotsLayer = document.getElementById("elo-slots-layer");
   const nodesLayer = document.getElementById("elo-nodes-layer");
@@ -628,7 +623,6 @@ function renderPlugins() {
     }
   };
 
-  // 1. Inverseur triple (levier chromé conservé)
   const sw = state.plugins.switch;
   if (sw.placed) {
     const isCharge = state.switchMode === "charge";
@@ -684,7 +678,6 @@ function renderPlugins() {
     mountCard(card, sw.onBoard, "switch");
   }
 
-  // 2. Résistance R (vrai composant axial 3D)
   const r = state.plugins.resistor;
   if (r.placed) {
     const cx = r.onBoard ? (colX(r.c1) + colX(r.c2)) / 2 : r.x;
@@ -711,7 +704,6 @@ function renderPlugins() {
     mountCard(card, r.onBoard, "resistor");
   }
 
-  // 3 & 4. Condensateurs électrolytiques C1 & C2
   [
     { key: "c1", label: "C1", uF: state.c1uF, unit: state.c1Unit, v: state.vC1, light: "#3b82f6", mid: "#1d4ed8", dark: "#172554", stroke: "#0f172a" },
     { key: "c2", label: "C2", uF: state.c2uF, unit: state.c2Unit, v: state.vC2, light: "#14b8a6", mid: "#0f766e", dark: "#042f2e", stroke: "#042f2e" },
@@ -745,7 +737,6 @@ function renderPlugins() {
     mountCard(card, p.onBoard, cfg.key);
   });
 
-  // 5. Jumpers / cavaliers posés librement hors de la platine
   state.freeJumpers.forEach((fj) => {
     const el = document.createElement("div");
     el.className = "free-jumper";
@@ -841,7 +832,6 @@ function rotatePlugin(kind) {
   syncAllUI();
 }
 
-// Magnétisme (Snap) sur la platine & dépôt libre dans l'espace de travail
 function getSurfaceCoords(clientX, clientY) {
   const surf = document.getElementById("elo-grid-surface");
   if (!surf) return null;
@@ -1173,7 +1163,6 @@ function startPluginDrag(kind, e, { fromElement = null, fromPalette = true } = {
   window.addEventListener("pointercancel", onUp);
 }
 
-// Cordons banane (via createCableManager)
 function addWire(from, to) {
   if (from === to) return;
   const exists = state.wires.some(
@@ -1191,7 +1180,6 @@ function removeWire(wireId) {
   syncAllUI();
 }
 
-// Appareils déplaçables (Alimentation DC & Oscilloscope)
 function clampDevicePos(devId, rawX, rawY) {
   const layer = document.getElementById("platine-modules-layer");
   const el = document.getElementById(`mod-${devId}`);
@@ -1293,7 +1281,6 @@ function clearBoard() {
   resetTrace({ keepRunning: false });
 }
 
-// Physique temps réel & Oscilloscope HiDPI amélioré
 function advancePhysics(dtReal) {
   if (!state.running || !Number.isFinite(dtReal) || dtReal <= 1e-6) return;
   const tauRef = getMinTau();
@@ -1452,7 +1439,6 @@ function drawScope() {
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, w, h);
 
-  // Graticule principal
   ctx.lineWidth = 1;
   ctx.strokeStyle = "rgba(94, 234, 212, 0.14)";
   ctx.beginPath();
@@ -1468,7 +1454,6 @@ function drawScope() {
   }
   ctx.stroke();
 
-  // Graduations fines sur les axes centraux (5 subdivisions/div façon oscilloscope de labo)
   const midX = Math.round(padL + plotW / 2) + 0.5;
   const midY = Math.round(padT + plotH / 2) + 0.5;
   ctx.strokeStyle = "rgba(94, 234, 212, 0.28)";
@@ -1510,7 +1495,6 @@ function drawScope() {
   ctx.rect(padL, padT, plotW, plotH);
   ctx.clip();
 
-  // Badge discret CH1 couplage + impédance d'entrée sur le CRT
   ctx.fillStyle = state.scopeCoupling === "gnd" ? "rgba(251, 191, 36, 0.85)" : "rgba(94, 234, 212, 0.75)";
   ctx.font = '600 9px "JetBrains Mono", ui-monospace, monospace';
   ctx.textAlign = "left";
@@ -1616,7 +1600,6 @@ function drawScope() {
     const yU1 = clamp(yOfV(state.cursorU1), padT, padT + plotH);
     const yU2 = clamp(yOfV(state.cursorU2), padT, padT + plotH);
 
-    // Zone ombrée entre T1 et T2
     ctx.save();
     ctx.fillStyle = "rgba(56, 189, 248, 0.06)";
     ctx.fillRect(Math.min(xT1, xT2), padT, Math.abs(xT2 - xT1), plotH);
@@ -1671,7 +1654,6 @@ function drawScope() {
     drawVLine(xT1, "#38bdf8", "T1");
     drawVLine(xT2, "#fbbf24", "T2");
 
-    // Points d'intersection sur la courbe en T1 et T2
     const t1Val = tStart + state.cursorT1 * (tEnd - tStart);
     const t2Val = tStart + state.cursorT2 * (tEnd - tStart);
     const dtVal = Math.abs(t2Val - t1Val);
@@ -1693,7 +1675,6 @@ function drawScope() {
       ctx.stroke();
     });
 
-    // Bandeau LCD curseurs en haut à droite de l'écran CRT
     const hudTxt = `Δt=${fmt(dtVal, 2)}s — ΔU=${fmt(duVal, 2)}V (${pctUs}%)`;
     ctx.font = '600 9.5px "JetBrains Mono", ui-monospace, monospace';
     const hw = ctx.measureText(hudTxt).width + 14;
@@ -1768,7 +1749,6 @@ function drawScope() {
   ctx.restore();
 }
 
-// Schéma IEC en direct sous la platine
 function updateLiveSchematic() {
   const svgEl = document.getElementById("live-schematic-svg");
   const statusEl = document.getElementById("live-schematic-status");
@@ -1850,7 +1830,6 @@ function updateLiveSchematic() {
   });
 }
 
-// Mises à jour temps réel & UI
 function updateRunButtons() {
   const runBtn = document.getElementById("scope-run-btn");
   const runLabel = document.getElementById("scope-run-label");
@@ -1918,7 +1897,6 @@ function updateKnobsVisual() {
 function syncAllUI() {
   const el = (id) => document.getElementById(id);
 
-  // Alimentation DC-300 partagée
   syncSharedPsuUI({
     us: state.us,
     psuOn: state.psuOn,
@@ -1927,7 +1905,6 @@ function syncAllUI() {
     max: 12,
   });
 
-  // Valeurs & unités inline dans la palette
   if (el("unit-r")) el("unit-r").value = state.rUnit;
   if (el("input-r-number") && document.activeElement !== el("input-r-number")) {
     const valR = state.rUnit === "ohm" ? Math.round(state.rKOhm * 1000) : Number(state.rKOhm.toFixed(3));
@@ -1945,7 +1922,6 @@ function syncAllUI() {
     }
   });
 
-  // Oscilloscope HUD
   if (el("osc-hud-scales")) {
     el("osc-hud-scales").textContent = `CH1: ${fmt(state.vPerDiv, state.vPerDiv < 1 ? 1 : 0)} V/div — TIME: ${fmt(state.sPerDiv, state.sPerDiv < 1 ? 1 : 0)} s/div — ${state.scopeZinMOhm} MΩ`;
   }
@@ -1960,7 +1936,6 @@ function syncAllUI() {
   document.querySelectorAll("[data-zin]").forEach((b) => b.classList.toggle("is-selected", Number(b.dataset.zin) === state.scopeZinMOhm));
   updateKnobsVisual();
 
-  // Indicateur discret en barre supérieure
   const pill = el("bench-status-pill");
   const txt = el("bench-status-text");
   if (pill && txt) {
@@ -1992,11 +1967,10 @@ function syncAllUI() {
   updateLiveSchematic();
 }
 
-// Liaisons d'événements
 function bindScopePointer() {
   const wrap = document.getElementById("scope-viewport");
   if (!wrap) return;
-  let dragTarget = null; // "single" | "T1" | "T2" | "U1" | "U2"
+  let dragTarget = null;
   const padL = 40;
   const padR = 12;
   const padT = 14;
@@ -2220,7 +2194,6 @@ function bindPaletteAndDeviceDrag() {
 function bindEvents() {
   const el = (id) => document.getElementById(id);
 
-  // Raccourci clavier R / Ctrl+R pour pivoter R, C1 ou C2
   window.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -2244,7 +2217,6 @@ function bindEvents() {
     }
   });
 
-  // Alimentation DC-300 partagée
   const onUs = (val) => {
     state.us = Math.round(clamp(Number(val) || 0, 0, 12) * 10) / 10;
     evaluateCircuit();
@@ -2259,7 +2231,6 @@ function bindEvents() {
     syncAllUI();
   });
 
-  // Résistance R + choix d'unité Ω / kΩ
   el("input-r-number")?.addEventListener("change", (e) => {
     const raw = Number(e.target.value);
     if (!Number.isFinite(raw) || raw <= 0) return;
@@ -2273,7 +2244,6 @@ function bindEvents() {
     syncAllUI();
   });
 
-  // Condensateurs C1 & C2 + choix d'unité nF / µF / mF
   const bindCap = (key) => {
     el(`input-${key}`)?.addEventListener("change", (e) => {
       const raw = Number(e.target.value);
@@ -2298,7 +2268,6 @@ function bindEvents() {
   el("btn-clear-wires")?.addEventListener("click", clearWiresAndJumpers);
   el("btn-clear-board")?.addEventListener("click", clearBoard);
 
-  // Oscilloscope DSO-200 amélioré
   el("scope-run-btn")?.addEventListener("click", () => setRunning(!state.running));
   el("scope-auto-btn")?.addEventListener("click", autoScaleScope);
   el("scope-reset-btn")?.addEventListener("click", () => resetTrace({ keepRunning: state.running }));
@@ -2395,7 +2364,6 @@ function initLab06() {
   scopeCanvas = document.getElementById("scope-canvas");
   scopeCtx = scopeCanvas ? scopeCanvas.getContext("2d") : null;
 
-  // Monter la même Alimentation DC-300 partagée que Labos 04 & 05
   renderSharedPsuInto(document.getElementById("mod-psu"), {
     min: 0,
     max: 12,

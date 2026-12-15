@@ -1,8 +1,5 @@
-/* shared/css/indus-workbench.css — Thème unifié LaboApp pour Labos 07, 08, 09 — Connectique industrielle : platine vide avec goulottes à peignes, rails DIN, — borniers X21/X22/X23, boîtier Poste 2 et câbles à angles modifiables. */
-
 @import url("./erea-workbench.css");
 
-/* Barre d'outils flottante de sélection d'un câble (modification des angles) */
 .indus-wire-bar {
   position: absolute;
   bottom: 14px;
@@ -65,7 +62,6 @@
   color: var(--color-danger);
 }
 
-/* Badge testeur de continuité (Multimètre Ω hors tension) */
 .indus-meter-bar {
   position: absolute;
   top: 12px;
@@ -105,7 +101,6 @@
   color: #b91c1c;
 }
 
-/* Câbles orthogonaux dans goulotte + sélection + poignées d'angle */
 .indus-wire-group {
   cursor: pointer;
 }
@@ -160,7 +155,6 @@
   stroke-width: 3.6px;
 }
 
-/* Poignées d'angle (sommets déplaçables) & poignées milieu (+ ajouter coude) */
 .wire-handle-pt {
   fill: #ffffff;
   stroke: #0f6b5e;
@@ -187,7 +181,6 @@
   opacity: 1;
 }
 
-/* Boutons et organes interactifs sur composants (T diff, manette, plongeur LC1D, molettes LADT0/LRD08, STOP/RESET, poussoirs XB5) */
 .comp-action-btn {
   cursor: pointer;
   transition: filter 120ms ease;
@@ -209,7 +202,6 @@
   cursor: grabbing;
 }
 
-/* Bornes vis industrielles (un peu plus compactes pour tenir sur les contacteurs/borniers) */
 .indus-term .term-outer {
   fill: #f8fafc;
   stroke: #1b1a17;
@@ -263,7 +255,6 @@
   pointer-events: none;
 }
 
-/* Tableau des références croisées / borniers */
 .indus-xref-list {
   padding: 0.52rem 0.78rem;
   background-color: #ffffff;

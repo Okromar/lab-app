@@ -1,7 +1,4 @@
-/**
- * labs/lab07/app.js — Labo 07 — Connectique industrielle TP 1 (Contacteur, auto-maintien, LED & temporisation)
- */
-import { initIndusWorkbench } from "../../shared/js/indus-workbench.js?v=admin4";
+import { initIndusWorkbench } from "../../shared/js/indus-workbench.js?v=admin5";
 import { labImages } from "./assets/images.js";
 import { labConnectors, LAB_CONNECTOR_KEYS, LAB_INITIAL_COMPS } from "./assets/connectors.js";
 

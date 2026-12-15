@@ -1,9 +1,3 @@
-/**
- * shared/assets/dc/images.js — Composants visuels partagés des laboratoires DC
- * (Alimentation DC réglable, Multimètres numériques, Schéma IEC en direct).
- */
-
-// 1. Utilitaires de formatage avec choix d'unités explicite
 export function fmtNum(val, dec = 2) {
   if (typeof val !== "number" || Number.isNaN(val) || !Number.isFinite(val)) return "—";
   return val.toFixed(dec).replace(".", ",");
@@ -41,7 +35,6 @@ export function formatDmmReading(mode, unit, rawVal, { wired = true, liveWarn = 
     return { text: `${fmtNum(clean, Math.abs(clean) < 10 ? 3 : 2)} V`, warn: false };
   }
 
-  // mode === "a"
   const a = wired && Number.isFinite(rawVal) ? rawVal : 0;
   const clean = Math.abs(a) < 1e-7 ? 0 : a;
   if (unit === "µA") {
@@ -55,7 +48,6 @@ export function formatDmmReading(mode, unit, rawVal, { wired = true, liveWarn = 
   return { text: `${fmtNum(clean, 3)} A`, warn: false };
 }
 
-// 2. Alimentation DC-300 unifiée (réutilisée par Labos 04, 05, 06)
 export function renderSharedPsuInto(articleEl, {
   min = 0,
   max = 12,
@@ -156,7 +148,6 @@ export function syncSharedPsuUI({ us, psuOn, shortCircuit, min = 0, max = 12 }) 
   });
 }
 
-// 3. Multimètre dessiné réaliste (boîtier caoutchouc + cadran rotatif + unités)
 export function renderSharedDmmInto(articleEl, { id, title, defaultMode = "v", defaultUnit = "V", variant = "yellow" }) {
   if (!articleEl) return;
   articleEl.classList.add("hw-dmm-drawn");
@@ -178,7 +169,6 @@ export function renderSharedDmmInto(articleEl, { id, title, defaultMode = "v", d
         <div class="dmm-lcd__digits mono" id="${id}-display">0,000 ${defaultUnit}</div>
       </div>
 
-      <!-- Cadran rotatif dessiné en SVG -->
       <div class="dmm-dial-wrap">
         <svg class="dmm-dial-svg" viewBox="0 0 132 76" aria-hidden="true">
           <defs>
@@ -188,18 +178,18 @@ export function renderSharedDmmInto(articleEl, { id, title, defaultMode = "v", d
               <stop offset="100%" stop-color="#18181b" />
             </radialGradient>
           </defs>
-          <!-- Repères autour du sélecteur -->
+
           <text x="18" y="25" font-family="monospace" font-size="10.5" font-weight="800" fill="#1c1917" data-dmm="${id}" data-mode="v" style="cursor:pointer">V⎓</text>
           <text x="66" y="13" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="800" fill="#1c1917" data-dmm="${id}" data-mode="a" style="cursor:pointer">A⎓</text>
           <text x="114" y="25" text-anchor="end" font-family="monospace" font-size="11" font-weight="800" fill="#1c1917" data-dmm="${id}" data-mode="ohm" style="cursor:pointer">&Omega;</text>
-          <!-- Points d'index -->
+
           <circle cx="38" cy="30" r="2.2" fill="#451a03" />
           <circle cx="66" cy="20" r="2.2" fill="#451a03" />
           <circle cx="94" cy="30" r="2.2" fill="#451a03" />
-          <!-- Anneau extérieur du bouton rotatif -->
+
           <circle cx="66" cy="46" r="23" fill="#18181b" stroke="#52525b" stroke-width="1.6" />
           <circle cx="66" cy="46" r="19" fill="url(#dmmKnob-${id})" />
-          <!-- Crête rotative -->
+
           <g id="${id}-dial-rotor" style="transform-origin:66px 46px;transition:transform 180ms ease">
             <rect x="62.5" y="27" width="7" height="38" rx="3.5" fill="#3f3f46" stroke="#71717a" stroke-width="0.9" />
             <circle cx="66" cy="31" r="2.2" fill="#facc15" />
@@ -207,7 +197,6 @@ export function renderSharedDmmInto(articleEl, { id, title, defaultMode = "v", d
         </svg>
       </div>
 
-      <!-- Boutons de mode + choix explicite de l'unité -->
       <div class="dmm-modes">
         <button type="button" class="dmm-mode-btn mono ${defaultMode === "v" ? "is-selected" : ""}" data-dmm="${id}" data-mode="v">V</button>
         <button type="button" class="dmm-mode-btn mono ${defaultMode === "a" ? "is-selected" : ""}" data-dmm="${id}" data-mode="a">A</button>
@@ -269,12 +258,10 @@ export function syncSharedDmmUI(id, { mode, unit, text, warn, onSelectUnit }) {
   }
 }
 
-
-// 5. Diagramme schématique IEC en temps réel sous la platine — Représente fidèlement ce que l'étudiant a monté + flux de courant animé
 export function renderLiveSchematic(svgEl, statusEl, snapshot) {
   if (!svgEl) return;
   const {
-    items = [],        // [{ kind, label, valueText, detail, currentA, voltageV, active, stateText, warning }]
+    items = [],
     shortCircuit = false,
     summaryText = "",
   } = snapshot;
@@ -326,11 +313,6 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
     return;
   }
 
-  // Répartir intelligemment sur une vraie topologie rectangulaire IEC :
-  // - Branche gauche verticale : Source (Alim DC / Pile 9V, ou Ohmmètre en mesure directe)
-  // - Branche droite verticale : Charge principale (Lampe / Condensateur / Décade / dernière Résistance)
-  // - Rail supérieur horizontal : Organes série (Interrupteur, Ampèremètre, Ligne NiCr, Résistances série)
-  // - Branches parallèles à droite : Voltmètres, Ohmmètre, Oscilloscope CH1
   const order = { source: 0, battery: 0, switch: 1, ammeter: 2, line: 3, resistor: 4, decade: 4, capacitor: 5, lamp: 5, voltmeter: 6, ohmmeter: 6, scope: 6 };
   const sorted = [...items].sort((a, b) => (order[a.kind] ?? 5) - (order[b.kind] ?? 5));
 
@@ -342,13 +324,11 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
   const extraSources = sources.slice(1);
   let probes = [...probesAll];
 
-  // En mesure directe sans source DC, place l'ohmmètre sur la branche gauche
   if (!leftItem && probes.some((p) => p.kind === "ohmmeter")) {
     const idx = probes.findIndex((p) => p.kind === "ohmmeter");
     leftItem = probes.splice(idx, 1)[0];
   }
 
-  // Sélectionner la charge principale pour la branche verticale droite
   let rightItem = null;
   if (seriesPool.length >= 1) {
     const loadIdx = [...seriesPool]
@@ -375,7 +355,6 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
 
   let out = gridDefs;
 
-  // Fil principal rectangulaire + animation de courant si actif
   out += `
     <path d="M ${leftX} ${topY} L ${rightX} ${topY} L ${rightX} ${botY} L ${leftX} ${botY} Z"
           fill="none" stroke="${railColor}" stroke-width="${hasFlow || shortCircuit ? "2.1" : "1.8"}" stroke-linejoin="round" opacity="0.92" />
@@ -387,7 +366,6 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
     `;
   }
 
-  // Retour masse 0V en bleu discret + symbole de terre IEC
   const gndX = Math.round((leftX + rightX) / 2);
   out += `
     <line x1="${leftX}" y1="${botY}" x2="${rightX}" y2="${botY}" stroke="${retColor}" stroke-width="2" />
@@ -398,7 +376,6 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
     <line x1="${gndX - 2.5}" y1="${botY + 17}" x2="${gndX + 2.5}" y2="${botY + 17}" stroke="#57534c" stroke-width="1.2" />
   `;
 
-  // Flèches de sens conventionnel du courant I
   if (hasFlow || shortCircuit) {
     const mk = shortCircuit ? "url(#schArrowFault)" : "url(#schArrow)";
     const aCol = shortCircuit ? "#dc2626" : "#0f6b5e";
@@ -407,27 +384,25 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
       out += `<line x1="${mx - 10}" y1="${topY}" x2="${mx + 10}" y2="${topY}" stroke="${aCol}" stroke-width="2.1" marker-end="${mk}" />`;
       out += `<text x="${mx}" y="${topY - 9}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8.5" font-weight="800" fill="${aCol}">I</text>`;
     }
-    // Flèche retour sur le rail bas (à droite de la masse)
+
     const rmx = (gndX + rightX) / 2;
     if (rightX - gndX > 46) {
       out += `<line x1="${rmx + 8}" y1="${botY}" x2="${rmx - 8}" y2="${botY}" stroke="${aCol}" stroke-width="1.9" marker-end="${mk}" />`;
     }
   }
 
-  // Helper de rendu d'un composant sur branche verticale (gauche ou droite)
   const drawVerticalSymbol = (it, x, y, side) => {
     const isLeft = side === "left";
-    // Si des sondes parallèles (V / Ω / CH1) sont à droite, placer le texte de la charge à l'intérieur-gauche
+
     const placeTextLeft = isLeft || (!isLeft && hasProbes);
     const textAnchor = placeTextLeft ? "end" : "start";
     const tx = placeTextLeft ? x - 18 : x + 20;
     const active = Math.abs(it.currentA || 0) > 1e-5 || it.active;
 
-    // Effacer la ligne verticale sous le symbole
     out += `<rect x="${x - 16}" y="${y - 22}" width="32" height="44" rx="4" fill="#fbfaf6" />`;
 
     if (it.kind === "battery") {
-      // Symbole IEC pile (grande barre fine +, petite barre épaisse -)
+
       out += `
         <line x1="${x}" y1="${y - 22}" x2="${x}" y2="${y - 9}" stroke="${railColor}" stroke-width="1.8" />
         <line x1="${x - 13}" y1="${y - 9}" x2="${x + 13}" y2="${y - 9}" stroke="#181715" stroke-width="1.8" />
@@ -468,7 +443,7 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
         <text x="${x - 14}" y="${y - 8}" font-family="monospace" font-size="8.5" font-weight="900" fill="#dc2626">+</text>
       `;
     } else {
-      // Résistance / Décade verticale IEC 60617
+
       out += `
         <line x1="${x}" y1="${y - 22}" x2="${x}" y2="${y - 16}" stroke="${railColor}" stroke-width="1.8" />
         <line x1="${x}" y1="${y + 16}" x2="${x}" y2="${y + 22}" stroke="${retColor}" stroke-width="1.8" />
@@ -476,7 +451,6 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
       `;
     }
 
-    // Étiquettes nettes (sans chevauchement avec les sondes parallèles)
     out += `
       <text x="${tx}" y="${y - 8}" text-anchor="${textAnchor}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9.2" font-weight="700" fill="#181715">${it.label}</text>
       <text x="${tx}" y="${y + 4}" text-anchor="${textAnchor}" font-family="ui-monospace, monospace" font-size="8.8" font-weight="700" fill="${it.warning ? "#dc2626" : "#0f6b5e"}">${it.valueText || ""}</text>
@@ -489,7 +463,6 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
   if (leftItem) drawVerticalSymbol(leftItem, leftX, midY, "left");
   if (rightItem) drawVerticalSymbol(rightItem, rightX, midY, "right");
 
-  // Composants série le long du rail supérieur horizontal
   const topCount = topItems.length;
   const topStep = topCount > 0 ? (rightX - leftX) / topCount : rightX - leftX;
 
@@ -529,7 +502,7 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
         <text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="800" fill="#181715">${it.kind === "battery" ? "9V" : "DC"}</text>
       `;
     } else {
-      // Résistance / Ligne NiCr horizontale IEC
+
       out += `
         <line x1="${cx - 22}" y1="${cy}" x2="${cx - 15}" y2="${cy}" stroke="${railColor}" stroke-width="1.8" />
         <line x1="${cx + 15}" y1="${cy}" x2="${cx + 22}" y2="${cy}" stroke="${railColor}" stroke-width="1.8" />
@@ -545,7 +518,6 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
       out += `<text x="${cx}" y="${cy + 32}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" fill="#57534c">${it.detail}</text>`;
     }
 
-    // Flèche de courant entre composants série
     if ((hasFlow || shortCircuit) && idx < topCount - 1) {
       const mx = cx + topStep * 0.5;
       const mk = shortCircuit ? "url(#schArrowFault)" : "url(#schArrow)";
@@ -554,7 +526,6 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
     }
   });
 
-  // Branches parallèles à droite pour Voltmètres / Ohmmètre / Oscilloscope (avec nœuds de jonction •)
   if (hasProbes) {
     probes.forEach((pr, idx) => {
       const px = rightX + 52 + idx * 68;
@@ -580,7 +551,6 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
     });
   }
 
-  // Bandeau d'alerte court-circuit
   if (shortCircuit) {
     out += `
       <rect x="${W / 2 - 74}" y="${midY - 12}" width="148" height="24" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
@@ -600,5 +570,3 @@ export function mountLabThumbnails(svgMap, root = document) {
     }
   });
 }
-
-

@@ -1,15 +1,9 @@
-/**
- * shared/assets/dc/connectors.js — Gestionnaire de cordons banane 4 mm,
- * douilles, angles 90° au clic droit et coupe au clic gauche (Labos 04, 05, 06).
- */
-
 import {
   createHistoryStack,
   exportFolioSvg,
   printFolioSheet,
 } from "../../js/workbench-tools.js";
 
-// 4. Gestionnaire de cordons banane fiable (coordonnées locales + drag/clic)
 export function createCableManager({
   workbenchEl,
   layerEl,
@@ -29,11 +23,10 @@ export function createCableManager({
   let pointerPos = { x: 0, y: 0 };
   let selectedWireId = null;
   let snap90 = true;
-  let draggingHandle = null; // { wireId, ptIdx }
-  let rightBendPending = null; // { wireId, wasSelected, startClientX, startClientY, startPt, shiftKey }
+  let draggingHandle = null;
+  let rightBendPending = null;
   let suppressNextContextMenu = false;
 
-  // Attache la couche SVG dans le conteneur défilant pour suivre le scroll
   if (svgEl && layerEl && svgEl.parentElement !== layerEl) {
     layerEl.appendChild(svgEl);
   }
@@ -202,7 +195,6 @@ export function createCableManager({
       ];
     }
 
-    // Décalage déterministe anti-superposition + tombée naturelle sous les façades d'appareils
     const spread = ((wireId % 5) - 2) * 9;
     const sag = Math.max(18, Math.min(84, Math.max(24, dist * 0.21) + spread));
     const c1y = Math.max(p1.y + 38, p1.y + dy * 0.24 + sag);
@@ -262,7 +254,6 @@ export function createCableManager({
     const allPts = wirePolylinePoints(wire);
     if (allPts.length < 2) return;
 
-    // Poignées milieu (+) pour subdiviser un segment avec un nouvel angle
     for (let i = 0; i < allPts.length - 1; i += 1) {
       const mx = (allPts[i][0] + allPts[i + 1][0]) / 2;
       const my = (allPts[i][1] + allPts[i + 1][1]) / 2;
@@ -280,7 +271,6 @@ export function createCableManager({
       }
     }
 
-    // Poignées d'angle déplaçables
     (wire.pts || []).forEach((pt, idx) => {
       const h = document.createElementNS(SVG_NS, "circle");
       h.setAttribute("class", "wire-handle-pt");
@@ -392,7 +382,6 @@ export function createCableManager({
       hit.appendChild(title);
       g.appendChild(hit);
 
-      // Fiches banane 4 mm moulées orientées dans l'axe du câble (collerette + manchon + cœur métal)
       [
         [p1, t1],
         [p2, t2],
@@ -425,7 +414,6 @@ export function createCableManager({
     updatePreview();
   }
 
-  // Boutons de la barre flottante d'édition des angles
   wireBarEl?.querySelector('[data-role="snap"]')?.addEventListener("click", () => {
     snap90 = !snap90;
     updateWireBar();
@@ -466,13 +454,12 @@ export function createCableManager({
     onRemoveWire(id);
   });
 
-  // Interaction robuste : clic-clic ET glisser-déposer borne->borne + clic gauche coupe + clic droit angles
   let dragFromSocket = null;
   let dragMoved = false;
   let dragStart = { x: 0, y: 0 };
 
   workbenchEl?.addEventListener("pointerdown", (e) => {
-    // 1) Poignée d'angle existante (clic gauche OU clic droit -> déplacer l'angle)
+
     const hPt = e.target.closest?.(".wire-handle-pt");
     if (hPt && selectedWireId !== null && (e.button === 0 || e.button === 2)) {
       if (e.button === 2) suppressNextContextMenu = true;
@@ -482,7 +469,6 @@ export function createCableManager({
       return;
     }
 
-    // 2) Poignée milieu (+) -> insère un nouvel angle et commence son déplacement
     const hMid = e.target.closest?.(".wire-handle-mid");
     if (hMid && selectedWireId !== null && (e.button === 0 || e.button === 2)) {
       if (e.button === 2) suppressNextContextMenu = true;
@@ -502,7 +488,6 @@ export function createCableManager({
       return;
     }
 
-    // 3) Câble existant (.wire-hit) : clic gauche = COUPE — clic droit = ANGLES PROPRES
     const hitEl = e.target.closest?.(".wire-hit");
     if (hitEl) {
       const wireId = Number(hitEl.dataset.wireId);
@@ -696,7 +681,6 @@ export function createCableManager({
     }
   });
 
-  // Historique Annuler / Rétablir (Ctrl+Z / Ctrl+Y) sur les cordons + Outils de présentation (SVG/PDF + Consignes TP)
   const snapshotWires = () =>
     (getWires() || []).map((w) => ({
       ...w,
@@ -737,7 +721,6 @@ export function createCableManager({
     }
   };
 
-  // Monter boutons discrets dans la barre supérieure et sur la carte « Schéma en direct »
   const pathMatch = (window.location.pathname || "").match(/lab0[456]/);
   const dcLabId = pathMatch ? pathMatch[0] : "lab04";
   const topNav = document.querySelector(".bench-topbar__actions, .topbar__nav");

@@ -12,7 +12,6 @@
     </filter>
   </defs>
 
-
         <rect x="8" y="25" width="96" height="31" rx="5" fill="#f59f00" stroke="#111827" stroke-width="1.6" filter="url(#dropShadow)"/>
         <text x="56" y="40" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">a1 (A1)</text>
         <text x="56" y="51.5" text-anchor="middle" fill="#334155" font-size="7.8" font-family="monospace" font-weight="700">P → A (repos)</text>

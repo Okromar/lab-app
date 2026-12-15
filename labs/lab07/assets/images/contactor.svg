@@ -8,7 +8,7 @@
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <!-- Matériaux Hager (gris satiné RAL 7035, bleu corporate, porte-étiquette translucide) -->
+
     <linearGradient id="gHagerBody" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#f2f4f7"/>
       <stop offset="48%" stop-color="#e5e9ee"/>
@@ -34,7 +34,6 @@
       <stop offset="100%" stop-color="#4ba7d1" stop-opacity="0.58"/>
     </linearGradient>
 
-    <!-- Matériaux Schneider TeSys (anthracite mat moulé, vert Schneider, capot fumé noir) -->
     <linearGradient id="gTesysBody" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#454e58"/>
       <stop offset="45%" stop-color="#363e47"/>
@@ -55,7 +54,6 @@
       <stop offset="100%" stop-color="#111418"/>
     </linearGradient>
 
-    <!-- Visserie métal (chrome Pozidriv & bronze laiton) + broches cuivre LRD08 -->
     <radialGradient id="gChromeScrew" cx="35%" cy="32%" r="68%">
       <stop offset="0%" stop-color="#f8fafc"/>
       <stop offset="50%" stop-color="#cbd4de"/>
@@ -73,7 +71,6 @@
       <stop offset="100%" stop-color="#733012"/>
     </linearGradient>
 
-    <!-- Boutons LRD08 RESET (bleu) & STOP (rouge) -->
     <linearGradient id="gBlueReset" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#4d94ff"/>
       <stop offset="45%" stop-color="#1d6fe2"/>
@@ -85,7 +82,6 @@
       <stop offset="100%" stop-color="#991b1b"/>
     </linearGradient>
 
-    <!-- Cadran LADT0 -->
     <radialGradient id="gDialBezel" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#2c333c"/>
       <stop offset="60%" stop-color="#15191f"/>
@@ -96,7 +92,6 @@
       <stop offset="100%" stop-color="#2a313a"/>
     </radialGradient>
 
-    <!-- Collerette & têtes Harmony XB5 -->
     <radialGradient id="gXb5Bezel" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#5a6470"/>
       <stop offset="55%" stop-color="#353d46"/>
@@ -123,7 +118,6 @@
       <stop offset="100%" stop-color="#ca8a04"/>
     </radialGradient>
 
-    <!-- Rails DIN, goulottes, coffret Legrand, borniers Wago & moteur 3~ -->
     <linearGradient id="gDinSteel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#dce1e7"/>
       <stop offset="16%" stop-color="#eef1f5"/>
@@ -173,17 +167,16 @@
     </linearGradient>
   </defs>
 
-
         <rect x="4" y="10" width="128" height="112" rx="6" fill="rgba(12,16,20,0.24)"/>
-        <!-- Corps principal Schneider TeSys anthracite 3D -->
+
         <rect x="2" y="7" width="128" height="112" rx="5" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.5"/>
-        <!-- Épaulements latéraux moulés -->
+
         <rect x="2" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
         <rect x="124" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
-        <!-- Étages bornes haut & bas + cloisons + vis chrome -->
+
         <rect x="4" y="8" width="124" height="20" rx="3" fill="url(#gTesysDeck)"/>
         <rect x="4" y="98" width="124" height="20" rx="3" fill="url(#gTesysDeck)"/>
-        
+
       <circle cx="18" cy="16" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="18" cy="16" r="5.4" fill="#262d36"/>
       <circle cx="18" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -191,7 +184,7 @@
       <line x1="18" y1="13.2" x2="18" y2="18.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="16.6" y1="14.6" x2="19.4" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="19.4" y1="14.6" x2="16.6" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
+
       <circle cx="50" cy="16" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="50" cy="16" r="5.4" fill="#262d36"/>
       <circle cx="50" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -199,7 +192,7 @@
       <line x1="50" y1="13.2" x2="50" y2="18.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="48.6" y1="14.6" x2="51.4" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="51.4" y1="14.6" x2="48.6" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
+
       <circle cx="82" cy="16" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="82" cy="16" r="5.4" fill="#262d36"/>
       <circle cx="82" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -207,7 +200,7 @@
       <line x1="82" y1="13.2" x2="82" y2="18.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="80.6" y1="14.6" x2="83.4" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="83.4" y1="14.6" x2="80.6" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
+
       <circle cx="114" cy="16" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="114" cy="16" r="5.4" fill="#262d36"/>
       <circle cx="114" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -215,8 +208,7 @@
       <line x1="114" y1="13.2" x2="114" y2="18.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="112.6" y1="14.6" x2="115.4" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="115.4" y1="14.6" x2="112.6" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
-        
+
       <circle cx="18" cy="110" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="18" cy="110" r="5.4" fill="#262d36"/>
       <circle cx="18" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -224,7 +216,7 @@
       <line x1="18" y1="107.2" x2="18" y2="112.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="16.6" y1="108.6" x2="19.4" y2="111.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="19.4" y1="108.6" x2="16.6" y2="111.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
+
       <circle cx="50" cy="110" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="50" cy="110" r="5.4" fill="#262d36"/>
       <circle cx="50" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -232,7 +224,7 @@
       <line x1="50" y1="107.2" x2="50" y2="112.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="48.6" y1="108.6" x2="51.4" y2="111.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="51.4" y1="108.6" x2="48.6" y2="111.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
+
       <circle cx="82" cy="110" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="82" cy="110" r="5.4" fill="#262d36"/>
       <circle cx="82" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -240,7 +232,7 @@
       <line x1="82" y1="107.2" x2="82" y2="112.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="80.6" y1="108.6" x2="83.4" y2="111.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="83.4" y1="108.6" x2="80.6" y2="111.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
+
       <circle cx="114" cy="110" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="114" cy="110" r="5.4" fill="#262d36"/>
       <circle cx="114" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -248,17 +240,15 @@
       <line x1="114" y1="107.2" x2="114" y2="112.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="112.6" y1="108.6" x2="115.4" y2="111.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="115.4" y1="108.6" x2="112.6" y2="111.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
+
         <rect x="32.3" y="7" width="3.4" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>
              <rect x="32.3" y="99" width="3.4" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/><rect x="64.3" y="7" width="3.4" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>
              <rect x="64.3" y="99" width="3.4" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/><rect x="96.3" y="7" width="3.4" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>
              <rect x="96.3" y="99" width="3.4" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>
 
-        <!-- Bande intermédiaire LC1 D09 -->
         <text x="12" y="36" fill="#e8edf2" font-size="7.2" font-family="monospace" font-weight="800">LC1 D09</text>
         <text x="119" y="36" text-anchor="end" fill="#9aa4b0" font-size="5.8" font-family="monospace" font-weight="700">13 NO · 21 NC</text>
 
-        <!-- Capot avant Schneider Electric TeSys (bandeau vert brillant + vitre fumée Control) -->
         <rect x="9" y="39" width="114" height="46" rx="4.5" fill="url(#gTesysSmoke)" stroke="#0d1014" stroke-width="1.4"/>
         <path d="M 10,43.5 Q 10,40 13.5,40 L 118.5,40 Q 122,40 122,43.5 L 122,52 L 10,52 Z" fill="url(#gTesysGreen)"/>
         <line x1="12" y1="41.4" x2="120" y2="41.4" stroke="#6ee787" stroke-width="0.9" opacity="0.65"/>
@@ -268,14 +258,12 @@
         <rect x="90" y="41.5" width="29" height="9" rx="2" fill="#ffffff"/>
         <text x="104.5" y="48.3" text-anchor="middle" fill="#1b1a17" font-size="7.4" font-family="monospace" font-weight="900">KM1</text>
 
-        <!-- Vitre fumée noire Control + reflet vitré diagonal -->
         <rect x="12" y="53" width="108" height="30" rx="2.5" fill="#14181d" stroke="#2c353f" stroke-width="0.8"/>
         <path d="M 14,54 L 46,54 L 28,82 L 14,82 Z" fill="#ffffff" opacity="0.06"/>
         <text x="16" y="62.5" fill="#d2dae2" font-size="6.4" font-weight="700">Control</text>
         <text x="16" y="71.5" fill="#64748b" font-size="5.6" font-family="monospace" font-weight="800">○ REPOS</text>
         <text x="16" y="79" fill="#64748b" font-size="5.3" font-family="monospace">A1–A2</text>
 
-        <!-- Plongeur mécanique central INTERACTIF (cliquer/maintenir ou Maj+clic pour test manuel hors tension !) -->
         <g class="comp-action-btn" data-action="contactor-test" data-comp="KM1">
           <title>Plongeur KM1 — Maintenir (ou Maj+clic) pour actionner mécaniquement les contacts hors tension</title>
           <rect x="56" y="56" width="60" height="24" rx="2.8" fill="#0a0d10" stroke="#3b4550" stroke-width="1"/>
@@ -286,7 +274,6 @@
           <text x="86" y="65.8" text-anchor="middle" fill="#d4dce4" font-size="6.1" font-family="monospace" font-weight="900">OUVERT</text>
         </g>
 
-        <!-- QR code blanc fidèle photo 050 + légende contacts -->
         <rect x="11" y="86.5" width="10" height="10" rx="1" fill="#e2e8f0"/>
         <rect x="12.2" y="87.7" width="2.8" height="2.8" fill="#1b2026"/>
         <rect x="17" y="87.7" width="2.8" height="2.8" fill="#1b2026"/>
@@ -294,5 +281,5 @@
         <rect x="16.2" y="91.8" width="1.6" height="1.6" fill="#1b2026"/>
         <rect x="18.3" y="93.5" width="1.5" height="1.8" fill="#1b2026"/>
         <text x="76" y="94" text-anchor="middle" fill="#cbd5e1" font-size="5.4" font-family="monospace" font-weight="700">13-14 NO · 21-22 NC · 33-34 NO</text>
-      
+
 </svg>

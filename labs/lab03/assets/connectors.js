@@ -1,8 +1,3 @@
-/**
- * labs/lab03/assets/connectors.js — Définitions des bornes, raccords et connecteurs
- * (Labo 03 : Électropneumatique (Commande 24 V DC + Air 6 bar)).
- */
-
 import { createEreaConnectors } from "../../../shared/assets/erea/connectors.js";
 
 export const LAB_CONNECTOR_KEYS = [
