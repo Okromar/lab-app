@@ -12,7 +12,6 @@
     </filter>
   </defs>
 
-
         <rect x="0" y="0" width="615" height="615" rx="12" fill="#f6f7f4" stroke="#2b2d31" stroke-width="1.8" filter="url(#dropShadow)"/>
         <rect x="10" y="10" width="595" height="595" rx="8" fill="none" stroke="#e2dfd6" stroke-width="1" stroke-dasharray="4 4"/>
         <text x="597" y="599" text-anchor="end" fill="#868077" font-size="10" font-family="monospace" font-weight="700">PLATINE DE CÂBLAGE</text>
@@ -37,5 +36,5 @@
           </g>
           <text x="150" y="108" text-anchor="middle" fill="#57534c" font-size="9.5">Jeu de fiches bananes</text>
         </g>
-      
+
 </svg>

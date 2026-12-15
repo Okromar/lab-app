@@ -1,8 +1,3 @@
-/**
- * shared/assets/erea/connectors.js — Catalogue, géométrie des bornes/raccords
- * et utilitaires de connexion (banane 4 mm & air 6 bar) pour Labos 01, 02 et 03.
- */
-
 export const E = (id, type, terms, o = {}) => ({ id, type, terms, rot: 0, ...o });
 
 export function parseSensorDefaults(id, num) {
@@ -12,7 +7,7 @@ export function parseSensorDefaults(id, num) {
 }
 
 export const EREA_CATALOG = [
-  // Supports & Sources
+
   {
     key: "panel_beige",
     cat: "sup",
@@ -63,7 +58,6 @@ export const EREA_CATALOG = [
     create: (id) => E(id, "pneu_manifold", ["p1", "p2", "p3", "p4"], { pPress: false }),
   },
 
-  // Commande & Relais électriques
   {
     key: "relay_erea",
     cat: "elec_act",
@@ -154,7 +148,6 @@ export const EREA_CATALOG = [
     },
   },
 
-  // Pneumatique & Électropneumatique
   {
     key: "cyl_d",
     cat: "pneu_act",
@@ -237,7 +230,6 @@ export const EREA_CATALOG = [
   },
 ];
 
-
 export function geo(c) {
   const T = c.type;
   const q = c.terms;
@@ -302,7 +294,6 @@ export function rotatePoint(tx, ty, cx, cy, rot) {
   if (r === 270) return [cx + (ty - cy), cy - (tx - cx)];
   return [tx, ty];
 }
-
 
 export const isPneuTerm = (fullId) => (fullId.split(".")[1] || "").startsWith("p");
 

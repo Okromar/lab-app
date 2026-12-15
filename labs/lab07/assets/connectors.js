@@ -1,8 +1,3 @@
-/**
- * labs/lab07/assets/connectors.js — Bornes à vis, borniers X21/X22/X23,
- * goulottes à peignes et montage initial (Labo 07 · Connectique industrielle TP 1 (Contacteur, auto-maintien, LED & temporisation)).
- */
-
 import { createIndusConnectors } from "../../../shared/assets/indus/connectors.js";
 
 export const LAB_CONNECTOR_KEYS = [

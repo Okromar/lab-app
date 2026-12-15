@@ -1,8 +1,3 @@
-/**
- * labs/lab04/assets/connectors.js — Douilles banane, codes couleur et gestionnaire
- * de cordons (clic gauche couper / clic droit angles 90°) pour le Labo 04.
- */
-
 export { createCableManager } from "../../../shared/assets/dc/connectors.js";
 
 export const SOCKET_LABELS = Object.freeze({

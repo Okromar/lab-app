@@ -17,17 +17,12 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js?v=admin4";
-import { EREA_ADMIN_PRESETS } from "./admin-presets.js?v=admin4";
+import { initAdminMode } from "./admin-mode.js?v=admin5";
+import { EREA_ADMIN_PRESETS } from "./admin-presets.js?v=admin5";
 
 export { EREA_CATALOG };
 
-// Moteur partagé pour les bancs EREA : logique câblée 24 V, pneumatique 6 bar et électropneumatique.
-
 const NS = "http://www.w3.org/2000/svg";
-
-// 1. MOTEUR DE SIMULATION TEMPS RÉEL (ÉLECTRIQUE 24V + PNEUMATIQUE DIRIGÉE 6 BAR)
-
 
 class EreaEngine {
   constructor() {
@@ -51,7 +46,6 @@ class EreaEngine {
     const findCyl = (name) =>
       this.comps.find((c) => c.type === "cyl" && c.id.toUpperCase() === (name || "").toUpperCase());
 
-    // 1) Mise à jour des capteurs fins de course (automatique par le vérin + test manuel au clic)
     for (const c of this.comps) {
       if (c.type === "sens" || c.type === "v32s") {
         const cyl = findCyl(c.cyl);
@@ -61,7 +55,6 @@ class EreaEngine {
       }
     }
 
-    // 2) Résolution ÉLECTRIQUE 24V DC (Union-Find sur les conducteurs électriques)
     const ePar = new Map();
     const eFind = (x) => {
       if (!ePar.has(x)) ePar.set(x, x);
@@ -116,7 +109,6 @@ class EreaEngine {
       }
     }
 
-    // Détection court-circuit franc +24V / 0V
     if (pw && eFind("P") === eFind("N")) {
       this.tripped = true;
       this.power = false;
@@ -127,7 +119,6 @@ class EreaEngine {
     const isHi = (x) => pw && eFind(x) === eFind("P");
     const isLo = (x) => pw && eFind(x) === eFind("N");
 
-    // Mise à jour des actionneurs électriques (bobines relais, voyants, moteurs, électrovannes)
     for (const c of this.comps) {
       if (c.isBoard) continue;
       const T = (t) => `${c.id}.${t}`;
@@ -151,7 +142,6 @@ class EreaEngine {
       }
     }
 
-    // 3) Résolution PNEUMATIQUE DIRIGÉE 6 BAR (réseaux passifs + distributeurs orientés + échappements)
     const pAdj = new Map();
     const addPassiveEdge = (a, b) => {
       if (!pAdj.has(a)) pAdj.set(a, []);
@@ -185,7 +175,6 @@ class EreaEngine {
       }
     }
 
-    // Composantes connexes des conduites passives (tuyaux + raccords en T + nourrices)
     const termNet = new Map();
     let netCounter = 0;
     for (const term of pAdj.keys()) {
@@ -205,7 +194,6 @@ class EreaEngine {
     }
     const netOf = (term) => termNet.get(term);
 
-    // Propagation monotone de la pression dirigée (Source -> distributeurs ouverts -> cellules ET/OU)
     const propagateSupply = (blockedNets) => {
       const supplied = new Set();
       if (pw) {
@@ -258,7 +246,6 @@ class EreaEngine {
 
     const initialSupplied = propagateSupply(new Set());
 
-    // Repérer les sorties mises à l'échappement (0 bar) pour détecter les fuites (ex: 2 sorties sur un T sans cellule OU)
     const exhaustedNets = new Set();
     const markExhaust = (term) => {
       const nid = netOf(term);
@@ -283,11 +270,9 @@ class EreaEngine {
     }
     this.airLeak = leakedNets.size > 0;
 
-    // Re-propagation propre en excluant les réseaux en fuite vers l'échappement
     const pressurizedNets = leakedNets.size > 0 ? propagateSupply(leakedNets) : initialSupplied;
     const isAir = (term) => pw && pressurizedNets.has(netOf(term));
 
-    // BFS de profondeur depuis la source 6 bar pour déterminer le sens réel d'écoulement dans chaque tuyau
     const depth = new Map();
     const bfsQ = [];
     if (pw) {
@@ -304,7 +289,6 @@ class EreaEngine {
       }
     }
 
-    // Transitions dirigées ouvertes dans les distributeurs / cellules
     const valveOutEdges = new Map();
     const addValveEdge = (from, to) => {
       if (!isAir(from) || !isAir(to)) return;
@@ -346,7 +330,6 @@ class EreaEngine {
       }
     }
 
-    // 4) Pilotage des distributeurs 5/2 air, raccords en T et course des vérins
     for (const c of this.comps) {
       if (c.isBoard) continue;
       const T = (t) => `${c.id}.${t}`;
@@ -381,7 +364,6 @@ class EreaEngine {
       }
     }
 
-    // 5) État de chaque fil / tuyau (pression, fuite, et direction exacte du flux)
     for (const w of this.wires) {
       if (isPneuTerm(w.a)) {
         const nid = netOf(w.a);
@@ -405,9 +387,8 @@ class EreaEngine {
   }
 }
 
-// 4. INITIALISATION DU BANC POUR UN LABO DONNÉ (LAB 01 / LAB 02 / LAB 03)
 export function initEreaWorkbench({
-  mode = "elec",          // "elec" | "pneu" | "epneu"
+  mode = "elec",
   allowedKeys = [],
   categories = [],
   defaultTitle = "",
@@ -464,8 +445,8 @@ export function initEreaWorkbench({
   let pendingTerm = null;
   let heldBtn = null;
   let movingComp = null;
-  let draggingHandle = null; // { wireIdx, ptIdx }
-  let rightBendPending = null; // { wireIdx, wasSelected, startClientX, startClientY, startSvg, shiftKey }
+  let draggingHandle = null;
+  let rightBendPending = null;
   let suppressNextContextMenu = false;
   let palDragging = null;
   let tmpWire = null;
@@ -484,8 +465,6 @@ export function initEreaWorkbench({
   let savedRightWidth = 380;
   let isLeftCollapsed = false;
   let isRightCollapsed = false;
-
-  // Connecteurs & bornes importés depuis assets/connectors.js
 
   function showMsg(txt) {
     const bar = $("msg-bar");
@@ -542,7 +521,7 @@ export function initEreaWorkbench({
         return p.matrixTransform(ctm.inverse());
       }
     } catch (_) {
-      // fallback
+
     }
     const rect = sv.getBoundingClientRect();
     if (!rect.width || !rect.height) return { x: 0, y: 0 };
@@ -624,7 +603,6 @@ export function initEreaWorkbench({
     const [c1, c2] = wireCtl(a, b, i);
     return `M ${a[0].toFixed(1)},${a[1].toFixed(1)} C ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${b[0].toFixed(1)},${b[1].toFixed(1)}`;
   }
-
 
   function syncTermPositions(c) {
     const G = c.G || geo(c);
@@ -927,7 +905,6 @@ export function initEreaWorkbench({
     drawWires();
   }
 
-  // 5. EXTRACTION ÉQUATIONS BOOLÉENNES & SCHÉMA DÉVELOPPÉ IEC / PNEUMATIQUE
   function formatSumOfProducts(products) {
     if (!products.length) return "0";
     if (products.length === 1) return products[0].length ? products[0].join(" . ") : "1";
@@ -957,7 +934,7 @@ export function initEreaWorkbench({
     eng.wires.forEach((w) => {
       if (!isPneuTerm(w.a)) addEdge(w.a, w.b);
     });
-    // Inclure les ponts internes des borniers 4 douilles
+
     eng.comps
       .filter((c) => c.type === "term_block")
       .forEach((tb) => {
@@ -1122,11 +1099,9 @@ export function initEreaWorkbench({
       return;
     }
 
-    // Coordonnées des ports schématiques pour relier les tuyaux câblés sur le banc
     const portPos = new Map();
     const pipeBusY = H - 24;
 
-    // Ligne principale d'air comprimé P (6 bar) en bas du folio
     const airCol = pw ? "#0284c7" : "#64748b";
     svg += `
       <line x1="42" y1="${pipeBusY}" x2="${W - 18}" y2="${pipeBusY}" stroke="${airCol}" stroke-width="${pw ? 2.4 : 1.8}"/>
@@ -1137,7 +1112,6 @@ export function initEreaWorkbench({
     const srcComp = eng.comps.find((c) => c.type === "src");
     if (srcComp) portPos.set(`${srcComp.id}.p1`, [42, pipeBusY]);
 
-    // 1) Étage supérieur : Vérins ISO 1219 animés + capteurs galets a0/a1
     let compSvg = "";
     const cylY = 54;
     const cylStep = (W - 48) / Math.max(1, cyls.length);
@@ -1151,7 +1125,6 @@ export function initEreaWorkbench({
       const pPlus = pw && cyl.pPlusOn;
       const pMinus = pw && cyl.pMinusOn;
 
-      // Chambres sous pression + corps vérin + piston + tige
       compSvg += `
         <text x="${cx}" y="${cylY - 14}" text-anchor="middle" fill="#181715" font-size="10" font-weight="800">${cyl.id} (${pct}%)</text>
         <rect x="${bx}" y="${cylY}" width="${bw}" height="${bh}" rx="2" fill="#ffffff" stroke="#181715" stroke-width="1.8"/>
@@ -1166,7 +1139,6 @@ export function initEreaWorkbench({
       portPos.set(`${cyl.id}.p+`, [bx + 12, cylY + bh + 12]);
       if (!cyl.single) portPos.set(`${cyl.id}.p-`, [bx + bw - 12, cylY + bh + 12]);
 
-      // Repères a0 / a1 au-dessus de la tige
       const linked = eng.comps.filter((s) => (s.type === "v32s" || s.type === "sens") && (s.cyl || "").toUpperCase() === cyl.id.toUpperCase());
       linked.forEach((s) => {
         const sx = Number(s.end) === 0 ? bx + bw + 6 : bx + bw + 34;
@@ -1179,7 +1151,6 @@ export function initEreaWorkbench({
       });
     });
 
-    // 2) Étage intermédiaire : Distributeurs 5/2, 3/2 et cellules logiques ET/OU (ISO 1219)
     const midY = 148;
     const midStep = (W - 48) / Math.max(1, powerValves.length);
     powerValves.forEach((v, i) => {
@@ -1193,15 +1164,15 @@ export function initEreaWorkbench({
           <line x1="${cx - 10}" y1="${midY + 4}" x2="${cx - 4}" y2="${midY + 24}" stroke="#0f172a" stroke-width="1.3"/>
           <line x1="${cx + 10}" y1="${midY + 24}" x2="${cx + 22}" y2="${midY + 5}" stroke="#0f172a" stroke-width="1.4" marker-end="url(#isoArr)"/>
           <line x1="${cx + 10}" y1="${midY + 4}" x2="${cx + 4}" y2="${midY + 24}" stroke="#0f172a" stroke-width="1.3"/>
-          <!-- Pilotages 14 / 12 -->
+
           <rect x="${cx - 44}" y="${midY + 8}" width="12" height="12" fill="${v.p14On ? "#fde047" : "#f8fafc"}" stroke="#181715" stroke-width="1.2"/>
           <rect x="${cx + 32}" y="${midY + 8}" width="12" height="12" fill="${v.p12On ? "#fde047" : "#f8fafc"}" stroke="#181715" stroke-width="1.2"/>
           <text x="${cx - 38}" y="${midY + 5}" text-anchor="middle" fill="#64748b" font-size="7" font-family="monospace">14</text>
           <text x="${cx + 38}" y="${midY + 5}" text-anchor="middle" fill="#64748b" font-size="7" font-family="monospace">12</text>
-          <!-- Cartouche repère propre (à droite du distributeur, jamais traversé par les tuyaux 4/2) -->
+
           <rect x="${cx + 49}" y="${midY + 6}" width="52" height="16" rx="4" fill="#fbfaf6" stroke="#e2ddd2" stroke-width="0.9"/>
           <text x="${cx + 75}" y="${midY + 17}" text-anchor="middle" fill="#181715" font-size="8.8" font-weight="800">${v.id} (5/2)</text>
-          <!-- Ports 4, 2 (haut), 1 (bas) et échappements ISO 1219 (5 et 3) -->
+
           <line x1="${cx - 14}" y1="${midY}" x2="${cx - 14}" y2="${midY - 7}" stroke="#475569" stroke-width="1.6"/>
           <line x1="${cx + 14}" y1="${midY}" x2="${cx + 14}" y2="${midY - 7}" stroke="#475569" stroke-width="1.6"/>
           <text x="${cx - 19}" y="${midY - 3}" text-anchor="end" fill="#64748b" font-size="6.8" font-family="monospace">4</text>
@@ -1239,7 +1210,6 @@ export function initEreaWorkbench({
       }
     });
 
-    // 3) Étage inférieur : Organes de commande 3/2 (Poussoirs & Galets)
     const cmdY = 242;
     const cmdStep = (W - 56) / Math.max(1, cmdValves.length);
     cmdValves.forEach((v, i) => {
@@ -1249,12 +1219,12 @@ export function initEreaWorkbench({
       compSvg += `
         <rect x="${cx - 22}" y="${cmdY}" width="22" height="24" fill="${on ? "#bae6fd" : "#ffffff"}" stroke="#181715" stroke-width="1.5"/>
         <rect x="${cx}" y="${cmdY}" width="22" height="24" fill="${!on ? "#f8fafc" : "#ffffff"}" stroke="#181715" stroke-width="1.5"/>
-        <!-- Flèche active + bouchon repos + échappement ISO 1219 -->
+
         <line x1="${cx - 11}" y1="${cmdY + 20}" x2="${cx - 11}" y2="${cmdY + 5}" stroke="#0f172a" stroke-width="1.3" marker-end="url(#isoArr)"/>
         <line x1="${cx + 11}" y1="${cmdY + 18}" x2="${cx + 11}" y2="${cmdY + 23}" stroke="#0f172a" stroke-width="1.4"/>
         <line x1="${cx + 7}" y1="${cmdY + 18}" x2="${cx + 15}" y2="${cmdY + 18}" stroke="#0f172a" stroke-width="1.5"/>
         <polygon points="${cx + 11},${cmdY + 24} ${cx + 17},${cmdY + 24} ${cx + 14},${cmdY + 30}" fill="#ffffff" stroke="#64748b" stroke-width="1.1"/>
-        <!-- Actionneur gauche (poussoir ou galet) & ressort droit -->
+
         ${isRoller
           ? `<circle cx="${cx - 30}" cy="${cmdY + 12}" r="4.5" fill="${on ? "#fde047" : "#ffffff"}" stroke="#181715" stroke-width="1.3"/><line x1="${cx - 25.5}" y1="${cmdY + 12}" x2="${cx - 22}" y2="${cmdY + 12}" stroke="#181715" stroke-width="1.3"/>`
           : `<path d="M${cx - 32},${cmdY + 7} h6 v10 h-6 M${cx - 26},${cmdY + 12} h4" fill="none" stroke="#181715" stroke-width="1.4"/>`}
@@ -1266,7 +1236,6 @@ export function initEreaWorkbench({
       portPos.set(`${v.id}.pP`, [cx, cmdY + 24]);
     });
 
-    // 4) Tracé orthogonal des liaisons pneumatiques réelles (en résolvant les T-splitters / nourrices)
     const pipeLines = [];
     const resolveToRealPorts = (term) => {
       const compId = term.split(".")[0];
@@ -1312,7 +1281,7 @@ export function initEreaWorkbench({
         const midLineY = Math.round((pA[1] + pB[1]) / 2 + ((idx % 5) - 2) * 4);
         pipeLines.push(`<path d="M ${pA[0]},${pA[1]} L ${pA[0]},${midLineY} L ${pB[0]},${midLineY} L ${pB[0]},${pB[1]}" fill="none" stroke="${col}" stroke-width="${w.live >= 1 && pw ? 2.1 : 1.5}" ${dash}/>`);
       } else {
-        // Connexion passant par un Raccord en T ou Nourrice : relier au bus P ou au composant cible
+
         const endsA = resolveToRealPorts(w.a);
         const endsB = resolveToRealPorts(w.b);
         const allEnds = Array.from(new Set([...endsA, ...endsB])).filter((t) => portPos.has(t));
@@ -1333,7 +1302,6 @@ export function initEreaWorkbench({
       }
     });
 
-    // Conduites tracées sous les symboles pour éviter les recouvrements
     svg += pipeLines.join("") + compSvg;
     folio.innerHTML = svg;
   }
@@ -1414,7 +1382,6 @@ export function initEreaWorkbench({
       return false;
     };
 
-    // Pré-calcul des références croisées (potences NO / NF) pour chaque relais
     const xrefs = new Map();
     let scanCol = 1;
     eqs.forEach((eq) => {
@@ -1451,7 +1418,6 @@ export function initEreaWorkbench({
         const bx = curX;
         const colTag = String(folioNum++).padStart(2, "0");
 
-        // Repère de colonne & séparateur discret
         svg += `
           <line x1="${bx + colW / 2}" y1="22" x2="${bx + colW / 2}" y2="${H - 4}" stroke="#ece7dc" stroke-width="0.9"/>
           <rect x="${bx - 11}" y="24" width="22" height="12" rx="3" fill="#f3f0e8" stroke="#dcd7cb" stroke-width="0.8"/>
@@ -1478,7 +1444,7 @@ export function initEreaWorkbench({
 
           svg += `<g class="folio-interactive" data-comp="${cleanId}">`;
           svg += `<rect x="${bx - 24}" y="${cy - 15}" width="58" height="30" fill="transparent"/>`;
-          // Numéros de bornes IEC normalisés
+
           svg += `<text x="${bx - 6}" y="${cy - 7}" text-anchor="end" fill="#64748b" font-size="6.8" font-family="monospace">${tTop}</text>`;
           svg += `<text x="${bx - 6}" y="${cy + 13}" text-anchor="end" fill="#64748b" font-size="6.8" font-family="monospace">${tBot}</text>`;
           if (isNeg) {
@@ -1487,7 +1453,7 @@ export function initEreaWorkbench({
           } else {
             svg += `<line x1="${bx - (closed ? 1.5 : 9.5)}" y1="${cy - 10}" x2="${bx}" y2="${cy + 10}" stroke="${stCol}" stroke-width="2.2" stroke-linecap="round"/>`;
           }
-          // Actionneur mécanique IEC 60617 (Poussoir, Arrêt d'urgence champignon, ou Galet fin de course)
+
           if (srcComp?.type === "au" || /^AU$/i.test(cleanId)) {
             svg += `<line x1="${bx - 16}" y1="${cy}" x2="${bx - 5}" y2="${cy}" stroke="#475569" stroke-width="1.1" stroke-dasharray="2,1.5"/>`;
             svg += `<path d="M${bx - 16},${cy - 5} A5,5 0 0,0 ${bx - 16},${cy + 5} Z" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>`;
@@ -1535,7 +1501,7 @@ export function initEreaWorkbench({
         svg += `<text x="${firstX - 21}" y="${coilY - 6}" text-anchor="end" fill="#64748b" font-size="6.8" font-family="monospace">A1</text>`;
         svg += `<text x="${firstX - 21}" y="${coilY + 12}" text-anchor="end" fill="#64748b" font-size="6.8" font-family="monospace">A2</text>`;
         svg += `<rect x="${firstX - 18}" y="${coilY - 12}" width="36" height="24" fill="${coilActive ? "#fef08a" : "#ffffff"}" stroke="#181715" stroke-width="1.8"/>`;
-        // Potence de références croisées sous la bobine de relais
+
         const ref = xrefs.get(upLhs);
         if (ref && (ref.no.length || ref.nf.length)) {
           const py = botY + 14;
@@ -1555,7 +1521,6 @@ export function initEreaWorkbench({
     folio.innerHTML = svg;
   }
 
-  // 6. PALETTE GAUCHE (CLIC OU DRAG INFINI)
   let activeCat = "all";
   let autoPlaceCount = 0;
 
@@ -1646,7 +1611,6 @@ export function initEreaWorkbench({
     palDragging = { item, comp: newComp, G, startX: e.clientX, startY: e.clientY, moved: false };
   });
 
-  // 7. INTERACTIONS CANEVAS : CÂBLAGE (DRAG + CLIC-CLIC), DRAG, R / CTRL+R
   function termAtPoint(clientX, clientY) {
     const els = document.elementsFromPoint(clientX, clientY);
     for (const el of els) {
@@ -1669,7 +1633,6 @@ export function initEreaWorkbench({
       return;
     }
 
-    // Clic droit : créer / ajuster des angles propres sur un câble ou tuyau (ou déplacer une poignée)
     if (e.button === 2) {
       const hPt = e.target.closest(".wire-handle-pt");
       if (hPt && selectedWireIdx >= 0) {
@@ -1728,7 +1691,6 @@ export function initEreaWorkbench({
     pointerDownPos = { x: e.clientX, y: e.clientY };
     hasMovedComp = false;
 
-    // 1) Poignée d'angle existante (glisser = ajuster l'angle, ne coupe pas le fil)
     const hPt = e.target.closest(".wire-handle-pt");
     if (hPt && selectedWireIdx >= 0) {
       if (isLockedByPower()) return;
@@ -1737,7 +1699,6 @@ export function initEreaWorkbench({
       return;
     }
 
-    // 2) Poignée milieu (+) -> insère un nouvel angle et commence son déplacement
     const hMid = e.target.closest(".wire-handle-mid");
     if (hMid && selectedWireIdx >= 0) {
       if (isLockedByPower()) return;
@@ -1774,7 +1735,6 @@ export function initEreaWorkbench({
       drawWires();
     }
 
-    // Sous tension : les boutons / galets restent prioritaires même si un câble passe au-dessus
     if (eng.power) {
       const stackEls = document.elementsFromPoint(e.clientX, e.clientY);
       const compUnder = stackEls.map((el) => el.closest && el.closest(".c")).find(Boolean);
@@ -1803,7 +1763,6 @@ export function initEreaWorkbench({
       }
     }
 
-    // Clic gauche sur un câble ou tuyau : supprime la liaison
     const wg = e.target.closest(".wire-group");
     if (wg) {
       e.stopPropagation();
@@ -2022,7 +1981,7 @@ export function initEreaWorkbench({
         if (tg && tg.dataset.id !== from) addWireBetween(from, tg.dataset.id);
         else drawWires();
       } else {
-        // Mode clic-clic entre 2 douilles
+
         if (!pendingTerm) {
           pendingTerm = from;
           drawWires();
@@ -2038,7 +1997,6 @@ export function initEreaWorkbench({
     }
   });
 
-  // Clic droit sur composant -> supprimer composant (les câbles sont gérés en clic droit pour les angles)
   sv.addEventListener("contextmenu", (e) => {
     e.preventDefault();
     if (suppressNextContextMenu) return;
@@ -2050,7 +2008,6 @@ export function initEreaWorkbench({
     }
   });
 
-  // Interaction directe sur le Folio IEC (cliquer un contact actionne le bouton)
   $("folio-svg")?.addEventListener("pointerdown", (e) => {
     const grp = e.target.closest(".folio-interactive");
     if (!grp) return;
@@ -2077,7 +2034,6 @@ export function initEreaWorkbench({
     }
   });
 
-  // Raccourcis clavier : R / Ctrl+R (rotation 90°), Suppr (couper fil sélectionné), Échap, Espace (pan)
   window.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -2105,7 +2061,6 @@ export function initEreaWorkbench({
     if (e.code === "Space") spacePressed = false;
   });
 
-  // Double-clic : supprimer un angle sur poignée OU renommer / associer un fin de course
   let editingComp = null;
   $("rename-inp")?.addEventListener("input", () => {
     if (!editingComp || (editingComp.type !== "sens" && editingComp.type !== "v32s")) return;
@@ -2180,7 +2135,6 @@ export function initEreaWorkbench({
     editingComp = null;
   });
 
-  // 8. CONTRÔLES BARRE SUPÉRIEURE, PANNEAUX & ZOOM
   document.querySelectorAll(".swatch").forEach((sw) => {
     sw.addEventListener("click", () => {
       document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
@@ -2198,7 +2152,6 @@ export function initEreaWorkbench({
     });
   });
 
-  // Barre flottante d'édition des angles du câble sélectionné
   $("wire-snap-btn")?.addEventListener("click", () => {
     snap90 = !snap90;
     updateWireToolbar();
@@ -2383,7 +2336,6 @@ export function initEreaWorkbench({
   $("z-center")?.addEventListener("click", centerAndFitCanvas);
   $("z-fit")?.addEventListener("click", () => { zoom = 1; panX = 0; panY = 0; updateViewportTransform(); });
 
-  // 9. BOUCLE 60 FPS OPTIMISÉE (DIFFING D'ÉTAT POUR FLUIDITÉ MAXIMALE)
   let lastDiagSig = "";
   let prevAirLeak = false;
 
@@ -2459,7 +2411,6 @@ export function initEreaWorkbench({
       }
     }
 
-    // Auto-capture historique (Ctrl+Z / Ctrl+Y) & sauvegarde locale dès qu'aucun glisser n'est en cours
     if (!movingComp && !draggingHandle && !rightBendPending && !history.isApplying()) {
       const snapStr = JSON.stringify(captureSnapshot());
       if (snapStr !== lastPersistedSig) {
@@ -2470,7 +2421,6 @@ export function initEreaWorkbench({
     }
   }
 
-  // HISTORIQUE Ctrl+Z/Y, SAUVEGARDE JSON/LOCALSTORAGE, EXPORT & CONSIGNES
   const labId = mode === "elec" ? "lab01" : mode === "pneu" ? "lab02" : "lab03";
   const labBadge = mode === "elec" ? "LAB 01 — EREA" : mode === "pneu" ? "LAB 02 — PNEUMATIQUE" : "LAB 03 — ÉLECTROPNEU";
   const storage = createAutoStorage(`laboapp_erea_${mode}`);
@@ -2616,7 +2566,6 @@ export function initEreaWorkbench({
       });
     }
 
-    // Boutons SVG & PDF dans l'en-tête du folio droit
     const folioSectionHdr = document.querySelector("#right-panel .erea-section--grow .erea-section__hdr");
     if (folioSectionHdr) {
       const grp = document.createElement("div");
@@ -2753,4 +2702,3 @@ export function initEreaWorkbench({
 
   requestAnimationFrame(mainLoop);
 }
-

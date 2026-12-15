@@ -1,7 +1,4 @@
-/**
- * labs/lab08/app.js — Labo 08 — Connectique industrielle TP 2 (Moteur 2 sens & relais thermique F1)
- */
-import { initIndusWorkbench } from "../../shared/js/indus-workbench.js?v=admin4";
+import { initIndusWorkbench } from "../../shared/js/indus-workbench.js?v=admin5";
 import { labImages } from "./assets/images.js";
 import { labConnectors, LAB_CONNECTOR_KEYS, LAB_INITIAL_COMPS } from "./assets/connectors.js";
 

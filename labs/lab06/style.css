@@ -1,5 +1,3 @@
-/* labs/lab06/style.css — Platine 120 points (2/4 mm) & vrais composants RC */
-
 .lab06-body {
   overflow-x: hidden;
   background-color: var(--color-bg);
@@ -11,7 +9,6 @@
   flex-direction: column;
 }
 
-/* Barre supérieure épurée */
 .bench-topbar {
   position: sticky;
   top: 0;
@@ -84,7 +81,6 @@
 
 .bench-status.is-fault .bench-status__dot { background-color: var(--color-danger); }
 
-/* Studio plein écran : Palette latérale + Plan de travail */
 .studio-layout {
   flex: 1 1 auto;
   display: grid;
@@ -290,7 +286,6 @@
   font-weight: 600;
 }
 
-/* PLAN DE TRAVAIL VIRTUEL & COUCHE CORDONS SVG */
 .virtual-bench {
   position: relative;
   flex: 1 1 auto;
@@ -364,7 +359,6 @@
   pointer-events: none;
 }
 
-/* PLATINE 120 POINTS (2 RAILS ROUGES + 12×10 NUMÉROTÉS + 1 RAIL BLEU) */
 .ln-panel {
   position: absolute;
   top: 14px;
@@ -426,7 +420,6 @@
 .elo-jumpers-layer { z-index: 20; pointer-events: none; }
 .elo-plugins-layer { z-index: 26; pointer-events: none; }
 
-/* Douilles 4mm + point 2mm sur les rails de bus rouge & bleu */
 .ln-rail-socket {
   position: absolute;
   width: 24px;
@@ -494,7 +487,6 @@
   pointer-events: none;
 }
 
-/* 120 carreaux numérotés (1..120) */
 .ln-tile {
   position: absolute;
   width: 34px;
@@ -583,7 +575,6 @@
 .ln-tile__pin--w { left: 2.2px; top: 50%; transform: translateY(-50%); }
 .ln-tile__pin--e { right: 2.2px; top: 50%; transform: translateY(-50%); }
 
-/* Emplacements de jumpers entre 2 points adjacents */
 .elo-slot {
   position: absolute;
   display: flex;
@@ -613,7 +604,6 @@
 .elo-slot:hover { background-color: rgba(15, 107, 94, 0.22); }
 .elo-slot:hover::after { background-color: #0f6b5e; }
 
-/* Prévisualisation magnétique au glisser-déposer */
 .elo-snap-preview {
   position: absolute;
   z-index: 18;
@@ -627,7 +617,6 @@
 
 .elo-snap-preview[hidden] { display: none; }
 
-/* Cavaliers / Jumpers rigides bien visibles */
 .elo-jumper {
   position: absolute;
   pointer-events: auto;
@@ -684,7 +673,6 @@
   margin: 2px 0;
 }
 
-/* VRAIS COMPOSANTS ÉLECTRONIQUES ENFICHABLES (TRÈS VISIBLES, RENDU 3D SVG) */
 .elo-plugin {
   position: absolute;
   pointer-events: auto;
@@ -702,7 +690,6 @@
   z-index: 10;
 }
 
-/* Dipôles réalistes (Résistance, C1, C2) sans boîte blanche fade — vrai relief 3D */
 .elo-plugin--real {
   background: transparent;
   border: none;
@@ -730,7 +717,6 @@
   overflow: visible;
 }
 
-/* Étiquette contraste fort posée proprement sur/sous le composant */
 .real-comp-tag {
   position: absolute;
   left: 50%;
@@ -791,7 +777,6 @@
 .elo-plugin:hover .elo-plugin__remove { opacity: 1; pointer-events: auto; }
 .elo-plugin__remove:hover { background-color: var(--color-danger); }
 
-/* Inverseur triple enfichable (2×2 pas, levier chromé fidèle conservé et très lisible) */
 .elo-plugin--switch {
   width: 78px;
   height: 80px;
@@ -878,7 +863,6 @@
   color: #ffffff;
 }
 
-/* Bandeau bas de la platine : sobre "PLATINE" (poignée de déplacement) */
 .ln-nameplate {
   position: relative;
   height: 48px;
@@ -896,7 +880,6 @@
   cursor: grabbing;
 }
 
-/* Couche des composants et jumpers posés librement en dehors de la platine */
 .bench-free-layer {
   position: absolute;
   inset: 0;
@@ -937,7 +920,6 @@
 .elo-plugin--free:hover .elo-plugin__rotate { opacity: 1; }
 .elo-plugin__rotate:hover { background-color: #0d9488; }
 
-/* Douilles 4mm cliquables aux bornes des composants posés hors platine */
 .free-pin-jack {
   position: absolute;
   width: 16px;
@@ -977,20 +959,17 @@
 .free-pin-jack--neg { border-color: #0284c7; }
 .free-pin-jack--com { border-color: #d97706; }
 
-/* Positionnement des 2 bornes sur les dipôles libres (H et V) */
 .elo-plugin--dipole-h .free-pin-jack--a { left: 2px; top: 50%; }
 .elo-plugin--dipole-h .free-pin-jack--b { left: calc(100% - 2px); top: 50%; }
 .elo-plugin--dipole-v .free-pin-jack--a { left: 50%; top: 2px; }
 .elo-plugin--dipole-v .free-pin-jack--b { left: 50%; top: calc(100% - 2px); }
 
-/* Positionnement des 3 bornes sur l'inverseur libre */
 .elo-plugin--switch .free-pin-jack--sw1 { left: -12px; top: 10px; }
 .elo-plugin--switch .free-pin-jack--sw2 { left: -12px; bottom: -6px; transform: translate(-50%, 0); }
 .elo-plugin--switch .free-pin-jack--sw2:hover,
 .elo-plugin--switch .free-pin-jack--sw2.is-selected-socket { transform: translate(-50%, 0) scale(1.22); }
 .elo-plugin--switch .free-pin-jack--swcom { right: -20px; top: 10px; }
 
-/* Jumper / cavalier posé librement sur le plan de travail (glissable vers la platine) */
 .free-jumper {
   position: absolute;
   pointer-events: auto;
@@ -1076,7 +1055,6 @@
   padding-top: 3px;
 }
 
-/* APPAREILS DÉPLAÇABLES SUR LA PAILLASSE (ALIM DC & OSCILLOSCOPE) */
 .hw-device {
   position: absolute;
   top: 0;
@@ -1190,7 +1168,6 @@
 .jack-label { font-size: 0.62rem; font-weight: 600; color: #44403c; white-space: nowrap; }
 .jack-label--dark { color: #cbd5e1; }
 
-/* Oscilloscope DSO-200 */
 .osc-chassis {
   width: 626px;
   max-width: calc(100% - 20px);
@@ -1433,7 +1410,6 @@
 .knob-steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; width: 100%; }
 .knob-steps--6 { grid-template-columns: repeat(3, 1fr); }
 
-/* Alimentation DC-300 unifiée (partagée avec Labos 04 & 05) */
 .psu-power-btn {
   padding: 0.12rem 0.42rem;
   border-radius: 99px;
@@ -1478,7 +1454,6 @@
 .psu-chip:hover { border-color: var(--color-ink); }
 .psu-chip.is-selected { background-color: var(--color-ink); border-color: var(--color-ink); color: #ffffff; }
 
-/* Oscilloscope amélioré : 4 lectures + AUTO + Couplage DC/GND + Zin 10MΩ/1MΩ */
 .osc-readout-bay--4 {
   grid-template-columns: repeat(4, 1fr);
 }
@@ -1514,14 +1489,12 @@
   margin-right: 2px;
 }
 
-/* Surbrillance composant sélectionné (R / Ctrl+R) */
 .elo-plugin.is-selected-comp {
   outline: 2px dashed var(--color-accent);
   outline-offset: 4px;
   border-radius: 8px;
 }
 
-/* Diagramme schématique IEC en direct sous la platine */
 .live-schematic-card {
   position: absolute;
   top: 598px;
@@ -1581,7 +1554,6 @@
   animation: schFlow 0.85s linear infinite;
 }
 
-/* Fantôme flottant lors du drag */
 .drag-ghost {
   position: fixed;
   z-index: 120;

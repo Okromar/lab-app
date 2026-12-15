@@ -13,9 +13,9 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="./shared/css/base.css?v=clean2" />
-    <link rel="stylesheet" href="./shared/css/shell.css?v=clean2" />
-    <link rel="stylesheet" href="./shared/css/instruments.css?v=clean2" />
+    <link rel="stylesheet" href="./shared/css/base.css?v=clean3" />
+    <link rel="stylesheet" href="./shared/css/shell.css?v=clean3" />
+    <link rel="stylesheet" href="./shared/css/instruments.css?v=clean3" />
   </head>
   <body>
     <div class="app-shell">
@@ -64,7 +64,6 @@
             <p class="section-header__meta mono">3 labos, 9 manipulations</p>
           </div>
 
-          <!-- LABO 1 : AUTOMATISME, LOGIQUE & PNEUMATIQUE (BANCS EREA) -->
           <div class="track-group" id="track-erea">
             <div class="track-head">
               <div class="track-head__left">
@@ -122,7 +121,6 @@
             </div>
           </div>
 
-          <!-- LABO 2 : ÉLECTRICITÉ DC & MESURES (PLATINE 120 POINTS) -->
           <div class="track-group" id="track-dc">
             <div class="track-head">
               <div class="track-head__left">
@@ -180,7 +178,6 @@
             </div>
           </div>
 
-          <!-- LABO 3 : CONNECTIQUE INDUSTRIELLE (PLATINE DIN & GOULOTTES) -->
           <div class="track-group" id="track-indus">
             <div class="track-head">
               <div class="track-head__left">
@@ -263,8 +260,8 @@
     </div>
 
     <script type="module">
-      import { initTopbar } from "./shared/js/nav.js?v=admin4";
-      import { initAdminMode } from "./shared/js/admin-mode.js?v=admin4";
+      import { initTopbar } from "./shared/js/nav.js?v=admin5";
+      import { initAdminMode } from "./shared/js/admin-mode.js?v=admin5";
 
       initTopbar({ currentPage: "home" });
       initAdminMode({ labId: "home", labTitle: "Accueil et Catalogue" });

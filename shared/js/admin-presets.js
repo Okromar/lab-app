@@ -1,8 +1,3 @@
-/**
- * shared/js/admin-presets.js — Catalogue complet et détaillé des schémas de test validés
- * pour le Mode Admin (Labo 1 EREA : TP 01–03 et Labo 3 Indus : TP 07–09).
- */
-
 import { EREA_CATALOG } from "../assets/erea/connectors.js";
 import { INDUS_CATALOG } from "../assets/indus/connectors.js";
 
@@ -22,9 +17,6 @@ function indusComp(key, id, x, y, extra = {}) {
   return { ...item.create(id, 1), x, y, ...extra };
 }
 
-/* =========================================================================
- * LABO 1 : EREA (Labos 01, 02, 03)
- * ========================================================================= */
 export const EREA_ADMIN_PRESETS = {
   elec: [
     {
@@ -54,10 +46,10 @@ export const EREA_ADMIN_PRESETS = {
           { a: "S0.12", b: "S1.13", col: "#d92626" },
           { a: "S1.14", b: "KA1.A1", col: "#d92626" },
           { a: "KA1.A2", b: "PSU1.-1", col: "#2563eb" },
-          // Auto-maintien 11-14
+
           { a: "S0.12", b: "KA1.11", col: "#f59e0b" },
           { a: "KA1.14", b: "KA1.A1", col: "#f59e0b" },
-          // Voyant H1 via 21-24
+
           { a: "PSU1.+2", b: "KA1.21", col: "#d92626" },
           { a: "KA1.24", b: "H1.X1", col: "#16a34a" },
           { a: "H1.X2", b: "PSU1.-2", col: "#2563eb" },
@@ -92,15 +84,15 @@ export const EREA_ADMIN_PRESETS = {
           { a: "PSU1.+1", b: "S0.11", col: "#d92626" },
           { a: "S0.12", b: "S1.13", col: "#d92626" },
           { a: "S0.12", b: "S2.13", col: "#d92626" },
-          // Commande KD verrouillée par KA2.11-12
+
           { a: "S1.14", b: "KA2.11", col: "#f59e0b" },
           { a: "KA2.12", b: "KA1.A1", col: "#f59e0b" },
           { a: "KA1.A2", b: "PSU1.-1", col: "#2563eb" },
-          // Commande KG verrouillée par KA1.11-12
+
           { a: "S2.14", b: "KA1.11", col: "#16a34a" },
           { a: "KA1.12", b: "KA2.A1", col: "#16a34a" },
           { a: "KA2.A2", b: "PSU1.-1", col: "#2563eb" },
-          // Pont en H moteur M1
+
           { a: "PSU1.+2", b: "KA1.21", col: "#d92626" },
           { a: "KA1.24", b: "M1.M+", col: "#d92626" },
           { a: "PSU1.-2", b: "KA1.31", col: "#2563eb" },
@@ -217,15 +209,15 @@ export const EREA_ADMIN_PRESETS = {
           ereaComp("cyl_d", "A", 300, 210),
         ],
         wires: [
-          // Air 6 bar
+
           { a: "AIR1.p1", b: "V1.p1", col: "#0284c7" },
           { a: "V1.p4", b: "A.p+", col: "#0284c7" },
           { a: "V1.p2", b: "A.p-", col: "#0284c7" },
-          // Commande Y1 (sortie)
+
           { a: "PSU1.+1", b: "S1.13", col: "#d92626" },
           { a: "S1.14", b: "V1.Y1a", col: "#d92626" },
           { a: "V1.Y1b", b: "PSU1.-1", col: "#2563eb" },
-          // Retour auto Y2 via capteur a1 + témoin H1
+
           { a: "PSU1.+2", b: "a1.C", col: "#d92626" },
           { a: "a1.NO", b: "V1.Y2a", col: "#f59e0b" },
           { a: "V1.Y2b", b: "PSU1.-2", col: "#2563eb" },
@@ -260,10 +252,10 @@ export const EREA_ADMIN_PRESETS = {
           ereaComp("cyl_s", "A", 480, 240),
         ],
         wires: [
-          // Air
+
           { a: "AIR1.p1", b: "YV1.pP", col: "#0284c7" },
           { a: "YV1.pA", b: "A.p+", col: "#0284c7" },
-          // Chaîne commande + auto-maintien KA1
+
           { a: "PSU1.+1", b: "AU1.11", col: "#d92626" },
           { a: "AU1.12", b: "S0.11", col: "#d92626" },
           { a: "S0.12", b: "S1.13", col: "#d92626" },
@@ -271,7 +263,7 @@ export const EREA_ADMIN_PRESETS = {
           { a: "KA1.A2", b: "PSU1.-1", col: "#2563eb" },
           { a: "S0.12", b: "KA1.11", col: "#f59e0b" },
           { a: "KA1.14", b: "KA1.A1", col: "#f59e0b" },
-          // Pilotage EV 3/2 + voyant H1
+
           { a: "PSU1.+2", b: "KA1.21", col: "#d92626" },
           { a: "KA1.24", b: "YV1.Ya", col: "#16a34a" },
           { a: "YV1.Yb", b: "PSU1.-2", col: "#2563eb" },
@@ -283,9 +275,6 @@ export const EREA_ADMIN_PRESETS = {
   ],
 };
 
-/* =========================================================================
- * LABO 3 : CONNECTIQUE INDUSTRIELLE (Labos 07, 08, 09)
- * ========================================================================= */
 export const INDUS_ADMIN_PRESETS = {
   tp1: [
     {
@@ -313,27 +302,27 @@ export const INDUS_ADMIN_PRESETS = {
         ],
         borniers: {},
         wires: [
-          // Alimentation Phase & Neutre : X21 -> Q0 -> Q1
+
           { a: "X21.1", b: "Q0.1", color: "#d92626" },
           { a: "X21.4", b: "Q0.3", color: "#2563eb" },
           { a: "Q0.2", b: "Q1.1", color: "#d92626" },
           { a: "Q0.4", b: "Q1.3", color: "#2563eb" },
-          // Départ commande vers Poste 2 via X22:1
+
           { a: "Q1.2", b: "X22.1", color: "#d92626" },
           { a: "P2_X22.1", b: "S0.11", color: "#d92626" },
           { a: "S0.12", b: "S1.13", color: "#d92626" },
-          // Retour S1 vers KM1.A1 via X22:2
+
           { a: "S1.14", b: "P2_X22.2", color: "#f59e0b" },
           { a: "X22.2", b: "KM1.A1", color: "#f59e0b" },
-          // Auto-maintien KM1 (13-14) via X22:3
+
           { a: "S0.12", b: "P2_X22.3", color: "#d92626" },
           { a: "X22.3", b: "KM1.13", color: "#d92626" },
           { a: "KM1.14", b: "KM1.A1", color: "#f59e0b" },
-          // Voyant H1 via KM1 (33-34) & X22:4
+
           { a: "Q1.2", b: "KM1.33", color: "#d92626" },
           { a: "KM1.34", b: "X22.4", color: "#16a34a" },
           { a: "P2_X22.4", b: "H1.X1", color: "#16a34a" },
-          // Neutres
+
           { a: "KM1.A2", b: "Q1.4", color: "#2563eb" },
           { a: "H1.X2", b: "P2_X22.5", color: "#2563eb" },
           { a: "X22.5", b: "Q1.4", color: "#2563eb" },
@@ -377,14 +366,14 @@ export const INDUS_ADMIN_PRESETS = {
           { a: "S0.12", b: "P2_X22.3", color: "#d92626" },
           { a: "X22.3", b: "KM1.13", color: "#d92626" },
           { a: "KM1.14", b: "KM1.A1", color: "#f59e0b" },
-          // Bobine KT1 en parallèle de KM1
+
           { a: "KM1.A1", b: "KT1.A1", color: "#f59e0b" },
           { a: "KT1.A2", b: "KM1.A2", color: "#2563eb" },
-          // H1 commandé par contact temporisé NO 67-68
+
           { a: "Q1.2", b: "KT1.67", color: "#d92626" },
           { a: "KT1.68", b: "X22.4", color: "#16a34a" },
           { a: "P2_X22.4", b: "H1.X1", color: "#16a34a" },
-          // Neutres
+
           { a: "KM1.A2", b: "Q1.4", color: "#2563eb" },
           { a: "H1.X2", b: "P2_X22.5", color: "#2563eb" },
           { a: "X22.5", b: "Q1.4", color: "#2563eb" },
@@ -448,37 +437,37 @@ export const INDUS_ADMIN_PRESETS = {
           { a: "X21.4", b: "Q0.3", color: "#2563eb" },
           { a: "Q0.2", b: "Q1.1", color: "#d92626" },
           { a: "Q0.4", b: "Q1.3", color: "#2563eb" },
-          // Sécurité thermique 95-96 -> S0
+
           { a: "Q1.2", b: "F1.95", color: "#d92626" },
           { a: "F1.96", b: "X22.1", color: "#d92626" },
           { a: "P2_X22.1", b: "S0.11", color: "#d92626" },
           { a: "S0.12", b: "S1.13", color: "#d92626" },
           { a: "S0.12", b: "S2.13", color: "#d92626" },
-          // Commun après S0 vers X22:3 (auto-maintiens KM1/KM2)
+
           { a: "S0.12", b: "P2_X22.3", color: "#d92626" },
-          // Sens 1 (KM1) verrouillé par KM2.21-22
+
           { a: "S1.14", b: "P2_X22.2", color: "#f59e0b" },
           { a: "X22.2", b: "KM2.21", color: "#f59e0b" },
           { a: "KM2.22", b: "KM1.A1", color: "#f59e0b" },
           { a: "X22.3", b: "KM1.13", color: "#d92626" },
           { a: "KM1.14", b: "KM2.21", color: "#f59e0b" },
-          // Sens 2 (KM2) verrouillé par KM1.21-22
+
           { a: "S2.14", b: "P2_X22.4", color: "#16a34a" },
           { a: "X22.4", b: "KM1.21", color: "#16a34a" },
           { a: "KM1.22", b: "KM2.A1", color: "#16a34a" },
           { a: "X22.3", b: "KM2.13", color: "#d92626" },
           { a: "KM2.14", b: "KM1.21", color: "#16a34a" },
-          // Voyant marche H1 (KM1.33-34 ou KM2.33-34)
+
           { a: "Q1.2", b: "KM1.33", color: "#d92626" },
           { a: "Q1.2", b: "KM2.33", color: "#d92626" },
           { a: "KM1.34", b: "X22.5", color: "#16a34a" },
           { a: "KM2.34", b: "X22.5", color: "#16a34a" },
           { a: "P2_X22.5", b: "H1.X1", color: "#16a34a" },
-          // Voyant défaut H2 via F1.97-98
+
           { a: "Q1.2", b: "F1.97", color: "#d92626" },
           { a: "F1.98", b: "X22.6", color: "#ea580c" },
           { a: "P2_X22.6", b: "H2.X1", color: "#ea580c" },
-          // Neutres
+
           { a: "KM1.A2", b: "Q1.4", color: "#2563eb" },
           { a: "KM2.A2", b: "Q1.4", color: "#2563eb" },
           { a: "H1.X2", b: "P2_X22.7", color: "#2563eb" },
@@ -525,7 +514,7 @@ export const INDUS_ADMIN_PRESETS = {
           { a: "S0.12", b: "S1.13", color: "#d92626" },
           { a: "S0.12", b: "S2.13", color: "#d92626" },
           { a: "S0.12", b: "P2_X22.3", color: "#d92626" },
-          // Sans verrouillage 21-22
+
           { a: "S1.14", b: "P2_X22.2", color: "#f59e0b" },
           { a: "X22.2", b: "KM1.A1", color: "#f59e0b" },
           { a: "X22.3", b: "KM1.13", color: "#d92626" },
@@ -579,29 +568,29 @@ export const INDUS_ADMIN_PRESETS = {
           { a: "F1.96", b: "X22.1", color: "#d92626" },
           { a: "P2_X22.1", b: "S0.11", color: "#d92626" },
           { a: "S0.12", b: "S1.13", color: "#d92626" },
-          // KM1 (Ligne) + auto-maintien + KT1 en parallèle
+
           { a: "S1.14", b: "P2_X22.2", color: "#f59e0b" },
           { a: "X22.2", b: "KM1.A1", color: "#f59e0b" },
           { a: "S0.12", b: "P2_X22.3", color: "#d92626" },
           { a: "X22.3", b: "KM1.13", color: "#d92626" },
           { a: "KM1.14", b: "KM1.A1", color: "#f59e0b" },
           { a: "KM1.A1", b: "KT1.A1", color: "#f59e0b" },
-          // KM2 (Étoile Y) : KT1.55-56 (NF) -> KM3.21-22 -> KM2.A1
+
           { a: "KM1.A1", b: "KT1.55", color: "#f59e0b" },
           { a: "KT1.56", b: "KM3.21", color: "#16a34a" },
           { a: "KM3.22", b: "KM2.A1", color: "#16a34a" },
-          // KM3 (Triangle Δ) : KT1.67-68 (NO) -> KM2.21-22 -> KM3.A1
+
           { a: "KM1.A1", b: "KT1.67", color: "#f59e0b" },
           { a: "KT1.68", b: "KM2.21", color: "#ea580c" },
           { a: "KM2.22", b: "KM3.A1", color: "#ea580c" },
-          // Voyants H1 (Marche) & H2 (Défaut F1)
+
           { a: "Q1.2", b: "KM1.33", color: "#d92626" },
           { a: "KM1.34", b: "X22.4", color: "#16a34a" },
           { a: "P2_X22.4", b: "H1.X1", color: "#16a34a" },
           { a: "Q1.2", b: "F1.97", color: "#d92626" },
           { a: "F1.98", b: "X22.5", color: "#ea580c" },
           { a: "P2_X22.5", b: "H2.X1", color: "#ea580c" },
-          // Neutres
+
           { a: "KM1.A2", b: "Q1.4", color: "#2563eb" },
           { a: "KM2.A2", b: "Q1.4", color: "#2563eb" },
           { a: "KM3.A2", b: "Q1.4", color: "#2563eb" },

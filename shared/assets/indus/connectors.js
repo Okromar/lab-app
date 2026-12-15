@@ -1,11 +1,5 @@
-/**
- * shared/assets/indus/connectors.js — Goulottes, catalogue, bornes vis,
- * borniers X21/X22/X23 et routeur orthogonal pour Labos 07, 08 et 09.
- */
-
 export const C = (id, type, terms, o = {}) => ({ id, type, terms, rot: 0, ...o });
 
-/* Géométrie fixe de la platine industrielle et des goulottes à peignes (viewBox 1180 x 740) */
 export const DUCTS = Object.freeze({
   panelX: 342,
   panelY: 42,
@@ -23,9 +17,8 @@ export const DUCTS = Object.freeze({
   boxChannelX: 254,
 });
 
-
 export const INDUS_CATALOG = [
-  // Protections & Borniers (Rail DIN)
+
   {
     key: "diff",
     cat: "prot",
@@ -78,7 +71,6 @@ export const INDUS_CATALOG = [
     create: (id) => C(id, "thermal", ["95", "96", "97", "98"], { tripped: false }),
   },
 
-  // Commande & Signalisation (Boîtier Poste 2)
   {
     key: "btn_no",
     cat: "cmd",
@@ -128,7 +120,6 @@ export const INDUS_CATALOG = [
     create: (id) => C(id, "lamp", ["X1", "X2"], { coils: [["X1", "X2"]], color: "#ea580c", on: false }),
   },
 ];
-
 
 export function geo(c) {
   switch (c.type) {
@@ -264,7 +255,6 @@ export function rotatePoint(tx, ty, cx, cy, rot) {
   return [tx, ty];
 }
 
-
 function chooseHorizontalDuct(pt, dir) {
   const { topY, midY, botY } = DUCTS;
   if (pt[1] > 520) return botY;
@@ -279,7 +269,7 @@ function simplifyPts(pts) {
       out.push([Math.round(p[0]), Math.round(p[1])]);
     }
   }
-  // Supprimer les points colinéaires redondants
+
   const res = [];
   for (let i = 0; i < out.length; i += 1) {
     if (i > 0 && i < out.length - 1) {
@@ -301,7 +291,6 @@ export function computeDuctRoute(pA, pB, dirA, dirB, wireIdx) {
   const inBoxA = pA[0] < boxX + boxW + 10;
   const inBoxB = pB[0] < boxX + boxW + 10;
 
-  // Cas 1 : Deux bornes à l'intérieur du Boîtier Poste 2 (routage orthogonal propre dans le boîtier)
   if (inBoxA && inBoxB) {
     const midY = pA[1] > 320 || pB[1] > 320 ? 344 + lane : Math.round((pA[1] + pB[1]) / 2 + lane);
     if (Math.abs(pA[1] - pB[1]) < 8) {
@@ -318,7 +307,6 @@ export function computeDuctRoute(pA, pB, dirA, dirB, wireIdx) {
     return simplifyPts([pA, [chX, pA[1]], [chX, pB[1]], pB]).slice(1, -1);
   }
 
-  // Cas 2 : Platine industrielle -> Routage orthogonal strict par les goulottes à peignes
   const dYA = chooseHorizontalDuct(pA, dirA) + lane;
   const dYB = chooseHorizontalDuct(pB, dirB) + lane;
 
@@ -334,11 +322,10 @@ export function computeDuctRoute(pA, pB, dirA, dirB, wireIdx) {
     return simplifyPts(full).slice(1, -1);
   }
 
-  // Même goulotte horizontale
   if (Math.abs(dYA - dYB) < 12) {
     full.push([pA[0], dYA], [pB[0], dYA], pB);
   } else {
-    // Choisir la goulotte verticale la plus courte (gauche ou droite)
+
     const distLeft = Math.abs(pA[0] - leftX) + Math.abs(pB[0] - leftX);
     const distRight = Math.abs(pA[0] - rightX) + Math.abs(pB[0] - rightX);
     const vx = (distLeft <= distRight ? leftX : rightX) + lane;
@@ -346,7 +333,6 @@ export function computeDuctRoute(pA, pB, dirA, dirB, wireIdx) {
   }
   return simplifyPts(full).slice(1, -1);
 }
-
 
 function terminalTitle(c, t) {
   if (c.type === "tb_x21") {

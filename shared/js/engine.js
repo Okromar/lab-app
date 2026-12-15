@@ -1,8 +1,6 @@
-// Bus d'événements et boucle de simulation temps réel.
-
 export class EventBus {
   constructor() {
-    /** @type {Map<string, Set<Function>>} */
+
     this.listeners = new Map();
   }
 
@@ -33,9 +31,7 @@ export class EventBus {
 }
 
 export class SimulationEngine {
-  /**
-   * @param {{ id?: string, initialState?: Record<string, any> }} [config]
-   */
+
   constructor(config = {}) {
     this.id = config.id || "unnamed-engine";
     this.bus = new EventBus();
@@ -48,11 +44,6 @@ export class SimulationEngine {
     this._lastTimestamp = 0;
   }
 
-  /**
-   * Enregistre une configuration de manipulation (ex: "1", "2", "3").
-   * @param {string} manipId
-   * @param {{ label?: string, setup?: Function, step?: Function, reset?: Function }} manipConfig
-   */
   registerManip(manipId, manipConfig = {}) {
     this.manips.set(String(manipId), {
       id: String(manipId),
@@ -64,10 +55,6 @@ export class SimulationEngine {
     return this;
   }
 
-  /**
-   * Sélectionne une manipulation enregistrée.
-   * @param {string} manipId
-   */
   selectManip(manipId) {
     const key = String(manipId);
     const manip = this.manips.get(key) || null;
@@ -88,18 +75,11 @@ export class SimulationEngine {
     return this.manips.get(this.activeManipId) || null;
   }
 
-  /**
-   * Met à jour l'état partagé du moteur et notifie les abonnés.
-   * @param {Record<string, any>} patch
-   */
   setState(patch) {
     Object.assign(this.state, patch);
     this.bus.emit("state:change", { ...this.state });
   }
 
-  /**
-   * Démarre la boucle d'animation (prête pour les futures simulations temps réel).
-   */
   start() {
     if (this._running) return;
     this._running = true;
@@ -135,10 +115,6 @@ export class SimulationEngine {
     this.bus.emit("engine:reset", { id: this.id, manipId: this.activeManipId });
   }
 
-  /**
-   * Exécute un pas de simulation (délégué à la manip active si définie).
-   * @param {number} dt Delta temps en secondes
-   */
   step(dt) {
     const active = this.getActiveManip();
     if (active && typeof active.step === "function") {

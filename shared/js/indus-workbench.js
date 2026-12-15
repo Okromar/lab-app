@@ -1,5 +1,3 @@
-// Moteur de simulation et câblage en goulottes pour les platines industrielles (Labos 07, 08 et 09).
-
 const NS = "http://www.w3.org/2000/svg";
 
 import {
@@ -17,7 +15,6 @@ import {
   buildDrawers as defaultBuildDrawers,
 } from "../assets/indus/images.js";
 
-// Synthétiseur Web Audio léger (clics mécaniques, claquements de contacteur, bip Ω)
 let _audioCtx = null;
 function playIndusSound(kind) {
   try {
@@ -72,7 +69,7 @@ function playIndusSound(kind) {
       osc.start(now);
       osc.stop(now + 0.12);
     } else {
-      // btn micro-switch click
+
       osc.type = "square";
       osc.frequency.setValueAtTime(920, now);
       osc.frequency.exponentialRampToValueAtTime(280, now + 0.022);
@@ -82,7 +79,7 @@ function playIndusSound(kind) {
       osc.stop(now + 0.03);
     }
   } catch {
-    // Audio non disponible
+
   }
 }
 import {
@@ -93,15 +90,14 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js?v=admin4";
-import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin4";
+import { initAdminMode } from "./admin-mode.js?v=admin5";
+import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin5";
 
 export { DUCTS, INDUS_CATALOG };
 
-// 1. MOTEUR ÉLECTRIQUE INDUSTRIEL + CONTINUITÉ Ω + TEMPO + MOTEUR
 class IndusEngine {
   constructor(labKind = "tp1") {
-    this.labKind = labKind; // "tp1" | "tp2" | "tp3"
+    this.labKind = labKind;
     this.comps = [];
     this.wires = [];
     this.power = false;
@@ -115,7 +111,6 @@ class IndusEngine {
     this.wires = wires;
   }
 
-  /** Construit l'union-find des connexions actuellement fermées (hors bobines) */
   buildConductivityUF(includeSupply = false) {
     const par = new Map();
     const find = (x) => {
@@ -136,13 +131,10 @@ class IndusEngine {
       if (ra !== rb) par.set(ra, rb);
     };
 
-    // Liaisons filaires câblées par l'étudiant
     for (const w of this.wires) {
       union(w.a, w.b);
     }
 
-    // Liaison interne par gaine verte entre bornier X22 (platine) et P2_X22 (boîtier Poste 2)
-    // Respecte l'état des sectionneurs à couteau orange (Wago 2002-1671)
     const x22 = this.comps.find((c) => c.id === "X22");
     const p2 = this.comps.find((c) => c.id === "P2_X22");
     if (x22 && p2) {
@@ -153,7 +145,6 @@ class IndusEngine {
       }
     }
 
-    // Peignes de pontage Wago TOPJOB S posés sur les borniers (X21, X23, X22, P2_X22)
     for (const c of this.comps) {
       if (c.bridges && (c.type.startsWith("tb_") || c.type === "p2_x22")) {
         for (const [k, active] of Object.entries(c.bridges)) {
@@ -165,7 +156,6 @@ class IndusEngine {
       }
     }
 
-    // Alimentation sur bornier X21 (1 = Phase L, 4 = Neutre N, 5 = Terre PE)
     if (includeSupply && this.power && !this.tripped) {
       const x21 = this.comps.find((c) => c.id === "X21");
       if (x21) {
@@ -174,7 +164,6 @@ class IndusEngine {
       }
     }
 
-    // Contacts internes des composants
     for (const c of this.comps) {
       const T = (t) => `${c.id}.${t}`;
       if (c.type === "diff" || c.type === "mcb") {
@@ -209,7 +198,6 @@ class IndusEngine {
     return find;
   }
 
-  /** Mesure de continuité / résistance entre deux bornes (hors tension) */
   measureContinuity(termA, termB) {
     if (!termA || !termB) return { status: "WAIT", label: "Cliquer 2 bornes" };
     if (termA === termB) return { status: "BIP", label: "0.0 Ω — BIP" };
@@ -219,7 +207,6 @@ class IndusEngine {
       return { status: "BIP", label: "0.2 Ω — BIP CONTINUITÉ" };
     }
 
-    // Construire graphe avec impédances des bobines / voyants pour détection de charge
     const adj = new Map();
     const addEdge = (u, v, r) => {
       if (!adj.has(u)) adj.set(u, []);
@@ -239,7 +226,6 @@ class IndusEngine {
       }
     }
 
-    // Dijkstra court-chemin entre les nets de termA et termB
     const start = find(termA);
     const goal = find(termB);
     const dist = new Map([[start, 0]]);
@@ -269,7 +255,6 @@ class IndusEngine {
     const pw = this.power && !this.tripped;
     const find = this.buildConductivityUF(true);
 
-    // 1) Détection court-circuit franc L ↔ N
     if (pw && find("L") === find("N")) {
       this.tripped = true;
       this.power = false;
@@ -282,7 +267,6 @@ class IndusEngine {
     const isHi = (x) => pw && find(x) === find("L");
     const isLo = (x) => pw && find(x) === find("N");
 
-    // 2) Mise à jour bobines, voyants, temporisations & réarmement auto thermique
     for (const c of this.comps) {
       if (c.type === "thermal") {
         if (c.tripped && c.resetMode === "A") {
@@ -321,7 +305,6 @@ class IndusEngine {
       }
     }
 
-    // 3) Comportement moteur asynchrone + modèle de courant d'appel (In = 7.2 A)
     const km1 = this.comps.find((c) => c.id === "KM1");
     const km2 = this.comps.find((c) => c.id === "KM2");
     const km3 = this.comps.find((c) => c.id === "KM3");
@@ -333,8 +316,8 @@ class IndusEngine {
       const thermalTrip = !!(f1 && f1.tripped);
 
       if (this.labKind === "tp2") {
-        const ccw = !!(km1 && km1.on) && !thermalTrip; // S1 = antihoraire
-        const cw = !!(km2 && km2.on) && !thermalTrip;  // S2 = horaire
+        const ccw = !!(km1 && km1.on) && !thermalTrip;
+        const cw = !!(km2 && km2.on) && !thermalTrip;
         if (thermalTrip) {
           motor.mode = "DÉFAUT F1";
           motor.dir = 0;
@@ -387,7 +370,6 @@ class IndusEngine {
         }
       }
 
-      // Calcul réaliste du courant d'appel et du courant nominal (In = 7.2 A)
       if (motor.mode !== prevMode) {
         motor._lastMode = motor.mode;
         motor._modeElapsed = 0;
@@ -402,19 +384,18 @@ class IndusEngine {
       if (motor.dir === 0) {
         motor.currentA = 0;
       } else if (motor.mode === "ÉTOILE (Y)") {
-        // Démarrage Étoile : courant d'appel divisé par 3 (~14.0 A -> 3.8 A)
+
         motor.currentA = 3.8 + 10.2 * Math.exp(-t / 0.85);
       } else if (motor.mode === "TRIANGLE (Δ)") {
-        // Passage Triangle après lancement Y : légère pointe de transition (~12.4 A -> In = 7.2 A)
+
         motor.currentA = 7.2 + 5.2 * Math.exp(-t / 0.45);
       } else {
-        // Démarrage direct (TP 2) : pointe d'appel ~42 A (5.8 × In) -> In = 7.2 A
+
         motor.currentA = 7.2 + 34.8 * Math.exp(-t / 0.75);
       }
       motor.peakA = Math.max(motor.peakA || 0, motor.currentA);
     }
 
-    // 4) État sous tension de chaque fil et de chaque tranche de bornier (L/N/PE)
     for (const w of this.wires) {
       w.live = isHi(w.a) ? 1 : isLo(w.a) ? 2 : 0;
     }
@@ -435,7 +416,6 @@ class IndusEngine {
   }
 }
 
-// 5. INITIALISATION DU BANC INDUSTRIEL (LAB 07 / LAB 08 / LAB 09)
 export function initIndusWorkbench({
   labKind = "tp1",
   allowedKeys = [],
@@ -454,7 +434,7 @@ export function initIndusWorkbench({
   const $ = (id) => document.getElementById(id);
 
   const sv = $("sv");
-  // Injecter les dégradés 3D partagés (INDUS_SVG_DEFS) dans le <defs> du SVG principal
+
   if (sv) {
     let defsEl = sv.querySelector("defs");
     if (!defsEl) {
@@ -476,12 +456,12 @@ export function initIndusWorkbench({
   const bl = $("bl");
   const cl = $("cl");
   const wl = $("wl");
-  const hl = $("hl"); // couche poignées d'angles des câbles
+  const hl = $("hl");
   const gh = $("gh");
 
   const catalog = assets?.connectors?.catalog || INDUS_CATALOG.filter((item) => allowedKeys.includes(item.key));
 
-  let wireCol = "#d92626"; // 1 mm² Rouge AC par défaut
+  let wireCol = "#d92626";
   let selectedWireIdx = -1;
   let snap90 = true;
   let meterMode = false;
@@ -489,14 +469,14 @@ export function initIndusWorkbench({
   let probeB = null;
   let lastMeterStatus = "";
   let heldPlunger = null;
-  let draggingDial = null; // { comp, startX, startY, startDelay }
+  let draggingDial = null;
 
   let dragTerm = null;
   let pendingTerm = null;
   let heldBtn = null;
   let movingComp = null;
-  let draggingHandle = null; // { wireIdx, ptIdx }
-  let rightBendPending = null; // { wireIdx, wasSelected, startClientX, startClientY, startSvg }
+  let draggingHandle = null;
+  let rightBendPending = null;
   let suppressNextContextMenu = false;
   let palDragging = null;
   let tmpWire = null;
@@ -559,7 +539,7 @@ export function initIndusWorkbench({
         return p.matrixTransform(ctm.inverse());
       }
     } catch (_) {
-      // fallback
+
     }
     const rect = sv.getBoundingClientRect();
     const scale = Math.min(rect.width / 1180, rect.height / 740) || 1;
@@ -612,7 +592,7 @@ export function initIndusWorkbench({
       rw.setAttribute("transform", `rotate(${c.rot || 0} ${c.G.w / 2} ${c.G.h / 2})`);
     }
     syncTermPositions(c);
-    // Recalculer les fils auto-goulotte liés à ce composant
+
     eng.wires.forEach((w, i) => {
       if (!w.custom && (w.a.startsWith(`${c.id}.`) || w.b.startsWith(`${c.id}.`))) {
         if (pos[w.a] && pos[w.b]) {
@@ -775,7 +755,7 @@ export function initIndusWorkbench({
 
   function wireSvgPath(pts) {
     if (pts.length < 2) return "";
-    // Coins légèrement arrondis (r = 5) pour un rendu propre de fil industriel 1 mm²
+
     if (pts.length === 2) {
       return `M ${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)} L ${pts[1][0].toFixed(1)},${pts[1][1].toFixed(1)}`;
     }
@@ -829,7 +809,7 @@ export function initIndusWorkbench({
     }
 
     let html = "";
-    // Poignées milieu (+) pour ajouter un angle n'importe où sur un segment
+
     for (let i = 0; i < allPts.length - 1; i += 1) {
       const mx = (allPts[i][0] + allPts[i + 1][0]) / 2;
       const my = (allPts[i][1] + allPts[i + 1][1]) / 2;
@@ -837,7 +817,7 @@ export function initIndusWorkbench({
         html += `<circle class="wire-handle-mid" data-seg="${i}" cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="4.8"><title>Glisser pour ajouter un angle</title></circle>`;
       }
     }
-    // Poignées d'angle déplaçables (sommets intermédiaires)
+
     (w.pts || []).forEach((pt, idx) => {
       html += `<circle class="wire-handle-pt" data-pt="${idx}" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="6.2"><title>Glisser pour modifier l'angle — 2×clic pour retirer l'angle</title></circle>`;
     });
@@ -902,11 +882,10 @@ export function initIndusWorkbench({
     drawWires();
   }
 
-  // 6. SCHÉMA DE COMMANDE IEC 60617 + BORNIERS + RÉFÉRENCES CROISÉES (POTENCES)
   let lastFolioSig = "";
 
   function extractControlBranches() {
-    // Union-Find sur fils + protections fermées (Q0/Q1) + liaison X22 <-> P2_X22
+
     const par = new Map();
     const find = (x) => {
       if (!par.has(x)) par.set(x, x);
@@ -943,7 +922,6 @@ export function initIndusWorkbench({
     const netL = find("X21.1");
     const netN = find("X21.4");
 
-    // Associe chaque net au repère de bornier X22 correspondant
     const netX22Tag = new Map();
     for (let i = 1; i <= 10; i += 1) {
       const isWired = eng.wires.some((w) => w.a === `X22.${i}` || w.b === `X22.${i}` || w.a === `P2_X22.${i}` || w.b === `P2_X22.${i}`);
@@ -953,7 +931,6 @@ export function initIndusWorkbench({
       }
     }
 
-    // Arêtes de contacts de commande (boutons, AU, contacts KM, contacts KT, contacts F1)
     const edges = [];
     const addContact = (u, v, compId, kind, t1, t2) => {
       const nu = find(u);
@@ -1022,7 +999,7 @@ export function initIndusWorkbench({
     return { branches, netX22Tag };
   }
 
-  let rightFolioTab = "cmd"; // "cmd" | "pwr"
+  let rightFolioTab = "cmd";
 
   function renderPowerFolio(folio) {
     const W = 468;
@@ -1045,7 +1022,7 @@ export function initIndusWorkbench({
     const curA = Number(motor?.currentA || 0);
     const peakA = Number(motor?.peakA || 0);
 
-    const pCols = ["#b91c1c", "#1b1a17", "#7c2d12"]; // L1, L2, L3
+    const pCols = ["#b91c1c", "#1b1a17", "#7c2d12"];
     const offCol = "#94a3b8";
     const onCol = "#0f6b5e";
 
@@ -1061,7 +1038,6 @@ export function initIndusWorkbench({
       <text x="10" y="13.5" fill="#0f6b5e" font-size="9" font-weight="700" font-family="monospace">SCHÉMA DE PUISSANCE TRIPHASÉ 400 V — ${labKind === "tp2" ? "2 SENS (KM1/KM2)" : "ÉTOILE-TRIANGLE (Y → Δ)"}</text>
     `;
 
-    // Jeu de barres L1 / L2 / L3 / PE en haut
     const busY = [36, 46, 56, 66];
     const busLbl = ["L1", "L2", "L3", "PE"];
     const busCol = [pw ? "#b91c1c" : "#94a3b8", pw ? "#1b1a17" : "#94a3b8", pw ? "#7c2d12" : "#94a3b8", "#16a34a"];
@@ -1091,12 +1067,11 @@ export function initIndusWorkbench({
     };
 
     if (labKind === "tp2") {
-      // TP 2 : Q1 -> KM1 (direct L1-L2-L3) // KM2 (inversé L1↔L3) -> F1 -> M3~
+
       const x1 = [110, 146, 182];
       const x2 = [258, 294, 330];
       const mActive = (km1On || km2On) && !f1Trip;
 
-      // Descente depuis L1/L2/L3 vers Q1
       x1.forEach((px, i) => {
         svg += `<circle cx="${px}" cy="${busY[i]}" r="2.6" fill="${busCol[i]}"/>`;
         svg += `<line x1="${px}" y1="${busY[i]}" x2="${px}" y2="86" stroke="${pw ? pCols[i] : offCol}" stroke-width="1.8"/>`;
@@ -1104,7 +1079,6 @@ export function initIndusWorkbench({
       });
       svg += draw3PoleContact(x1, 86, q1On, "Q1", pw && q1On);
 
-      // Dérivation vers KM2 (inversant L1 et L3 au bas de KM2)
       x1.forEach((px, i) => {
         const ty = 114 + i * 7;
         svg += `<circle cx="${px}" cy="${ty}" r="2.3" fill="${pw && q1On ? pCols[i] : offCol}"/>`;
@@ -1114,7 +1088,6 @@ export function initIndusWorkbench({
       svg += draw3PoleContact(x1, 146, km1On, "KM1", km1On);
       svg += draw3PoleContact(x2, 146, km2On, "KM2", km2On);
 
-      // Sorties KM1 et KM2 vers F1 (inversion de phases L1/L3 sur KM2)
       const mapKm2 = [2, 1, 0];
       x1.forEach((px, i) => {
         const col1 = km1On ? onCol : offCol;
@@ -1126,7 +1099,6 @@ export function initIndusWorkbench({
         svg += `<circle cx="${dstX}" cy="${jy}" r="2.3" fill="${km2On ? "#d97706" : offCol}"/>`;
       });
 
-      // F1 + liaison vers M3~
       svg += drawThermal3(x1, 216, f1Trip);
       x1.forEach((px, i) => {
         const col = mActive ? (km2On ? "#d97706" : onCol) : offCol;
@@ -1134,7 +1106,6 @@ export function initIndusWorkbench({
         svg += `<text x="${px - 4}" y="264" text-anchor="end" fill="#64748b" font-size="7" font-family="monospace">${["U1", "V1", "W1"][i]}</text>`;
       });
 
-      // Symbole Moteur M3~ + PE + Cartouche courant
       const mCol = f1Trip ? "#dc2626" : mActive ? (km2On ? "#d97706" : onCol) : "#475569";
       svg += `
         <path d="M 380,66 V 298 H 176" fill="none" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 3"/>
@@ -1143,7 +1114,7 @@ export function initIndusWorkbench({
         <text x="146" y="308" text-anchor="middle" fill="${mCol}" font-size="8.5" font-family="monospace" font-weight="700">3~</text>
       `;
     } else {
-      // TP 3 : Q1 -> KM1 (Ligne) -> F1 -> M3~ (U1/V1/W1 haut, W2/U2/V2 bas) -> KM3 (Δ) & KM2 (Y ponté)
+
       const xL = [92, 128, 164];
       const xD = [234, 270, 306];
       const xY = [358, 390, 422];
@@ -1159,7 +1130,6 @@ export function initIndusWorkbench({
       svg += draw3PoleContact(xL, 82, q1On, "Q1", pw && q1On);
       svg += draw3PoleContact(xL, 128, km1On, "KM1", km1On);
 
-      // F1 sous KM1 -> M3~ U1/V1/W1
       xL.forEach((px, i) => {
         svg += `<line x1="${px}" y1="146" x2="${px}" y2="170" stroke="${km1On ? onCol : offCol}" stroke-width="${km1On ? 2 : 1.5}"/>`;
         svg += `<line x1="${px}" y1="188" x2="${px}" y2="220" stroke="${km1On && !f1Trip ? onCol : offCol}" stroke-width="${km1On && !f1Trip ? 2.1 : 1.5}"/>`;
@@ -1167,7 +1137,6 @@ export function initIndusWorkbench({
       });
       svg += drawThermal3(xL, 170, f1Trip);
 
-      // Dérivation L1/L2/L3 vers KM3 (Triangle Δ)
       xL.forEach((px, i) => {
         const ty = 104 + i * 6;
         svg += `<circle cx="${px}" cy="${ty}" r="2.2" fill="${pw && q1On ? pCols[i] : offCol}"/>`;
@@ -1175,7 +1144,6 @@ export function initIndusWorkbench({
       });
       svg += draw3PoleContact(xD, 128, km3On, "KM3(Δ)", km3On);
 
-      // Pont supérieur étoile sur KM2 (point neutre W2-U2-V2)
       const yCol = runY ? "#0284c7" : offCol;
       svg += `<line x1="${xY[0]}" y1="118" x2="${xY[2]}" y2="118" stroke="${yCol}" stroke-width="2.4"/>`;
       xY.forEach((px) => {
@@ -1183,7 +1151,6 @@ export function initIndusWorkbench({
       });
       svg += draw3PoleContact(xY, 128, km2On, "KM2(Y)", km2On);
 
-      // Sorties statoriques basses W2 / U2 / V2 reliées vers KM3 (Δ) et KM2 (Y)
       xL.forEach((px, i) => {
         const by = 278 + i * 9;
         const cBot = runY ? "#0284c7" : runD ? "#d97706" : offCol;
@@ -1202,7 +1169,6 @@ export function initIndusWorkbench({
       `;
     }
 
-    // Encart synthèse courant d'appel en bas à droite du folio puissance
     svg += `
       <rect x="242" y="306" width="212" height="38" rx="6" fill="#181715" stroke="#334155" stroke-width="1.1"/>
       <text x="252" y="321" fill="#94a3b8" font-size="7.5" font-family="monospace" font-weight="700">M3~ : ${motor?.mode || "ARRÊT"}</text>
@@ -1266,7 +1232,6 @@ export function initIndusWorkbench({
       return;
     }
 
-    // Construire la table des références croisées (potences) : compId -> { no: [], nf: [] }
     const xrefs = new Map();
     let colNum = 1;
     const renderedCols = [];
@@ -1289,7 +1254,6 @@ export function initIndusWorkbench({
       });
     });
 
-    // Dessiner chaque colonne du schéma développé
     let curX = 76;
     const branchStartX = new Map();
 
@@ -1299,7 +1263,6 @@ export function initIndusWorkbench({
       const isCoilOn = pw && !!branch.comp.on;
       const lineCol = isCoilOn ? "#0f6b5e" : "#1b1a17";
 
-      // En-tête de colonne & séparateur vertical de folio
       svg += `
         <line x1="${x + colW / 2}" y1="22" x2="${x + colW / 2}" y2="${H - 4}" stroke="#ece7dc" stroke-width="0.9"/>
         <rect x="${x - 11}" y="24" width="22" height="12" rx="3" fill="#f3f0e8" stroke="#dcd7cb" stroke-width="0.8"/>
@@ -1335,7 +1298,6 @@ export function initIndusWorkbench({
                   <text x="${x + 6}" y="${y + 9.5}" text-anchor="start" fill="#0f6b5e" font-size="6.8" font-family="monospace" font-weight="700">${st.x22}</text>`;
         }
 
-        // Actionneur mécanique IEC 60617 selon le type de composant
         let actuatorSvg = "";
         if (srcComp?.type === "au") {
           actuatorSvg = `<line x1="${x - 16}" y1="${ny + 9}" x2="${x - 5}" y2="${ny + 9}" stroke="#475569" stroke-width="1.1" stroke-dasharray="2,1.5"/>
@@ -1344,11 +1306,11 @@ export function initIndusWorkbench({
           actuatorSvg = `<line x1="${x - 15}" y1="${ny + 9}" x2="${x - 5}" y2="${ny + 9}" stroke="#475569" stroke-width="1.1" stroke-dasharray="2,1.5"/>
                          <path d="M${x - 18},${ny + 5} H${x - 15} V${ny + 13} H${x - 18}" fill="none" stroke="#334155" stroke-width="1.4"/>`;
         } else if (isTempo) {
-          // Parachute temporisation travail (ON-DELAY) IEC 60617
+
           actuatorSvg = `<line x1="${x - 13}" y1="${ny + 9}" x2="${x - 5}" y2="${ny + 9}" stroke="#b45309" stroke-width="1.1"/>
                          <path d="M${x - 13},${ny + 4} A5.5,5.5 0 0,0 ${x - 13},${ny + 14}" fill="none" stroke="#b45309" stroke-width="1.5"/>`;
         } else if (isThermal) {
-          // Bilame thermique IEC 60617
+
           actuatorSvg = `<path d="M${x - 16},${ny + 6} h4 v6 h4 v-3 h3" fill="none" stroke="#b45309" stroke-width="1.25"/>`;
         }
 
@@ -1391,7 +1353,7 @@ export function initIndusWorkbench({
             <line x1="${x}" y1="${coilTopY + 25}" x2="${x}" y2="${botY}" stroke="#1d4ed8" stroke-width="1.7"/>
             <circle cx="${x}" cy="${botY}" r="2.7" fill="#1d4ed8"/>
           `;
-          // Potence (référence croisée structurée, 1 contact par ligne sous NO / NF)
+
           const ref = xrefs.get(branch.comp.id);
           if (ref && (ref.no.length || ref.nf.length)) {
             const py = botY + 14;
@@ -1422,7 +1384,6 @@ export function initIndusWorkbench({
 
     folio.innerHTML = svg;
 
-    // Texte des références croisées & bornes X22 utilisées
     if (xrefBox) {
       const lines = [];
       for (const [cid, rec] of xrefs.entries()) {
@@ -1455,7 +1416,6 @@ export function initIndusWorkbench({
     }
   }
 
-  // 7. PALETTE & POSE DES COMPOSANTS
   let activeCat = "all";
   let autoCount = 0;
 
@@ -1467,7 +1427,7 @@ export function initIndusWorkbench({
     let x;
     let y;
     if (comp.type === "btn" || comp.type === "au" || comp.type === "lamp") {
-      // Pose naturelle dans le Boîtier Poste 2
+
       const idx = eng.comps.filter((k) => k.type === "btn" || k.type === "au" || k.type === "lamp").length;
       x = 56 + (idx % 2) * 118;
       y = 92 + Math.floor(idx / 2) * 76;
@@ -1475,7 +1435,7 @@ export function initIndusWorkbench({
       x = 420 + (autoCount % 4) * 125;
       y = 117;
     } else {
-      // Pose naturelle sur Rail DIN 2 (contacteurs, tempo, relais thermique)
+
       const din2 = eng.comps.filter((k) => k.type === "contactor" || k.type === "timer" || k.type === "thermal").length;
       x = 412 + (din2 % 4) * 155;
       y = 327;
@@ -1536,7 +1496,6 @@ export function initIndusWorkbench({
     palDragging = { item, comp, G, startX: e.clientX, startY: e.clientY, moved: false };
   });
 
-  // 8. INTERACTIONS : CÂBLAGE GOULOTTE, MODIFICATION D'ANGLES, TESTEUR Ω
   function termAtPoint(clientX, clientY) {
     const els = document.elementsFromPoint(clientX, clientY);
     for (const el of els) {
@@ -1585,7 +1544,6 @@ export function initIndusWorkbench({
       return;
     }
 
-    // Clic droit : créer / ajuster des angles propres sur un câble (ou déplacer une poignée)
     if (e.button === 2) {
       const hPt = e.target.closest(".wire-handle-pt");
       if (hPt && selectedWireIdx >= 0) {
@@ -1645,7 +1603,6 @@ export function initIndusWorkbench({
     pointerDownPos = { x: e.clientX, y: e.clientY };
     hasMovedComp = false;
 
-    // 1) Poignée d'angle existante sur le câble sélectionné (glisser = déplacer l'angle, ne coupe pas le fil)
     const hPt = e.target.closest(".wire-handle-pt");
     if (hPt && selectedWireIdx >= 0) {
       if (isLockedByPower()) return;
@@ -1654,7 +1611,6 @@ export function initIndusWorkbench({
       return;
     }
 
-    // 2) Poignée milieu (+) : insère un angle et lance son déplacement
     const hMid = e.target.closest(".wire-handle-mid");
     if (hMid && selectedWireIdx >= 0) {
       if (isLockedByPower()) return;
@@ -1672,7 +1628,6 @@ export function initIndusWorkbench({
       return;
     }
 
-    // 3) Boutons et organes d'action internes (T test diff, manette, plongeur LC1D, molette LADT0, STOP/RESET/Ir/H-A LRD08, poussoirs XB5)
     const stackEls = document.elementsFromPoint(e.clientX, e.clientY);
     const actBtn = stackEls.map((el) => el.closest && el.closest(".comp-action-btn")).find(Boolean);
     if (actBtn) {
@@ -1793,7 +1748,6 @@ export function initIndusWorkbench({
       return;
     }
 
-    // 4) Borne vis (Testeur Ω ou Câblage)
     const tg = termAtPoint(e.clientX, e.clientY);
     if (tg) {
       e.stopPropagation();
@@ -1824,7 +1778,6 @@ export function initIndusWorkbench({
       drawWires();
     }
 
-    // 4b) Sous tension, les boutons et disjoncteurs restent prioritaires sur les fils
     if (eng.power) {
       const compUnder = stackEls.map((el) => el.closest && el.closest(".c")).find(Boolean);
       if (compUnder) {
@@ -1846,7 +1799,6 @@ export function initIndusWorkbench({
       }
     }
 
-    // 5) Clic gauche sur un fil : supprime la liaison
     const wg = e.target.closest(".indus-wire-group");
     if (wg) {
       e.stopPropagation();
@@ -1857,7 +1809,6 @@ export function initIndusWorkbench({
       return;
     }
 
-    // 6) Clic sur un composant
     const compEl = e.target.closest(".c");
     if (compEl) {
       selectedWireIdx = -1;
@@ -1893,7 +1844,6 @@ export function initIndusWorkbench({
       return;
     }
 
-    // 7) Clic dans le vide -> désélectionne & pan
     selectedWireIdx = -1;
     selectedCompId = null;
     document.querySelectorAll(".c").forEach((el) => el.classList.remove("is-selected"));
@@ -1903,7 +1853,6 @@ export function initIndusWorkbench({
     panStart = { x: sp.x - panX, y: sp.y - panY };
   });
 
-  // Double-clic sur une poignée d'angle -> retire ce coude — Double-clic sur composant -> renommer
   sv.addEventListener("dblclick", (e) => {
     const hPt = e.target.closest(".wire-handle-pt");
     if (hPt && selectedWireIdx >= 0 && !isLockedByPower()) {
@@ -1917,7 +1866,6 @@ export function initIndusWorkbench({
       return;
     }
 
-    // Double-clic sur composant -> renommer repère
     const compEl = e.target.closest(".c");
     if (compEl && !isLockedByPower()) {
       const c = eng.comps.find((k) => k.id === compEl.dataset.id);
@@ -2033,7 +1981,7 @@ export function initIndusWorkbench({
       const { wireIdx, wasSelected, startSvg, shiftKey } = rightBendPending;
       rightBendPending = null;
       const w = eng.wires[wireIdx];
-      // Simple clic droit sans glisser : si le câble n'a aucun angle ou était déjà sélectionné, insérer un angle ici
+
       if (w && (wasSelected || !w.pts || w.pts.length === 0)) {
         insertBendAt(wireIdx, startSvg, shiftKey);
         drawWires();
@@ -2072,7 +2020,7 @@ export function initIndusWorkbench({
           const p = svgPt(e);
           let x = Math.round((p.x - G.w / 2) / 4) * 4;
           let y = Math.round((p.y - G.h / 2) / 4) * 4;
-          // Aimantation douce sur les rails DIN 1 & 2 pour les équipements modulaires
+
           if ((comp.type === "diff" || comp.type === "mcb") && Math.abs(y + G.h / 2 - 178) < 48) y = 117;
           if ((comp.type === "contactor" || comp.type === "timer" || comp.type === "thermal") && Math.abs(y + G.h / 2 - 390) < 55) y = 327;
           eng.comps.push(comp);
@@ -2121,7 +2069,6 @@ export function initIndusWorkbench({
     }
   });
 
-  // Clic droit sur composant -> supprimer composant (les fils sont gérés en clic droit pour les angles)
   sv.addEventListener("contextmenu", (e) => {
     e.preventDefault();
     if (suppressNextContextMenu) return;
@@ -2133,7 +2080,6 @@ export function initIndusWorkbench({
     }
   });
 
-  // Raccourcis clavier : R / Ctrl+R rotation, Suppr fil sélectionné, Échap
   window.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA") return;
@@ -2159,7 +2105,6 @@ export function initIndusWorkbench({
     if (e.code === "Space") spacePressed = false;
   });
 
-  // Modal renommage
   let editingComp = null;
   $("rename-cancel")?.addEventListener("click", () => {
     $("rename-modal").hidden = true;
@@ -2188,7 +2133,6 @@ export function initIndusWorkbench({
     editingComp = null;
   });
 
-  // 9. CONTRÔLES BARRE SUPÉRIEURE, BARRE D'ANGLES CÂBLE & TESTEUR Ω
   document.querySelectorAll(".swatch").forEach((sw) => {
     sw.addEventListener("click", () => {
       document.querySelectorAll(".swatch").forEach((s) => s.classList.remove("active"));
@@ -2382,7 +2326,6 @@ export function initIndusWorkbench({
   $("z-out")?.addEventListener("click", () => zoomAt(zoom / 1.18, 590, 370));
   $("z-fit")?.addEventListener("click", () => { zoom = 1; panX = 0; panY = 0; updateViewportTransform(); });
 
-  // 10. CHARGEMENT DE LA PLATINE VIDE (SANS AUCUN CÂBLE) + BOUCLE 60 FPS
   function loadInitialEmptyBoard() {
     bl.innerHTML = drawStaticPanelBackdrop(showMotor);
     cl.innerHTML = "";
@@ -2392,7 +2335,6 @@ export function initIndusWorkbench({
     termDir = {};
     eng.load([], []);
 
-    // Borniers et équipements fixes montés en bas de platine
     const fixedItems = [
       { comp: C("X21", "tb_x21", ["1", "2", "3", "4", "5"], { fixed: true }), x: 424, y: 566 },
       { comp: C("X23", "tb_x23", ["1", "2", "3", "4", "5", "6"], { fixed: true }), x: 626, y: 566 },
@@ -2408,7 +2350,6 @@ export function initIndusWorkbench({
       placeComp(comp, x, y);
     });
 
-    // Composants modulaires posés sur la platine vide (non câblés, déplaçables/rotatifs)
     initialComps.forEach(({ key, id, x, y }) => {
       const def = INDUS_CATALOG.find((k) => k.key === key);
       if (!def) return;
@@ -2485,7 +2426,6 @@ export function initIndusWorkbench({
       }
     }
 
-    // Auto-capture historique (Ctrl+Z / Ctrl+Y) & sauvegarde locale dès qu'aucun glisser n'est en cours
     if (!movingComp && !draggingHandle && !rightBendPending && !draggingDial && !history.isApplying()) {
       const snapStr = JSON.stringify(captureSnapshot());
       if (snapStr !== lastPersistedSig) {
@@ -2496,7 +2436,6 @@ export function initIndusWorkbench({
     }
   }
 
-  // 11. HISTORIQUE Ctrl+Z/Y, SAUVEGARDE JSON/LOCALSTORAGE, EXPORT & CONSIGNES
   const labId = labKind === "tp1" ? "lab07" : labKind === "tp2" ? "lab08" : "lab09";
   const labBadge = labKind === "tp1" ? "LAB 07 — TP 1" : labKind === "tp2" ? "LAB 08 — TP 2" : "LAB 09 — TP 3";
   const storage = createAutoStorage(`laboapp_indus_${labKind}`);
@@ -2623,7 +2562,6 @@ export function initIndusWorkbench({
   });
   history.bindShortcuts(() => eng.power);
 
-  // Injecter les outils discrets dans la barre supérieure et l'en-tête du folio droit
   function mountPresentationToolbar() {
     const topRight = document.querySelector(".erea-topbar__right");
     const clrWiresBtn = $("clr-wires");
@@ -2659,7 +2597,6 @@ export function initIndusWorkbench({
       });
     }
 
-    // Onglets Commande / Puissance 3~ (Labo 08 & 09) + Export SVG / PDF dans le folio droit
     const folioSectionHdr = document.querySelector("#right-panel .erea-section--grow .erea-section__hdr");
     if (folioSectionHdr) {
       const rightControls = document.createElement("div");
@@ -2725,7 +2662,6 @@ export function initIndusWorkbench({
     }
   }
 
-  // Réinitialiser aussi la sauvegarde locale au clic sur Réinit.
   $("clr-all")?.addEventListener("click", () => {
     storage.clear();
     const s = captureSnapshot();
@@ -2823,4 +2759,3 @@ export function initIndusWorkbench({
 
   requestAnimationFrame(mainLoop);
 }
-

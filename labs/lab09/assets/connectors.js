@@ -1,8 +1,3 @@
-/**
- * labs/lab09/assets/connectors.js — Bornes à vis, borniers X21/X22/X23,
- * goulottes à peignes et montage initial (Labo 09 · Connectique industrielle TP 3 (Démarrage Étoile-Triangle)).
- */
-
 import { createIndusConnectors } from "../../../shared/assets/indus/connectors.js";
 
 export const LAB_CONNECTOR_KEYS = [

@@ -1,9 +1,3 @@
-/**
- * labs/lab03/assets/images.js — Ressources graphiques vectorielles (Labo 03 : Électropneumatique (Commande 24 V DC + Air 6 bar))
- * Les icônes SVG autonomes sont stockées dans ./images/*.svg et les rendus dynamiques
- * sont reliés au moteur SVG partagé.
- */
-
 import { createEreaImages } from "../../../shared/assets/erea/images.js";
 
 export const LAB_IMAGE_KEYS = [

@@ -1,8 +1,3 @@
-/**
- * shared/assets/erea/images.js — Illustrations vectorielles SVG (banc réel EREA
- * & symboles normalisés IEC 60617 / ISO 1219) pour Labos 01, 02 et 03.
- */
-
 export const EREA_SVG_DEFS = `
   <defs>
     <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
@@ -463,7 +458,6 @@ export function buildDrawers(eng) {
 
   return { DR, DR_IEC };
 }
-
 
 export function createEreaImages({ allowedKeys = [], basePath = "./assets/images" } = {}) {
   const files = Object.fromEntries(allowedKeys.map((k) => [k, `${basePath}/${k}.svg`]));

@@ -1,5 +1,3 @@
-// Point d'entrée de l'atelier libre.
-
 import { initTopbar } from "../shared/js/nav.js";
 import { createEngine } from "../shared/js/engine.js";
 import { formatMeasurement } from "../shared/js/instruments.js";
@@ -39,7 +37,6 @@ function initFreeForAll() {
     });
   }
 
-  // Point d'extension pour les futurs instruments & composants
   void formatMeasurement;
   void ffaImages;
   void ffaConnectors;

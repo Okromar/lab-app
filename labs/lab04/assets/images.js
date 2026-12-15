@@ -1,8 +1,3 @@
-/**
- * labs/lab04/assets/images.js — Ressources graphiques vectorielles (Labo 04 · Pile & Ligne)
- * Icônes SVG autonomes dans ./images/*.svg + constructeurs SVG interactifs.
- */
-
 export {
   fmtNum,
   DMM_UNITS,

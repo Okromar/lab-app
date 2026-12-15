@@ -1,5 +1,3 @@
-/* shared/css/dc-workbench.css — Socle visuel partagé pour les labos DC — Platine 120 points, cavaliers, composants 3D SVG, Pile 9V, Boîte à décades, — Ligne NiCr & Lampe, Alimentation DC-300 et Multimètres numériques (V/A/Ω) */
-
 .lab-dc-body {
   overflow-x: hidden;
   background-color: var(--color-bg);
@@ -11,7 +9,6 @@
   flex-direction: column;
 }
 
-/* Barre supérieure épurée */
 .bench-topbar {
   position: sticky;
   top: 0;
@@ -54,7 +51,6 @@
 .bench-status__dot { display: none; }
 .bench-status.is-fault .bench-status__dot { background-color: var(--color-danger); }
 
-/* Studio plein écran : Palette latérale + Plan de travail */
 .studio-layout {
   flex: 1 1 auto;
   display: grid;
@@ -177,7 +173,6 @@
 }
 .sidebar-tips strong { color: var(--color-text); font-weight: 600; }
 
-/* PLAN DE TRAVAIL VIRTUEL & CORDONS BANANE SVG */
 .virtual-bench {
   position: relative;
   flex: 1 1 auto;
@@ -297,7 +292,6 @@
   color: var(--color-danger);
 }
 
-/* PLATINE 120 POINTS */
 .ln-panel {
   position: absolute;
   top: 14px;
@@ -488,7 +482,6 @@
 .ln-spec { font-family: var(--font-sans); font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; color: #3f434a; padding-top: 3px; }
 .ln-code { font-size: 0.64rem; font-weight: 700; color: #24272c; padding-top: 3px; }
 
-/* COMPOSANTS ENFICHABLES & HORS PLATINE (RÉSISTANCES 3D, INTERRUPTEUR, JUMPERS) */
 .bench-free-layer { position: absolute; inset: 0; z-index: 28; pointer-events: none; }
 
 .elo-plugin {
@@ -558,7 +551,6 @@
 .elo-plugin__remove:hover { background-color: var(--color-danger); }
 .elo-plugin__rotate:hover { background-color: #0d9488; }
 
-/* Interrupteur unipolaire sur rail (SPST : 2 pas = 80px sur platine, ou libre avec 2 douilles) */
 .elo-plugin--spst {
   flex-direction: column;
   justify-content: space-between;
@@ -592,7 +584,6 @@
 }
 .spst-badge.is-closed { background-color: #0f6b5e; border-color: #0f6b5e; color: #ffffff; }
 
-/* Douilles 4mm cliquables aux bornes des composants libres hors platine */
 .free-pin-jack {
   position: absolute;
   width: 16px;
@@ -660,7 +651,6 @@
 .free-jumper:hover .free-jumper__remove { opacity: 1; }
 .free-jumper__remove:hover { background-color: var(--color-danger); }
 
-/* APPAREILS DÉPLAÇABLES SUR LA PAILLASSE */
 .hw-device {
   position: absolute;
   top: 0;
@@ -713,7 +703,6 @@
 .jack--amber { border-color: #d97706; }
 .jack-label { font-size: 0.6rem; font-weight: 600; color: #44403c; white-space: nowrap; }
 
-/* Alimentation DC-300 avec ON/OFF */
 .hw-psu { width: 244px; }
 .psu-power-btn {
   padding: 0.1rem 0.42rem;
@@ -760,7 +749,6 @@
 .hw-num-wrap { display: inline-flex; align-items: center; gap: 3px; font-size: 0.72rem; color: var(--color-text-secondary); }
 .hw-num { width: 48px; padding: 0.16rem 0.28rem; border: 1px solid #c9c3b6; border-radius: 5px; background-color: #ffffff; font-size: 0.72rem; font-weight: 600; text-align: right; color: var(--color-text); }
 
-/* Multimètre numérique dessiné (coque caoutchouc + cadran rotatif + choix d'unités) */
 .hw-dmm,
 .hw-dmm-drawn {
   width: 186px;
@@ -844,14 +832,12 @@
   background-color: rgba(24, 24, 27, 0.1);
 }
 
-/* Surbrillance d'un composant sélectionné (pour pivoter avec R / Ctrl+R) */
 .elo-plugin.is-selected-comp {
   outline: 2px dashed var(--color-accent);
   outline-offset: 4px;
   border-radius: 8px;
 }
 
-/* Diagramme schématique IEC en direct sous la platine */
 .live-schematic-card {
   position: absolute;
   top: 598px;
@@ -911,12 +897,10 @@
   animation: schFlow 0.85s linear infinite;
 }
 
-/* Pile 9 V */
 .hw-battery { width: 204px; }
 .battery-visual { display: flex; justify-content: center; }
 .battery-svg { width: 162px; height: 84px; }
 
-/* Boîte à décades */
 .hw-decade { width: 244px; }
 .decade-warn { font-size: 0.56rem; font-weight: 700; padding: 0.1rem 0.4rem; border-radius: 99px; background-color: #fee2e2; color: #b91c1c; border: 1px solid #fca5a5; }
 .decade-warn[hidden] { display: none; }
@@ -958,7 +942,6 @@
 }
 .dec-btn:hover { background-color: var(--color-ink); border-color: var(--color-ink); color: #ffffff; }
 
-/* Platine Ligne de distribution (NiCr + Lampe) */
 .hw-lineboard { width: 392px; }
 .lineboard-deck {
   display: flex;
@@ -986,7 +969,6 @@
 .lamp-svg { width: 66px; height: 82px; overflow: visible; }
 .lamp-caption { font-size: 0.58rem; font-weight: 700; color: #44403c; white-space: nowrap; }
 
-/* Fantôme flottant lors du drag */
 .drag-ghost {
   position: fixed;
   z-index: 120;

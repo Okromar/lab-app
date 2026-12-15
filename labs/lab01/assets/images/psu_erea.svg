@@ -12,7 +12,6 @@
     </filter>
   </defs>
 
-
         <rect x="2" y="2" width="160" height="266" rx="4" fill="#e3eaf2" stroke="#222222" stroke-width="1.6" filter="url(#dropShadow)"/>
         <rect x="26" y="14" width="54" height="18" fill="#68c766" stroke="#222222" stroke-width="1.2"/>
         <line x1="44" y1="14" x2="44" y2="32" stroke="#222222" stroke-width="1.2"/>
@@ -26,5 +25,5 @@
         <rect x="26" y="240" width="54" height="18" fill="#68c766" stroke="#222222" stroke-width="1.2"/>
         <line x1="44" y1="240" x2="44" y2="258" stroke="#222222" stroke-width="1.2"/>
         <line x1="62" y1="240" x2="62" y2="258" stroke="#222222" stroke-width="1.2"/>
-      
+
 </svg>

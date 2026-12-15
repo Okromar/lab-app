@@ -1,5 +1,3 @@
-// Labo 04 : résistance interne d'une pile 9 V et ligne de distribution NiCr.
-
 import {
   DMM_UNITS,
   formatDmmReading,
@@ -15,7 +13,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin4";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin5";
 
 const COLS = 12;
 const ROWS = 10;
@@ -27,17 +25,16 @@ const RED2_Y = 56;
 const GRID_Y0 = 96;
 const BLUE_Y = 500;
 
-// Constantes physiques réelles du Labo 04
-const BATTERY_EMF = 9.0;          // V (pile alcaline 6LR61)
-const BATTERY_R_INT = 1.80;       // Ω (résistance interne réaliste)
-const NICR_RHO = 1.10e-6;         // Ω·m (résistivité du nichrome)
-const NICR_LEN_ONE = 0.50;        // m (50 cm par conducteur)
-const NICR_SECTION = 0.5675e-6;   // m² (0,5675 mm²)
-const NICR_WIRE_R = (NICR_RHO * NICR_LEN_ONE) / NICR_SECTION; // 0,969163 Ω par fil → 1,9383 Ω total
-const LAMP_U_NOM = 6.0;           // V
-const LAMP_R_COLD = 3.0;          // Ω
-const LAMP_R_HOT = 20.0;          // Ω
-const DMM_SHUNT_R = 0.01;         // Ω (ampèremètre quasi-idéal)
+const BATTERY_EMF = 9.0;
+const BATTERY_R_INT = 1.80;
+const NICR_RHO = 1.10e-6;
+const NICR_LEN_ONE = 0.50;
+const NICR_SECTION = 0.5675e-6;
+const NICR_WIRE_R = (NICR_RHO * NICR_LEN_ONE) / NICR_SECTION;
+const LAMP_U_NOM = 6.0;
+const LAMP_R_COLD = 3.0;
+const LAMP_R_HOT = 20.0;
+const DMM_SHUNT_R = 0.01;
 
 function colX(c) { return X0 + c * DX; }
 function rowY(r) { return GRID_Y0 + r * DY; }
@@ -45,7 +42,6 @@ function nodeId(r, c) { return `n-${r}-${c}`; }
 function tileNum(r, c) { return r * COLS + c + 1; }
 function edgeKey(a, b) { return a < b ? `${a}|${b}` : `${b}|${a}`; }
 
-// Index géométrique de tous les points & bornes
 const BOARD_SOCKET_POS = new Map();
 const BOARD_SOCKETS = [];
 
@@ -125,11 +121,10 @@ for (let r = 0; r < ROWS - 1; r += 1) {
   }
 }
 
-// État global
 const state = {
   us: 3.0,
   psuOn: true,
-  decadeDigits: { 1000: 0, 100: 1, 10: 0, 1: 0 }, // 100 Ω par défaut
+  decadeDigits: { 1000: 0, 100: 1, 10: 0, 1: 0 },
   switchClosed: false,
 
   boardPos: { x: 16, y: 14 },
@@ -141,7 +136,6 @@ const state = {
   selectedPlugin: null,
   activeDrag: null,
 
-  // Interrupteur sur rail : 2 pas sur la platine ou libre sur le plan de travail
   plugins: {
     switch: { placed: false, onBoard: true, r1: 2, c1: 3, r2: 2, c2: 5, orientation: "h", x: 640, y: 110, label: "Interrupteur" },
   },
@@ -161,7 +155,6 @@ const state = {
   pendingSocket: null,
   nextWireId: 1,
 
-  // Grandeurs calculées
   shortCircuit: false,
   batteryVoltage: BATTERY_EMF,
   batteryCurrentA: 0,
@@ -182,7 +175,6 @@ const state = {
 
 let cableManager = null;
 
-// Utilitaires
 function fmt(val, dec = 2) {
   if (typeof val !== "number" || Number.isNaN(val) || !Number.isFinite(val)) return "—";
   return val.toFixed(dec).replace(".", ",");
@@ -214,7 +206,6 @@ function formatSocketName(id) {
   return formatLabSocketName(id, BOARD_SOCKET_POS);
 }
 
-// Solveur électrique DC MNA exact (Pile 9V réelle + Alim DC + NiCr + Lampe + 3 DMM)
 function buildNetMap() {
   const parent = new Map();
   ALL_SOCKETS.forEach((s) => parent.set(s, s));
@@ -425,7 +416,6 @@ function evaluateCircuit() {
 
   state.lampR = lampR;
 
-  // Pile 9 V : tension aux bornes & courant débité
   if (state.devices.battery.placed && sol) {
     const ip = sol.idxOf("bat-pos");
     const ineg = sol.idxOf("bat-neg");
@@ -437,14 +427,12 @@ function evaluateCircuit() {
     state.batteryCurrentA = 0;
   }
 
-  // Courant alimentation DC
   if (sol && sol.psuCurrentIdx >= 0 && Number.isFinite(sol.V[sol.psuCurrentIdx])) {
     state.psuCurrentA = Math.abs(sol.V[sol.psuCurrentIdx]);
   } else {
     state.psuCurrentA = 0;
   }
 
-  // Ligne NiCr & Lampe : U, I, P
   if (state.devices.lineboard.placed && sol) {
     const i1 = sol.idxOf("line-in-pos");
     const o1 = sol.idxOf("line-out-pos");
@@ -469,7 +457,6 @@ function evaluateCircuit() {
     state.lampPower = 0;
   }
 
-  // Boîte à décades
   if (state.devices.decade.placed && sol) {
     const ia = sol.idxOf("dec-a");
     const ib = sol.idxOf("dec-b");
@@ -479,7 +466,6 @@ function evaluateCircuit() {
     state.decadeCurrentA = 0;
   }
 
-  // Lectures des 3 multimètres avec choix d'unité
   ["dmm1", "dmm2", "dmm3"].forEach((id) => {
     const dmm = state.devices[id];
     if (!dmm.placed) return;
@@ -518,7 +504,6 @@ function evaluateCircuit() {
   });
 }
 
-// Construction de la platine 120 points & rendu cavaliers / interrupteur
 function buildStaticPatchPanel() {
   const slotsLayer = document.getElementById("elo-slots-layer");
   const nodesLayer = document.getElementById("elo-nodes-layer");
@@ -768,7 +753,6 @@ function rotatePlugin(kind) {
   syncAllUI();
 }
 
-// Magnétisme (Snap) sur la platine & dépôt libre hors platine
 function getSurfaceCoords(clientX, clientY) {
   const surf = document.getElementById("elo-grid-surface");
   if (!surf) return null;
@@ -1015,7 +999,6 @@ function startPluginDrag(kind, e, { fromElement = null, fromPalette = true } = {
   window.addEventListener("pointercancel", onUp);
 }
 
-// Cordons banane (via createCableManager)
 function addWire(from, to) {
   if (from === to) return;
   if (state.wires.some((w) => (w.from === from && w.to === to) || (w.from === to && w.to === from))) return;
@@ -1030,7 +1013,6 @@ function removeWire(wireId) {
   syncAllUI();
 }
 
-// Appareils déplaçables, schéma en direct & mise à jour UI
 function clampDevicePos(devId, rawX, rawY) {
   const layer = document.getElementById("platine-modules-layer");
   const el = document.getElementById(`mod-${devId}`);
@@ -1217,7 +1199,6 @@ function updateLiveSchematic() {
 function syncAllUI() {
   const el = (id) => document.getElementById(id);
 
-  // Alimentation DC-300 partagée
   syncSharedPsuUI({
     us: state.us,
     psuOn: state.psuOn,
@@ -1226,7 +1207,6 @@ function syncAllUI() {
     max: 12,
   });
 
-  // Boîte à décades
   const rDec = getDecadeOhm();
   if (el("decade-display")) el("decade-display").textContent = `${rDec} Ω`;
   [1000, 100, 10, 1].forEach((m) => {
@@ -1235,10 +1215,8 @@ function syncAllUI() {
   });
   if (el("decade-warn")) el("decade-warn").hidden = state.decadeCurrentA <= 0.1005;
 
-  // Lampe NiCr
   updateLampVisual();
 
-  // Multimètres dessinés DMM-1, DMM-2, DMM-3
   ["dmm1", "dmm2", "dmm3"].forEach((id) => {
     const dmm = state.devices[id];
     const read = state.dmmReadings[id];
@@ -1255,7 +1233,6 @@ function syncAllUI() {
     });
   });
 
-  // Indicateur discret (court-circuit ou cordon actif)
   const pill = el("bench-status-pill");
   const txt = el("bench-status-text");
   if (pill && txt) {
@@ -1281,13 +1258,11 @@ function syncAllUI() {
   updateLiveSchematic();
 }
 
-// Événements
 function bindEvents() {
   const bench = document.getElementById("workbench");
   const layer = document.getElementById("platine-modules-layer");
   const ghost = document.getElementById("drag-ghost");
 
-  // Raccourci clavier R / Ctrl+R pour pivoter l'interrupteur
   window.addEventListener("keydown", (e) => {
     const tag = document.activeElement?.tagName;
     if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -1304,7 +1279,6 @@ function bindEvents() {
     }
   });
 
-  // Palette drag & click
   document.querySelectorAll("[data-palette]").forEach((card) => {
     card.addEventListener("pointerdown", (e) => {
       if (e.target.closest("input, select")) return;
@@ -1349,7 +1323,6 @@ function bindEvents() {
     });
   });
 
-  // Déplacement libre des appareils
   document.querySelectorAll(".hw-device[data-module]").forEach((devEl) => {
     devEl.addEventListener("pointerdown", (e) => {
       if (e.target.closest("button, input, label, select, .jack, [data-dmm]")) return;
@@ -1387,7 +1360,6 @@ function bindEvents() {
     });
   });
 
-  // Déplacement libre de la Platine
   const boardEl = document.getElementById("ln-panel");
   const boardHandle = document.getElementById("ln-panel-handle");
   if (boardEl && boardHandle && layer) {
@@ -1423,7 +1395,6 @@ function bindEvents() {
     });
   });
 
-  // Alimentation DC-300 partagée
   const setUs = (val) => {
     state.us = Math.round(clamp(Number(val) || 0, 0, 12) * 10) / 10;
     evaluateCircuit();
@@ -1438,7 +1409,6 @@ function bindEvents() {
     syncAllUI();
   });
 
-  // Boîte à décades
   document.querySelectorAll("[data-dec]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1451,7 +1421,6 @@ function bindEvents() {
     });
   });
 
-  // Multimètres V / A / Ω (boutons + repères SVG du cadran)
   document.querySelectorAll("[data-dmm][data-mode]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -1470,7 +1439,6 @@ function bindEvents() {
     });
   });
 
-  // Barre supérieure
   document.getElementById("btn-clear-wires")?.addEventListener("click", () => {
     state.wires = [];
     state.jumpers.clear();
@@ -1502,7 +1470,7 @@ function bindEvents() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Monter le matériel partagé avant bindEvents()
+
   renderSharedPsuInto(document.getElementById("mod-psu"), {
     min: 0,
     max: 12,

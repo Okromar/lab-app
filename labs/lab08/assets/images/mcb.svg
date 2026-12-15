@@ -8,7 +8,7 @@
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
-    <!-- Matériaux Hager (gris satiné RAL 7035, bleu corporate, porte-étiquette translucide) -->
+
     <linearGradient id="gHagerBody" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#f2f4f7"/>
       <stop offset="48%" stop-color="#e5e9ee"/>
@@ -34,7 +34,6 @@
       <stop offset="100%" stop-color="#4ba7d1" stop-opacity="0.58"/>
     </linearGradient>
 
-    <!-- Matériaux Schneider TeSys (anthracite mat moulé, vert Schneider, capot fumé noir) -->
     <linearGradient id="gTesysBody" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#454e58"/>
       <stop offset="45%" stop-color="#363e47"/>
@@ -55,7 +54,6 @@
       <stop offset="100%" stop-color="#111418"/>
     </linearGradient>
 
-    <!-- Visserie métal (chrome Pozidriv & bronze laiton) + broches cuivre LRD08 -->
     <radialGradient id="gChromeScrew" cx="35%" cy="32%" r="68%">
       <stop offset="0%" stop-color="#f8fafc"/>
       <stop offset="50%" stop-color="#cbd4de"/>
@@ -73,7 +71,6 @@
       <stop offset="100%" stop-color="#733012"/>
     </linearGradient>
 
-    <!-- Boutons LRD08 RESET (bleu) & STOP (rouge) -->
     <linearGradient id="gBlueReset" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#4d94ff"/>
       <stop offset="45%" stop-color="#1d6fe2"/>
@@ -85,7 +82,6 @@
       <stop offset="100%" stop-color="#991b1b"/>
     </linearGradient>
 
-    <!-- Cadran LADT0 -->
     <radialGradient id="gDialBezel" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#2c333c"/>
       <stop offset="60%" stop-color="#15191f"/>
@@ -96,7 +92,6 @@
       <stop offset="100%" stop-color="#2a313a"/>
     </radialGradient>
 
-    <!-- Collerette & têtes Harmony XB5 -->
     <radialGradient id="gXb5Bezel" cx="35%" cy="30%" r="70%">
       <stop offset="0%" stop-color="#5a6470"/>
       <stop offset="55%" stop-color="#353d46"/>
@@ -123,7 +118,6 @@
       <stop offset="100%" stop-color="#ca8a04"/>
     </radialGradient>
 
-    <!-- Rails DIN, goulottes, coffret Legrand, borniers Wago & moteur 3~ -->
     <linearGradient id="gDinSteel" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#dce1e7"/>
       <stop offset="16%" stop-color="#eef1f5"/>
@@ -173,15 +167,14 @@
     </linearGradient>
   </defs>
 
-
         <rect x="4" y="10" width="80" height="106" rx="5" fill="rgba(18,22,27,0.16)"/>
-        <!-- Corps 2 modules Hager satiné -->
+
         <rect x="2" y="7" width="80" height="106" rx="4.5" fill="url(#gHagerBody)" stroke="#47525e" stroke-width="1.4"/>
         <line x1="42" y1="7" x2="42" y2="113" stroke="#b6bfca" stroke-width="1"/>
-        <!-- Zones bornes haut & bas + vis chrome Pozidriv -->
+
         <rect x="2" y="7" width="80" height="20" rx="3.5" fill="#d7dce3" stroke="#9aa3ae" stroke-width="0.8"/>
         <rect x="2" y="93" width="80" height="20" rx="3.5" fill="#d7dce3" stroke="#9aa3ae" stroke-width="0.8"/>
-        
+
       <circle cx="24" cy="16" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="24" cy="16" r="5.4" fill="#262d36"/>
       <circle cx="24" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -189,8 +182,7 @@
       <line x1="24" y1="13.2" x2="24" y2="18.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="22.6" y1="14.6" x2="25.4" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="25.4" y1="14.6" x2="22.6" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
-        
+
       <circle cx="60" cy="16" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="60" cy="16" r="5.4" fill="#262d36"/>
       <circle cx="60" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -198,8 +190,7 @@
       <line x1="60" y1="13.2" x2="60" y2="18.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="58.6" y1="14.6" x2="61.4" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="61.4" y1="14.6" x2="58.6" y2="17.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
-        
+
       <circle cx="24" cy="104" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="24" cy="104" r="5.4" fill="#262d36"/>
       <circle cx="24" cy="104" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -207,8 +198,7 @@
       <line x1="24" y1="101.2" x2="24" y2="106.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="22.6" y1="102.6" x2="25.4" y2="105.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="25.4" y1="102.6" x2="22.6" y2="105.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
-        
+
       <circle cx="60" cy="104" r="6.7" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
       <circle cx="60" cy="104" r="5.4" fill="#262d36"/>
       <circle cx="60" cy="104" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.75"/>
@@ -216,21 +206,17 @@
       <line x1="60" y1="101.2" x2="60" y2="106.8" stroke="#303842" stroke-width="1.3" stroke-linecap="round"/>
       <line x1="58.6" y1="102.6" x2="61.4" y2="105.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
       <line x1="61.4" y1="102.6" x2="58.6" y2="105.4" stroke="#303842" stroke-width="0.6" opacity="0.55"/>
-    
 
-        <!-- Plastron avant Hager MWN 206A -->
         <rect x="4" y="27" width="76" height="66" rx="2.5" fill="url(#gHagerFace)" stroke="#a3adb8" stroke-width="0.95"/>
         <line x1="42" y1="27" x2="42" y2="93" stroke="#d5dbe2" stroke-width="0.85"/>
         <rect x="7" y="31.5" width="42" height="4.2" rx="0.9" fill="url(#gHagerBlue)"/>
         <text x="77" y="36.3" text-anchor="end" fill="#0077be" font-size="7.4" font-weight="900" letter-spacing="-0.2">:hager</text>
 
-        <!-- Marquages MWN 206A / C6 + badge repère -->
         <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="800">MWN 206A</text>
         <text x="8" y="53" fill="#27313c" font-size="7.2" font-family="monospace" font-weight="900">C6</text>
         <rect x="57" y="40" width="20" height="10" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
         <text x="67" y="47.3" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">Q1</text>
 
-        <!-- Manette jumelée 2P grise crantée interactive (photo 002) -->
         <g class="comp-action-btn" data-action="breaker-toggle" data-comp="Q1">
           <title>Disjoncteur Q1 (Fermé · ON) — Cliquer pour basculer</title>
           <rect x="9" y="57" width="66" height="23" rx="3" fill="#d9dfe6" stroke="#8e98a4" stroke-width="0.85"/>
@@ -245,8 +231,7 @@
                  <text x="59" y="75.3" text-anchor="middle" fill="#ffffff" font-size="5.8" font-weight="900">I</text>
         </g>
 
-        <!-- Volet porte-étiquette bleu translucide Hager (photo 002) -->
         <rect x="6" y="81.5" width="72" height="10.5" rx="1.8" fill="url(#gHagerGlass)" stroke="#58a8cc" stroke-width="0.9"/>
         <line x1="8" y1="83.2" x2="76" y2="83.2" stroke="#ffffff" stroke-width="1.3" opacity="0.8"/>
-      
+
 </svg>

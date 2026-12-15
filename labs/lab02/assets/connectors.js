@@ -1,8 +1,3 @@
-/**
- * labs/lab02/assets/connectors.js — Définitions des bornes, raccords et connecteurs
- * (Labo 02 : Pneumatique (Air comprimé 6 bar)).
- */
-
 import { createEreaConnectors } from "../../../shared/assets/erea/connectors.js";
 
 export const LAB_CONNECTOR_KEYS = [
