@@ -7,16 +7,16 @@
       name="description"
       content="Laboratoire 06 — Platine de montage 120 points (2/4 mm), jumpers, composants RC enfichables, alimentation DC et oscilloscope."
     />
-    <title>Labo 06 · Platine — LaboApp</title>
+    <title>Labo 06 — Platine — LaboApp</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23faf9f6'%3ELA%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="../../shared/css/base.css" />
-    <link rel="stylesheet" href="../../shared/css/shell.css" />
-    <link rel="stylesheet" href="../../shared/css/instruments.css" />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="../../shared/css/base.css?v=clean2" />
+    <link rel="stylesheet" href="../../shared/css/shell.css?v=clean2" />
+    <link rel="stylesheet" href="../../shared/css/instruments.css?v=clean2" />
+    <link rel="stylesheet" href="./style.css?v=clean2" />
   </head>
   <body class="lab06-body">
     <div class="lab06-app">
@@ -75,7 +75,7 @@
                 <span class="pal-thumb" data-asset-icon="switch" aria-hidden="true"></span>
                 <span class="pal-card__info">
                   <strong>Inverseur triple</strong>
-                  <span class="mono">1 (Chg) · COM · 2 (Déch)</span>
+                  <span class="mono">1 (Chg) — COM — 2 (Déch)</span>
                 </span>
                 <span class="pal-card__badge mono" data-state-for="switch">+</span>
               </div>
@@ -139,7 +139,7 @@
                 <span class="pal-thumb" data-asset-icon="psu" aria-hidden="true"></span>
                 <span class="pal-card__info">
                   <strong>Alimentation DC</strong>
-                  <span class="mono">0–12 V · ON/OFF</span>
+                  <span class="mono">0–12 V — ON/OFF</span>
                 </span>
                 <span class="pal-card__badge mono" data-state-for="psu">+</span>
               </div>
@@ -148,7 +148,7 @@
                 <span class="pal-thumb" data-asset-icon="scope" aria-hidden="true"></span>
                 <span class="pal-card__info">
                   <strong>Oscilloscope DSO</strong>
-                  <span class="mono">CH1 / COM · Zin 10M/1M</span>
+                  <span class="mono">CH1 / COM — Zin 10M/1M</span>
                 </span>
                 <span class="pal-card__badge mono" data-state-for="scope">+</span>
               </div>
@@ -156,8 +156,8 @@
           </div>
 
           <div class="sidebar-tips">
-            <p><strong>Libre :</strong> glisser sur la platine ou hors platine · <strong>R / Ctrl+R</strong> : pivoter.</p>
-            <p><strong>Cordons :</strong> clic gauche pour couper · clic droit (ou glisser) pour faire des angles 90°.</p>
+            <p><strong>Libre :</strong> glisser sur la platine ou hors platine — <strong>R / Ctrl+R</strong> : pivoter.</p>
+            <p><strong>Cordons :</strong> clic gauche pour couper — clic droit (ou glisser) pour faire des angles 90°.</p>
           </div>
         </aside>
 
@@ -188,7 +188,7 @@
               <div class="ln-nameplate" id="ln-panel-handle" title="Glisser pour déplacer la platine">
                 <div class="ln-logo">PLATINE</div>
                 <div class="ln-spec">
-                  <span>120 POINTS · DOUILLES 2/4 mm</span>
+                  <span>120 POINTS — DOUILLES 2/4 mm</span>
                 </div>
                 <div class="ln-code">
                   <span class="mono">1 — 120</span>
@@ -216,10 +216,10 @@
               <div class="osc-handle-bar" data-drag-handle="scope">
                 <div class="osc-handle-bar__left">
                   <span class="hw-grip hw-grip--dark" aria-hidden="true">&#8942;&#8942;</span>
-                  <span class="osc-brand mono">MP720781 · DSO-200</span>
+                  <span class="osc-brand mono">MP720781 — DSO-200</span>
                 </div>
                 <div class="osc-handle-bar__right">
-                  <span class="osc-hud mono" id="osc-hud-scales">CH1: 1 V/div · TIME: 1 s/div · 10 M&Omega;</span>
+                  <span class="osc-hud mono" id="osc-hud-scales">CH1: 1 V/div — TIME: 1 s/div — 10 M&Omega;</span>
                   <span class="osc-run-led" id="osc-state-badge">STOP</span>
                   <button type="button" class="hw-close hw-close--dark" data-remove-device="scope" aria-label="Retirer l'oscilloscope">&times;</button>
                 </div>
@@ -234,9 +234,9 @@
                     <div class="osc-cursor-strip">
                       <button type="button" class="osc-mini-btn mono is-selected" id="cursor-dual-btn" title="Activer/désactiver les curseurs T1/T2 et U1/U2 glissables sur l'écran">T/U</button>
                       <button type="button" class="osc-mini-btn mono" id="cursor-tau-btn" title="Placer T1/T2 et U1/U2 sur τ (63,2 %) de la transition">&tau; 63%</button>
-                      <button type="button" class="osc-nudge mono" id="cursor-nudge-left" aria-label="Curseur gauche">&lsaquo;</button>
+                      <button type="button" class="osc-nudge mono" id="cursor-nudge-left" aria-label="Curseur gauche">-</button>
                       <input type="range" id="cursor-slider" class="osc-slider" min="0" max="1000" step="1" value="100" aria-label="Curseur temporel" />
-                      <button type="button" class="osc-nudge mono" id="cursor-nudge-right" aria-label="Curseur droite">&rsaquo;</button>
+                      <button type="button" class="osc-nudge mono" id="cursor-nudge-right" aria-label="Curseur droite">+</button>
                     </div>
                   </div>
 
@@ -354,6 +354,6 @@
 
     <div class="drag-ghost" id="drag-ghost" hidden aria-hidden="true"></div>
 
-    <script type="module" src="./app.js?v=admin3"></script>
+    <script type="module" src="./app.js?v=admin4"></script>
   </body>
 </html>

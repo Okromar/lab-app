@@ -1,7 +1,7 @@
 /**
- * labs/lab01/app.js — Labo 01 : Électricité · Logique câblée (Banc EREA 24 V DC)
+ * labs/lab01/app.js — Labo 01 : Électricité — Logique câblée (Banc EREA 24 V DC)
  */
-import { initEreaWorkbench } from "../../shared/js/erea-workbench.js?v=admin3";
+import { initEreaWorkbench } from "../../shared/js/erea-workbench.js?v=admin4";
 import { labImages } from "./assets/images.js";
 import { labConnectors, LAB_CONNECTOR_KEYS } from "./assets/connectors.js";
 

@@ -1,5 +1,5 @@
 /**
- * shared/js/admin-mode.js — Mode Admin minimaliste (↑ ↓ ↑ ↓ ← → ← →)
+ * shared/js/admin-mode.js — Mode Admin minimaliste (séquence clavier flèches)
  * Permet de charger des schémas pré-câblés et guidés sur chacun des 9 laboratoires.
  */
 
@@ -17,15 +17,15 @@ const SECRET_SEQ = [
 const STORAGE_KEY = "laboapp_admin_mode";
 
 const ADMIN_LABS = [
-  { id: "lab01", num: "01", track: "Labo 1 · Bancs EREA", name: "Logique câblée 24 V", tests: 2 },
-  { id: "lab02", num: "02", track: "Labo 1 · Bancs EREA", name: "Pneumatique 6 bar", tests: 2 },
-  { id: "lab03", num: "03", track: "Labo 1 · Bancs EREA", name: "Électropneumatique", tests: 2 },
-  { id: "lab04", num: "04", track: "Labo 2 · Mesures DC", name: "Pile 9 V & Ligne NiCr", tests: 2 },
-  { id: "lab05", num: "05", track: "Labo 2 · Mesures DC", name: "Groupement de résistances", tests: 3 },
-  { id: "lab06", num: "06", track: "Labo 2 · Mesures DC", name: "Circuit RC & Oscilloscope", tests: 2 },
-  { id: "lab07", num: "07", track: "Labo 3 · Connectique Indus", name: "Contacteur, H1 & Tempo KT1", tests: 3 },
-  { id: "lab08", num: "08", track: "Labo 3 · Connectique Indus", name: "Moteur 2 sens & Thermique F1", tests: 2 },
-  { id: "lab09", num: "09", track: "Labo 3 · Connectique Indus", name: "Démarrage Étoile-Triangle", tests: 2 },
+  { id: "lab01", num: "01", track: "Labo 1 — Bancs EREA", name: "Logique câblée 24 V", tests: 2 },
+  { id: "lab02", num: "02", track: "Labo 1 — Bancs EREA", name: "Pneumatique 6 bar", tests: 2 },
+  { id: "lab03", num: "03", track: "Labo 1 — Bancs EREA", name: "Électropneumatique", tests: 2 },
+  { id: "lab04", num: "04", track: "Labo 2 — Mesures DC", name: "Pile 9 V & Ligne NiCr", tests: 2 },
+  { id: "lab05", num: "05", track: "Labo 2 — Mesures DC", name: "Groupement de résistances", tests: 3 },
+  { id: "lab06", num: "06", track: "Labo 2 — Mesures DC", name: "Circuit RC & Oscilloscope", tests: 2 },
+  { id: "lab07", num: "07", track: "Labo 3 — Connectique Indus", name: "Contacteur, H1 & Tempo KT1", tests: 3 },
+  { id: "lab08", num: "08", track: "Labo 3 — Connectique Indus", name: "Moteur 2 sens & Thermique F1", tests: 2 },
+  { id: "lab09", num: "09", track: "Labo 3 — Connectique Indus", name: "Démarrage Étoile-Triangle", tests: 2 },
 ];
 
 function escapeHtml(str) {
@@ -55,7 +55,7 @@ function playAdminChime(unlock = true) {
       const gain = ctx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(freq, now + i * 0.055);
-      gain.gain.setValueAtTime(0.032, now + i * 0.055);
+      gain.gain.setValueAtTime(0.03, now + i * 0.055);
       gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.12);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -82,42 +82,33 @@ function injectAdminStyles() {
       align-items: center;
       gap: 6px;
       padding: 5px 6px 5px 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.96);
-      border: 1px solid #d4cfc3;
-      box-shadow: 0 8px 24px -10px rgba(24, 23, 21, 0.16);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #181715;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #cfd5dd;
+      box-shadow: 0 2px 8px rgba(17, 19, 24, 0.08);
+      color: #111318;
       font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
       max-width: calc(100vw - 32px);
-    }
-    .adm-dock__dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #0f6b5e;
-      flex-shrink: 0;
     }
     .adm-dock__tag {
       font-family: var(--font-mono, "JetBrains Mono", ui-monospace, Menlo, monospace);
       font-size: 10.5px;
       font-weight: 600;
-      letter-spacing: 0.05em;
-      color: #57534c;
+      letter-spacing: 0.04em;
+      color: #4b5563;
       white-space: nowrap;
       margin-right: 4px;
     }
     .adm-dock__sep {
       width: 1px;
       height: 14px;
-      background: #e6e2d9;
+      background: #e2e5ea;
       flex-shrink: 0;
     }
     .adm-dock__btn {
       border: 1px solid transparent;
-      border-radius: 999px;
-      padding: 5px 12px;
+      border-radius: 7px;
+      padding: 5px 11px;
       font-size: 11.5px;
       font-weight: 500;
       cursor: pointer;
@@ -129,34 +120,34 @@ function injectAdminStyles() {
       font-family: inherit;
     }
     .adm-dock__btn--primary {
-      background: #1b1a17;
-      color: #faf9f6;
+      background: #111318;
+      color: #ffffff;
     }
     .adm-dock__btn--primary:hover {
-      background: #2e2c27;
+      background: #262b34;
     }
     .adm-dock__btn--ghost {
       background: transparent;
-      color: #57534c;
+      color: #4b5563;
       padding: 5px 9px;
     }
     .adm-dock__btn--ghost:hover {
-      background: #f3f1eb;
-      color: #181715;
+      background: #f5f6f8;
+      color: #111318;
     }
     .adm-dock__btn--exit {
       background: transparent;
-      color: #868077;
+      color: #6b7280;
       padding: 5px 8px;
       font-size: 13px;
       line-height: 1;
     }
     .adm-dock__btn--exit:hover {
-      background: #f3f1eb;
-      color: #181715;
+      background: #f5f6f8;
+      color: #111318;
     }
 
-    /* ===== GUIDE ACTIF MINIMALISTE (AU-DESSUS DU DOCK) ===== */
+    /* ===== GUIDE ACTIF MINIMALISTE ===== */
     .adm-guide {
       position: fixed;
       left: 16px;
@@ -165,10 +156,10 @@ function injectAdminStyles() {
       width: 392px;
       max-width: calc(100vw - 32px);
       background: #ffffff;
-      color: #181715;
-      border: 1px solid #d4cfc3;
-      border-radius: 12px;
-      box-shadow: 0 14px 32px -14px rgba(24, 23, 21, 0.2);
+      color: #111318;
+      border: 1px solid #cfd5dd;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(17, 19, 24, 0.08);
       font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
       overflow: hidden;
     }
@@ -178,8 +169,8 @@ function injectAdminStyles() {
       justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
-      background: #faf9f6;
-      border-bottom: 1px solid #efece4;
+      background: #f5f6f8;
+      border-bottom: 1px solid #e2e5ea;
     }
     .adm-guide.is-collapsed .adm-guide__head {
       border-bottom: none;
@@ -190,19 +181,10 @@ function injectAdminStyles() {
     .adm-guide__title-wrap {
       min-width: 0;
     }
-    .adm-guide__eyebrow {
-      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #868077;
-      text-transform: uppercase;
-      margin-bottom: 1px;
-    }
     .adm-guide__title {
       font-size: 12.5px;
       font-weight: 600;
-      color: #181715;
+      color: #111318;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -214,9 +196,9 @@ function injectAdminStyles() {
       flex-shrink: 0;
     }
     .adm-guide__mini-btn {
-      border: 1px solid #e6e2d9;
+      border: 1px solid #e2e5ea;
       background: #ffffff;
-      color: #57534c;
+      color: #4b5563;
       border-radius: 6px;
       padding: 3px 8px;
       font-size: 11px;
@@ -226,9 +208,9 @@ function injectAdminStyles() {
       transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
     }
     .adm-guide__mini-btn:hover {
-      border-color: #b5afa2;
-      color: #181715;
-      background: #f3f1eb;
+      border-color: #adb5c0;
+      color: #111318;
+      background: #f5f6f8;
     }
     .adm-guide__body {
       padding: 11px 12px 12px;
@@ -252,31 +234,31 @@ function injectAdminStyles() {
       gap: 8px;
       font-size: 11.5px;
       line-height: 1.42;
-      color: #181715;
+      color: #111318;
       cursor: pointer;
     }
     .adm-guide__step input {
       margin-top: 2px;
-      accent-color: #1b1a17;
+      accent-color: #111318;
       cursor: pointer;
       flex-shrink: 0;
     }
     .adm-guide__step-num {
       font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10.5px;
-      color: #868077;
-      margin-right: 3px;
+      color: #6b7280;
+      margin-right: 4px;
     }
     .adm-guide__step.is-done span {
       text-decoration: line-through;
-      color: #868077;
+      color: #6b7280;
     }
     .adm-guide__expected {
       font-size: 11.5px;
       line-height: 1.44;
-      color: #3f3c37;
-      background: #faf9f6;
-      border: 1px solid #efece4;
+      color: #374151;
+      background: #f5f6f8;
+      border: 1px solid #e2e5ea;
       border-left: 2px solid #0f6b5e;
       border-radius: 6px;
       padding: 8px 10px;
@@ -286,25 +268,23 @@ function injectAdminStyles() {
       font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 9.5px;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: #0f6b5e;
       margin-bottom: 2px;
     }
 
-    /* ===== MODALE ADMIN MINIMALISTE (PAPIER CHAUD & ENCRE) ===== */
+    /* ===== MODALE ADMIN NEUTRE (BLANC & GRIS ARCHITECTURAL) ===== */
     .adm-backdrop {
       position: fixed;
       inset: 0;
       z-index: 9995;
-      background: rgba(24, 23, 21, 0.36);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
+      background: rgba(17, 19, 24, 0.34);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      animation: admFadeIn 140ms ease;
+      animation: admFadeIn 130ms ease;
     }
     @keyframes admFadeIn {
       from { opacity: 0; }
@@ -314,64 +294,39 @@ function injectAdminStyles() {
       width: 940px;
       max-width: 100%;
       max-height: 88vh;
-      background: #faf9f6;
-      color: #181715;
-      border-radius: 14px;
-      border: 1px solid #d4cfc3;
-      box-shadow: 0 24px 60px -20px rgba(24, 23, 21, 0.28);
+      background: #f5f6f8;
+      color: #111318;
+      border-radius: 12px;
+      border: 1px solid #cfd5dd;
+      box-shadow: 0 12px 36px rgba(17, 19, 24, 0.16);
       display: flex;
       flex-direction: column;
       overflow: hidden;
       font-family: var(--font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
-      animation: admPopIn 160ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    @keyframes admPopIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* En-tête éditorial clair */
+    /* En-tête neutre sans surtitre */
     .adm-head {
       background: #ffffff;
       padding: 16px 22px 14px;
-      border-bottom: 1px solid #efece4;
+      border-bottom: 1px solid #e2e5ea;
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: 16px;
     }
-    .adm-head__meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 5px;
-      font-family: var(--font-mono, ui-monospace, Menlo, monospace);
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.04em;
-      color: #868077;
-    }
-    .adm-head__eyebrow {
-      color: #0f6b5e;
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-    .adm-head__dot {
-      color: #d4cfc3;
-    }
     .adm-head__title {
       margin: 0;
-      font-size: 18px;
+      font-size: 17.5px;
       font-weight: 600;
-      letter-spacing: -0.025em;
-      color: #181715;
-      line-height: 1.24;
+      letter-spacing: -0.02em;
+      color: #111318;
+      line-height: 1.25;
     }
     .adm-head__sub {
       margin: 4px 0 0;
       font-size: 12.5px;
-      color: #57534c;
+      color: #4b5563;
       line-height: 1.45;
     }
     .adm-head__right {
@@ -381,10 +336,10 @@ function injectAdminStyles() {
       flex-shrink: 0;
     }
     .adm-hbtn {
-      border: 1px solid #e6e2d9;
+      border: 1px solid #e2e5ea;
       background: #ffffff;
-      color: #57534c;
-      border-radius: 8px;
+      color: #4b5563;
+      border-radius: 7px;
       padding: 6px 12px;
       font-size: 12px;
       font-weight: 500;
@@ -393,13 +348,13 @@ function injectAdminStyles() {
       transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
     .adm-hbtn:hover {
-      background: #f3f1eb;
-      border-color: #d4cfc3;
-      color: #181715;
+      background: #f5f6f8;
+      border-color: #cfd5dd;
+      color: #111318;
     }
     .adm-hbtn--danger:hover {
-      background: #fdf0ef;
-      border-color: #f5cbc7;
+      background: #fcf0ef;
+      border-color: #f3c8c4;
       color: #b42318;
     }
 
@@ -409,8 +364,8 @@ function injectAdminStyles() {
       align-items: center;
       gap: 12px;
       padding: 9px 22px;
-      background: #faf9f6;
-      border-bottom: 1px solid #e6e2d9;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e5ea;
       overflow-x: auto;
     }
     .adm-nav__group {
@@ -423,7 +378,7 @@ function injectAdminStyles() {
       font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10px;
       font-weight: 600;
-      color: #868077;
+      color: #6b7280;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       margin-right: 4px;
@@ -431,7 +386,7 @@ function injectAdminStyles() {
     .adm-nav__sep {
       width: 1px;
       height: 16px;
-      background: #e6e2d9;
+      background: #e2e5ea;
       flex-shrink: 0;
     }
     .adm-lab-chip {
@@ -443,16 +398,16 @@ function injectAdminStyles() {
       border-radius: 6px;
       border: 1px solid transparent;
       background: transparent;
-      color: #57534c;
-      transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+      color: #4b5563;
+      transition: background-color 140ms ease, color 140ms ease;
     }
     .adm-lab-chip:hover {
-      background: #eeebe3;
-      color: #181715;
+      background: #f5f6f8;
+      color: #111318;
     }
     .adm-lab-chip.is-current {
-      background: #1b1a17;
-      color: #faf9f6;
+      background: #111318;
+      color: #ffffff;
       font-weight: 600;
     }
 
@@ -478,20 +433,19 @@ function injectAdminStyles() {
     }
     .adm-card {
       background: #ffffff;
-      border: 1px solid #e6e2d9;
-      border-radius: 12px;
+      border: 1px solid #e2e5ea;
+      border-radius: 10px;
       padding: 16px 17px 15px;
       display: flex;
       flex-direction: column;
       gap: 11px;
-      transition: border-color 150ms ease, box-shadow 150ms ease;
+      transition: border-color 150ms ease;
     }
     .adm-card:hover {
-      border-color: #b5afa2;
-      box-shadow: 0 8px 22px -14px rgba(24, 23, 21, 0.14);
+      border-color: #adb5c0;
     }
     .adm-card.is-active {
-      border-color: #1b1a17;
+      border-color: #111318;
     }
     .adm-card__top {
       display: flex;
@@ -513,18 +467,18 @@ function injectAdminStyles() {
       text-transform: uppercase;
       padding: 2px 7px;
       border-radius: 5px;
-      border: 1px solid #e6e2d9;
-      background: #faf9f6;
-      color: #57534c;
+      border: 1px solid #e2e5ea;
+      background: #f5f6f8;
+      color: #4b5563;
     }
     .adm-badge--warn {
-      border-color: #f3d9b5;
-      background: #fdf5ea;
+      border-color: #f0d7b5;
+      background: #fcf4ea;
       color: #a1520a;
     }
     .adm-badge--active {
-      border-color: #bfe0da;
-      background: #eaf4f2;
+      border-color: #c4ddd8;
+      background: #eef5f4;
       color: #0f6b5e;
       font-weight: 600;
     }
@@ -532,20 +486,20 @@ function injectAdminStyles() {
       font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10.5px;
       font-weight: 500;
-      color: #aba499;
+      color: #9ca3af;
     }
     .adm-card__title {
       margin: 0;
       font-size: 14.5px;
       font-weight: 600;
       letter-spacing: -0.015em;
-      color: #181715;
+      color: #111318;
       line-height: 1.3;
     }
     .adm-card__desc {
       margin: 0;
       font-size: 12.5px;
-      color: #57534c;
+      color: #4b5563;
       line-height: 1.48;
     }
     .adm-tags {
@@ -557,14 +511,14 @@ function injectAdminStyles() {
       font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10px;
       font-weight: 500;
-      color: #57534c;
-      background: #f3f1eb;
+      color: #4b5563;
+      background: #f5f6f8;
       border-radius: 5px;
       padding: 2px 7px;
     }
     .adm-steps-box {
       padding-top: 10px;
-      border-top: 1px solid #efece4;
+      border-top: 1px solid #edf0f3;
     }
     .adm-steps-box__lbl {
       font-family: var(--font-mono, ui-monospace, Menlo, monospace);
@@ -572,7 +526,7 @@ function injectAdminStyles() {
       font-weight: 600;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      color: #868077;
+      color: #6b7280;
       margin-bottom: 6px;
     }
     .adm-steps {
@@ -583,11 +537,11 @@ function injectAdminStyles() {
       flex-direction: column;
       gap: 4px;
       font-size: 12px;
-      color: #2e2c27;
+      color: #1f242d;
       line-height: 1.42;
     }
     .adm-steps li::marker {
-      color: #868077;
+      color: #6b7280;
       font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 11px;
     }
@@ -596,14 +550,14 @@ function injectAdminStyles() {
       line-height: 1.44;
       padding: 8px 10px;
       border-radius: 6px;
-      background: #faf9f6;
-      border: 1px solid #efece4;
+      background: #f5f6f8;
+      border: 1px solid #e2e5ea;
       border-left: 2px solid #0f6b5e;
-      color: #3f3c37;
+      color: #374151;
     }
     .adm-expected--warn {
       border-left-color: #a1520a;
-      background: #fdf9f3;
+      background: #fcf7f0;
     }
     .adm-expected strong {
       display: block;
@@ -621,26 +575,22 @@ function injectAdminStyles() {
     .adm-load-btn {
       margin-top: auto;
       width: 100%;
-      border: 1px solid #1b1a17;
-      border-radius: 8px;
+      border: 1px solid #111318;
+      border-radius: 7px;
       padding: 9px 14px;
       font-size: 12.5px;
       font-weight: 500;
       cursor: pointer;
-      color: #faf9f6;
-      background: #1b1a17;
+      color: #ffffff;
+      background: #111318;
       font-family: inherit;
-      transition: background-color 140ms ease, transform 90ms ease;
+      transition: background-color 140ms ease;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
     }
     .adm-load-btn:hover {
-      background: #2e2c27;
-    }
-    .adm-load-btn:active {
-      transform: scale(0.99);
+      background: #262b34;
     }
 
     /* Vue Catalogue (sur index.html) */
@@ -651,8 +601,8 @@ function injectAdminStyles() {
     }
     .adm-track-card {
       background: #ffffff;
-      border: 1px solid #e6e2d9;
-      border-radius: 12px;
+      border: 1px solid #e2e5ea;
+      border-radius: 10px;
       padding: 14px 15px;
       display: flex;
       flex-direction: column;
@@ -662,11 +612,11 @@ function injectAdminStyles() {
       font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10.5px;
       font-weight: 600;
-      color: #868077;
+      color: #6b7280;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #efece4;
+      letter-spacing: 0.04em;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #edf0f3;
     }
     .adm-track-link {
       text-decoration: none;
@@ -675,23 +625,23 @@ function injectAdminStyles() {
       justify-content: space-between;
       gap: 8px;
       padding: 8px 10px;
-      border-radius: 8px;
-      background: #faf9f6;
-      border: 1px solid #efece4;
-      color: #181715;
+      border-radius: 7px;
+      background: #f5f6f8;
+      border: 1px solid #edf0f3;
+      color: #111318;
       font-size: 12.5px;
       font-weight: 500;
       transition: border-color 140ms ease, background-color 140ms ease;
     }
     .adm-track-link:hover {
-      border-color: #b5afa2;
-      background: #f3f1eb;
+      border-color: #adb5c0;
+      background: #eceef2;
     }
     .adm-track-link__cnt {
       font-family: var(--font-mono, ui-monospace, Menlo, monospace);
       font-size: 10.5px;
       font-weight: 500;
-      color: #57534c;
+      color: #4b5563;
       white-space: nowrap;
     }
 
@@ -699,7 +649,7 @@ function injectAdminStyles() {
     .adm-foot {
       padding: 11px 22px;
       background: #ffffff;
-      border-top: 1px solid #efece4;
+      border-top: 1px solid #e2e5ea;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -712,19 +662,19 @@ function injectAdminStyles() {
       gap: 8px;
       font-size: 12px;
       font-weight: 500;
-      color: #57534c;
+      color: #4b5563;
       cursor: pointer;
       user-select: none;
     }
     .adm-switch input {
       width: 14px;
       height: 14px;
-      accent-color: #1b1a17;
+      accent-color: #111318;
       cursor: pointer;
     }
     .adm-foot__hint {
       font-size: 12px;
-      color: #868077;
+      color: #6b7280;
     }
     .adm-foot__right {
       display: flex;
@@ -732,10 +682,10 @@ function injectAdminStyles() {
       gap: 8px;
     }
     .adm-fbtn {
-      border: 1px solid #e6e2d9;
+      border: 1px solid #e2e5ea;
       background: #ffffff;
-      color: #57534c;
-      border-radius: 8px;
+      color: #4b5563;
+      border-radius: 7px;
       padding: 6px 12px;
       font-size: 12px;
       font-weight: 500;
@@ -744,13 +694,13 @@ function injectAdminStyles() {
       transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
     }
     .adm-fbtn:hover {
-      border-color: #b5afa2;
-      color: #181715;
-      background: #f3f1eb;
+      border-color: #adb5c0;
+      color: #111318;
+      background: #f5f6f8;
     }
     .adm-fbtn--reset:hover {
-      background: #fdf0ef;
-      border-color: #f5cbc7;
+      background: #fcf0ef;
+      border-color: #f3c8c4;
       color: #b42318;
     }
 
@@ -761,15 +711,14 @@ function injectAdminStyles() {
       left: 50%;
       transform: translateX(-50%) translateY(-8px);
       z-index: 10000;
-      background: #1b1a17;
-      color: #faf9f6;
-      border: 1px solid #2e2c27;
-      border-radius: 999px;
+      background: #111318;
+      color: #ffffff;
+      border: 1px solid #262b34;
+      border-radius: 8px;
       padding: 7px 16px;
       font-size: 12px;
       font-weight: 500;
-      letter-spacing: -0.005em;
-      box-shadow: 0 10px 26px -10px rgba(24, 23, 21, 0.35);
+      box-shadow: 0 4px 12px rgba(17, 19, 24, 0.2);
       opacity: 0;
       pointer-events: none;
       transition: opacity 160ms ease, transform 160ms ease;
@@ -914,8 +863,7 @@ export function initAdminMode({
       : `Schémas (${presets.length})`;
 
     dockEl.innerHTML = `
-      <span class="adm-dock__dot" aria-hidden="true"></span>
-      <span class="adm-dock__tag">ADMIN · ${escapeHtml(isHome ? "ACCUEIL" : labId.toUpperCase())}</span>
+      <span class="adm-dock__tag">ADMIN ${escapeHtml(isHome ? "ACCUEIL" : labId.toUpperCase())}</span>
       <button type="button" class="adm-dock__btn adm-dock__btn--primary" data-adm-open="1">
         ${escapeHtml(countLabel)}
       </button>
@@ -978,7 +926,6 @@ export function initAdminMode({
     guideEl.innerHTML = `
       <div class="adm-guide__head">
         <div class="adm-guide__title-wrap">
-          <div class="adm-guide__eyebrow">Test actif · Vérification</div>
           <div class="adm-guide__title" title="${escapeHtml(activePreset.title)}">${escapeHtml(activePreset.title)}</div>
         </div>
         <div class="adm-guide__actions">
@@ -1051,9 +998,9 @@ export function initAdminMode({
   function buildPresetsGridHtml() {
     if (isHome || presets.length === 0) {
       const tracks = [
-        "Labo 1 · Bancs EREA",
-        "Labo 2 · Mesures DC",
-        "Labo 3 · Connectique Indus",
+        "Labo 1 — Bancs EREA",
+        "Labo 2 — Mesures DC",
+        "Labo 3 — Connectique Indus",
       ];
       return `
         <div class="adm-tracks">
@@ -1067,7 +1014,7 @@ export function initAdminMode({
                     .map(
                       (l) => `
                       <a class="adm-track-link" href="${resolveLabHref(l.id, labId)}">
-                        <span>TP ${l.num} · ${escapeHtml(l.name)}</span>
+                        <span>TP ${l.num} — ${escapeHtml(l.name)}</span>
                         <span class="adm-track-link__cnt">${l.tests} tests</span>
                       </a>`
                     )
@@ -1151,13 +1098,13 @@ export function initAdminMode({
 
     const labMeta = ADMIN_LABS.find((l) => l.id === labId);
     const fullTitle = isHome
-      ? "Catalogue de test rapide · 9 laboratoires"
+      ? "Catalogue de test rapide (9 laboratoires)"
       : `TP ${labMeta ? labMeta.num : labId.toUpperCase()} — ${labTitle || labMeta?.name || "Banc de test"}`;
     const subtitle =
       labSubtitle ||
       (isHome
-        ? "Le Mode Admin reste actif dans tous les onglets. Sélectionnez un laboratoire pour accéder à ses schémas validés."
-        : "Chargez un montage complet en un clic pour vérifier le câblage, les composants interactifs et les protections.");
+        ? "Sélectionnez un laboratoire pour charger ses schémas de test validés."
+        : "Chargez un montage pré-câblé en un clic pour vérifier le câblage, les composants et les protections.");
 
     modalEl = document.createElement("div");
     modalEl.className = "adm-backdrop";
@@ -1169,13 +1116,6 @@ export function initAdminMode({
       <div class="adm-modal">
         <header class="adm-head">
           <div>
-            <div class="adm-head__meta">
-              <span class="adm-head__eyebrow">Mode Admin</span>
-              <span class="adm-head__dot" aria-hidden="true">/</span>
-              <span>${isHome ? "20 schémas disponibles" : `${presets.length} schémas disponibles`}</span>
-              <span class="adm-head__dot" aria-hidden="true">/</span>
-              <span title="Séquence clavier">↑ ↓ ↑ ↓ ← → ← →</span>
-            </div>
             <h2 class="adm-head__title">${escapeHtml(fullTitle)}</h2>
             <p class="adm-head__sub">${escapeHtml(subtitle)}</p>
           </div>
@@ -1202,7 +1142,7 @@ export function initAdminMode({
                     <input type="checkbox" data-adm-autopw="1" ${autoPower ? "checked" : ""} />
                     <span>Mettre sous tension au chargement</span>
                   </label>`
-                : `<span class="adm-foot__hint">Le Mode Admin reste actif lors du changement de TP ou d'onglet.</span>`
+                : `<span class="adm-foot__hint">Mode Admin actif sur l'ensemble des laboratoires.</span>`
             }
           </div>
           <div class="adm-foot__right">

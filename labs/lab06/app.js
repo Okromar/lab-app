@@ -13,7 +13,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin3";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin4";
 
 const LAB_ID = "lab06";
 const COLS = 12;
@@ -49,11 +49,11 @@ const BOARD_SOCKETS = [];
 for (let c = 0; c < COLS; c += 1) {
   const id1 = `red1-${c}`;
   BOARD_SOCKETS.push(id1);
-  BOARD_SOCKET_POS.set(id1, { x: colX(c), y: RED1_Y, label: `Rail rouge 1 · col ${c + 1}` });
+  BOARD_SOCKET_POS.set(id1, { x: colX(c), y: RED1_Y, label: `Rail rouge 1 — col ${c + 1}` });
 
   const id2 = `red2-${c}`;
   BOARD_SOCKETS.push(id2);
-  BOARD_SOCKET_POS.set(id2, { x: colX(c), y: RED2_Y, label: `Rail rouge 2 · col ${c + 1}` });
+  BOARD_SOCKET_POS.set(id2, { x: colX(c), y: RED2_Y, label: `Rail rouge 2 — col ${c + 1}` });
 }
 
 for (let r = 0; r < ROWS; r += 1) {
@@ -67,7 +67,7 @@ for (let r = 0; r < ROWS; r += 1) {
 for (let c = 0; c < COLS; c += 1) {
   const idB = `blue-${c}`;
   BOARD_SOCKETS.push(idB);
-  BOARD_SOCKET_POS.set(idB, { x: colX(c), y: BLUE_Y, label: `Rail bleu 0V · col ${c + 1}` });
+  BOARD_SOCKET_POS.set(idB, { x: colX(c), y: BLUE_Y, label: `Rail bleu 0V — col ${c + 1}` });
 }
 
 const DEVICE_SOCKETS = [
@@ -363,7 +363,7 @@ function solveCircuitStep(dt) {
   } else if (state.scopeCoupling === "GND") {
     state.probeStatus = { connected: true, label: "Couplage GND (réf. 0 V)" };
   } else {
-    state.probeStatus = { connected: true, label: `CH1 actif · Zin ${state.scopeZinMOhm} MΩ` };
+    state.probeStatus = { connected: true, label: `CH1 actif — Zin ${state.scopeZinMOhm} MΩ` };
   }
 
   if (terms.length === 0) {
@@ -677,8 +677,8 @@ function renderPlugins() {
         </button>
       </div>
       <div class="elo-sw-mode-bar">
-        <button type="button" class="elo-sw-mini ${isCharge ? "is-active" : ""}" data-switch="charge">1·Chg</button>
-        <button type="button" class="elo-sw-mini ${!isCharge ? "is-active" : ""}" data-switch="discharge">2·Déch</button>
+        <button type="button" class="elo-sw-mini ${isCharge ? "is-active" : ""}" data-switch="charge">1 Chg</button>
+        <button type="button" class="elo-sw-mini ${!isCharge ? "is-active" : ""}" data-switch="discharge">2 Déch</button>
       </div>
     `;
     mountCard(card, sw.onBoard, "switch");
@@ -698,7 +698,7 @@ function renderPlugins() {
     const freeExtras = r.onBoard
       ? ""
       : `
-        <button type="button" class="elo-plugin__rotate" data-rotate-free="resistor" title="Pivoter 90° (R)" aria-label="Pivoter la résistance">&#8635;</button>
+        <button type="button" class="elo-plugin__rotate" data-rotate-free="resistor" title="Pivoter 90° (R)" aria-label="Pivoter la résistance">R</button>
         <button type="button" class="free-pin-jack free-pin-jack--a" data-socket="free-resistor-a" id="socket-free-resistor-a" aria-label="Borne A de R"></button>
         <button type="button" class="free-pin-jack free-pin-jack--b" data-socket="free-resistor-b" id="socket-free-resistor-b" aria-label="Borne B de R"></button>
       `;
@@ -706,7 +706,7 @@ function renderPlugins() {
       ${freeExtras}
       <button type="button" class="elo-plugin__remove" data-unplug="resistor" aria-label="Retirer la résistance">&times;</button>
       ${buildResistorSvg(r.orientation)}
-      <span class="real-comp-tag">R · ${formatRTag(state.rKOhm, state.rUnit)}</span>
+      <span class="real-comp-tag">R — ${formatRTag(state.rKOhm, state.rUnit)}</span>
     `;
     mountCard(card, r.onBoard, "resistor");
   }
@@ -729,7 +729,7 @@ function renderPlugins() {
     const freeExtras = p.onBoard
       ? ""
       : `
-        <button type="button" class="elo-plugin__rotate" data-rotate-free="${cfg.key}" title="Pivoter 90° (R)" aria-label="Pivoter ${cfg.label}">&#8635;</button>
+        <button type="button" class="elo-plugin__rotate" data-rotate-free="${cfg.key}" title="Pivoter 90° (R)" aria-label="Pivoter ${cfg.label}">R</button>
         <button type="button" class="free-pin-jack free-pin-jack--pos free-pin-jack--a" data-socket="free-${cfg.key}-a" id="socket-free-${cfg.key}-a" aria-label="Borne + de ${cfg.label}"></button>
         <button type="button" class="free-pin-jack free-pin-jack--b" data-socket="free-${cfg.key}-b" id="socket-free-${cfg.key}-b" aria-label="Borne - de ${cfg.label}"></button>
       `;
@@ -1073,9 +1073,9 @@ function startPluginDrag(kind, e, { fromElement = null, fromPalette = true } = {
   const labels = {
     jumper: "Jumper / Cavalier",
     switch: "Inverseur triple",
-    resistor: `Résistance ${formatRTag(state.rKOhm, state.rUnit)} · R : pivoter`,
-    c1: `Condensateur C1 (${formatCapTag(state.c1uF, state.c1Unit)}) · R : pivoter`,
-    c2: `Condensateur C2 (${formatCapTag(state.c2uF, state.c2Unit)}) · R : pivoter`,
+    resistor: `Résistance ${formatRTag(state.rKOhm, state.rUnit)} — R : pivoter`,
+    c1: `Condensateur C1 (${formatCapTag(state.c1uF, state.c1Unit)}) — R : pivoter`,
+    c2: `Condensateur C2 (${formatCapTag(state.c2uF, state.c2Unit)}) — R : pivoter`,
   };
   const plug = state.plugins[kind];
   const defaultOrient = kind === "resistor" ? "h" : (kind === "c1" || kind === "c2") ? "v" : null;
@@ -1224,14 +1224,14 @@ function renderDevices() {
     const pal = document.getElementById(`palette-${devId}`);
     const st = document.querySelector(`[data-state-for="${devId}"]`);
     if (pal) pal.classList.toggle("is-placed", dev.placed);
-    if (st) st.textContent = dev.placed ? "✓" : "+";
+    if (st) st.textContent = dev.placed ? "OK" : "+";
   });
 
   Object.entries(state.plugins).forEach(([key, plug]) => {
     const pal = document.getElementById(`palette-${key}`);
     const st = document.querySelector(`[data-state-for="${key}"]`);
     if (pal) pal.classList.toggle("is-placed", plug.placed);
-    if (st) st.textContent = plug.placed ? "✓" : "+";
+    if (st) st.textContent = plug.placed ? "OK" : "+";
   });
 }
 
@@ -1515,7 +1515,7 @@ function drawScope() {
   ctx.font = '600 9px "JetBrains Mono", ui-monospace, monospace';
   ctx.textAlign = "left";
   ctx.textBaseline = "top";
-  ctx.fillText(`CH1 ${state.scopeCoupling.toUpperCase()} · Zin ${state.scopeZinMOhm} MΩ`, padL + 5, padT + 4);
+  ctx.fillText(`CH1 ${state.scopeCoupling.toUpperCase()} — Zin ${state.scopeZinMOhm} MΩ`, padL + 5, padT + 4);
 
   const reading = getCursorReading();
 
@@ -1694,7 +1694,7 @@ function drawScope() {
     });
 
     // Bandeau LCD curseurs en haut à droite de l'écran CRT
-    const hudTxt = `Δt=${fmt(dtVal, 2)}s · ΔU=${fmt(duVal, 2)}V (${pctUs}%)`;
+    const hudTxt = `Δt=${fmt(dtVal, 2)}s — ΔU=${fmt(duVal, 2)}V (${pctUs}%)`;
     ctx.font = '600 9.5px "JetBrains Mono", ui-monospace, monospace';
     const hw = ctx.measureText(hudTxt).width + 14;
     const hx = padL + plotW - hw - 4;
@@ -1741,7 +1741,7 @@ function drawScope() {
       ctx.fill();
       ctx.stroke();
 
-      const pillText = `Δt = ${fmt(reading.dtSinceSwitch, 2)} s · ${fmt(reading.uCursor, 2)} V`;
+      const pillText = `Δt = ${fmt(reading.dtSinceSwitch, 2)} s — ${fmt(reading.uCursor, 2)} V`;
       ctx.font = '600 10px "JetBrains Mono", ui-monospace, monospace';
       const pillW = ctx.measureText(pillText).width + 12;
       const pillH = 20;
@@ -1837,7 +1837,7 @@ function updateLiveSchematic() {
   let summaryText = "";
   if (items.length > 0 && !state.shortCircuit) {
     if (iAbs > 5e-7) {
-      summaryText = `${state.switchMode === "charge" ? "Charge" : "Décharge"} · i = ${formatMicroCurrent(iAbs)}`;
+      summaryText = `${state.switchMode === "charge" ? "Charge" : "Décharge"} — i = ${formatMicroCurrent(iAbs)}`;
     } else {
       summaryText = state.switchMode === "charge" ? "Régime permanent / en attente" : "Condensateur déchargé";
     }
@@ -1947,7 +1947,7 @@ function syncAllUI() {
 
   // Oscilloscope HUD
   if (el("osc-hud-scales")) {
-    el("osc-hud-scales").textContent = `CH1: ${fmt(state.vPerDiv, state.vPerDiv < 1 ? 1 : 0)} V/div · TIME: ${fmt(state.sPerDiv, state.sPerDiv < 1 ? 1 : 0)} s/div · ${state.scopeZinMOhm} MΩ`;
+    el("osc-hud-scales").textContent = `CH1: ${fmt(state.vPerDiv, state.vPerDiv < 1 ? 1 : 0)} V/div — TIME: ${fmt(state.sPerDiv, state.sPerDiv < 1 ? 1 : 0)} s/div — ${state.scopeZinMOhm} MΩ`;
   }
   if (el("osc-probe-status")) {
     el("osc-probe-status").textContent = state.probeStatus.label;
@@ -2443,16 +2443,16 @@ function initLab06() {
 
   initAdminMode({
     labId: "lab06",
-    labTitle: "Circuit RC · Charge & Décharge",
-    labSubtitle: "Observation à l'oscilloscope MP720781 de la réponse transitoire u_C(t) et mesure de la constante de temps τ = R·C.",
+    labTitle: "Circuit RC — Charge & Décharge",
+    labSubtitle: "Observation à l'oscilloscope MP720781 de la réponse transitoire u_C(t) et mesure de la constante de temps τ = RC.",
     presets: [
       {
         id: "lab06-rc-simple",
         badge: "Transitoire τ = 1 s",
         badgeTone: "ok",
-        title: "Circuit RC simple (100 kΩ · 10 µF · τ = 1,0 s)",
+        title: "Circuit RC (100 kΩ — 10 µF — τ = 1,0 s)",
         desc: "Inverseur AOIP + résistance 100 kΩ + condensateur C1 (10 µF) sous 5 V, sonde oscilloscope CH1/COM aux bornes de C1 avec charge lancée automatiquement.",
-        tags: ["R = 100 kΩ", "C1 = 10 µF", "τ = 1,0 s", "Oscillo CH1 (1 V/div · 1 s/div)"],
+        tags: ["R = 100 kΩ", "C1 = 10 µF", "τ = 1,0 s", "Oscillo CH1 (1 V/div — 1 s/div)"],
         steps: [
           "Observez la courbe exponentielle u_C(t) grimper sur l'oscilloscope jusqu'à 5,0 V (régime permanent atteint à ~5τ = 5 s).",
           "Basculez l'inverseur sur Décharge pour observer la décroissance vers 0 V.",
@@ -2490,7 +2490,7 @@ function initLab06() {
         id: "lab06-rc-double",
         badge: "Association C1 // C2",
         badgeTone: "measure",
-        title: "Condensateurs C1 // C2 (57 µF · τ = 5,7 s)",
+        title: "Condensateurs C1 // C2 (57 µF — τ = 5,7 s)",
         desc: "C1 (10 µF) et C2 (47 µF) associés en parallèle (Ceq = 57 µF) avec R = 100 kΩ sous 5 V et base de temps ajustée à 2 s/div pour comparer la constante de temps.",
         tags: ["C1 // C2 = 57 µF", "R = 100 kΩ", "τ = 5,7 s", "Base de temps 2 s/div"],
         steps: [

@@ -17,8 +17,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js?v=admin3";
-import { EREA_ADMIN_PRESETS } from "./admin-presets.js?v=admin3";
+import { initAdminMode } from "./admin-mode.js?v=admin4";
+import { EREA_ADMIN_PRESETS } from "./admin-presets.js?v=admin4";
 
 export { EREA_CATALOG };
 
@@ -828,7 +828,7 @@ export function initEreaWorkbench({
       }
     }
     (w.pts || []).forEach((pt, idx) => {
-      html += `<circle class="wire-handle-pt" data-pt="${idx}" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="6.2"><title>Glisser pour ajuster l'angle · 2×clic pour retirer l'angle</title></circle>`;
+      html += `<circle class="wire-handle-pt" data-pt="${idx}" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="6.2"><title>Glisser pour ajuster l'angle — 2×clic pour retirer l'angle</title></circle>`;
     });
     hl.innerHTML = html;
   }
@@ -874,7 +874,7 @@ export function initEreaWorkbench({
             <path class="wire-outline" d="${d}"/>
             <path class="wire-path" d="${d}" stroke="${w.color}" ${dashAttr}/>
             <path class="wire-gloss" d="${d}" transform="translate(-0.6,-0.8)"/>
-            <path class="wire-hit" d="${d}"><title>Clic gauche : couper · Clic droit (ou glisser) : faire des angles propres</title></path>
+            <path class="wire-hit" d="${d}"><title>Clic gauche : couper — Clic droit (ou glisser) : faire des angles propres</title></path>
             ${plugSvg(pa, c1, w.color, isAir)}
             ${plugSvg(pb, c2, w.color, isAir)}
           </g>
@@ -1110,7 +1110,7 @@ export function initEreaWorkbench({
 
     if (cyls.length === 0 && powerValves.length === 0 && cmdValves.length === 0) {
       svg += `
-        <rect x="34" y="120" width="${W - 68}" height="84" rx="8" fill="rgba(251,250,246,0.85)" stroke="#d4cfc3" stroke-width="1.2" stroke-dasharray="5 5"/>
+        <rect x="34" y="120" width="${W - 68}" height="84" rx="8" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.2" stroke-dasharray="5 5"/>
         <text x="${W / 2}" y="156" text-anchor="middle" fill="#57534c" font-size="11.5" font-weight="700">
           Schéma pneumatique en direct
         </text>
@@ -1395,7 +1395,7 @@ export function initEreaWorkbench({
 
     if (!eqs.length) {
       svg += `
-        <rect x="34" y="124" width="${W - 68}" height="80" rx="8" fill="rgba(251,250,246,0.85)" stroke="#d4cfc3" stroke-width="1.2" stroke-dasharray="5 5"/>
+        <rect x="34" y="124" width="${W - 68}" height="80" rx="8" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.2" stroke-dasharray="5 5"/>
         <text x="${W / 2}" y="158" text-anchor="middle" fill="#57534c" font-size="11.5" font-weight="700">Schéma développé</text>
         <text x="${W / 2}" y="178" text-anchor="middle" fill="#868077" font-size="9.6" font-family="monospace">Câblez +24V → contacts → bobine/voyant → 0V pour afficher le folio.</text>
       `;
@@ -2307,8 +2307,6 @@ export function initEreaWorkbench({
     isLeftCollapsed = typeof force === "boolean" ? force : !isLeftCollapsed;
     $("pal").hidden = isLeftCollapsed;
     $("left-collapsed-tab").hidden = !isLeftCollapsed;
-    const ico = $("hdr-left-ico");
-    if (ico) ico.textContent = isLeftCollapsed ? "▶" : "◀";
   }
 
   function toggleRightPanel(force) {
@@ -2316,8 +2314,6 @@ export function initEreaWorkbench({
     $("right-panel").hidden = isRightCollapsed;
     $("right-splitter").hidden = isRightCollapsed;
     $("right-collapsed-tab").hidden = !isRightCollapsed;
-    const ico = $("hdr-right-ico");
-    if (ico) ico.textContent = isRightCollapsed ? "◀" : "▶";
   }
 
   $("btn-collapse-left")?.addEventListener("click", () => toggleLeftPanel(true));
@@ -2476,7 +2472,7 @@ export function initEreaWorkbench({
 
   // HISTORIQUE Ctrl+Z/Y, SAUVEGARDE JSON/LOCALSTORAGE, EXPORT & CONSIGNES
   const labId = mode === "elec" ? "lab01" : mode === "pneu" ? "lab02" : "lab03";
-  const labBadge = mode === "elec" ? "LAB 01 · EREA" : mode === "pneu" ? "LAB 02 · PNEUMATIQUE" : "LAB 03 · ÉLECTROPNEU";
+  const labBadge = mode === "elec" ? "LAB 01 — EREA" : mode === "pneu" ? "LAB 02 — PNEUMATIQUE" : "LAB 03 — ÉLECTROPNEU";
   const storage = createAutoStorage(`laboapp_erea_${mode}`);
   let lastPersistedSig = "";
 
@@ -2592,10 +2588,10 @@ export function initEreaWorkbench({
       const grp = document.createElement("div");
       grp.className = "wb-tool-group";
       grp.innerHTML = `
-        <button type="button" class="wb-mini-btn" id="btn-undo" title="Annuler (Ctrl+Z)" disabled>&#8630;</button>
-        <button type="button" class="wb-mini-btn" id="btn-redo" title="Rétablir (Ctrl+Y)" disabled>&#8631;</button>
-        <button type="button" class="wb-mini-btn" id="btn-save-json" title="Sauvegarder le montage (.json)">JSON &#8595;</button>
-        <button type="button" class="wb-mini-btn" id="btn-load-json" title="Charger un montage (.json)">&#8593;</button>
+        <button type="button" class="wb-mini-btn" id="btn-undo" title="Annuler (Ctrl+Z)" disabled>Annuler</button>
+        <button type="button" class="wb-mini-btn" id="btn-redo" title="Rétablir (Ctrl+Y)" disabled>Rétablir</button>
+        <button type="button" class="wb-mini-btn" id="btn-save-json" title="Sauvegarder le montage (.json)">Exporter</button>
+        <button type="button" class="wb-mini-btn" id="btn-load-json" title="Charger un montage (.json)">Importer</button>
       `;
       topRight.insertBefore(grp, clrWiresBtn);
       undoBtn = $("btn-undo");
@@ -2660,8 +2656,8 @@ export function initEreaWorkbench({
     const tips = document.querySelector(".erea-palette__tips");
     if (tips) {
       tips.innerHTML = `
-        <div>&bull; <b>Câble/Tuyau</b> : clic gauche couper · clic droit angles 90°</div>
-        <div>&bull; <b>R</b> pivoter · <b>Ctrl+Z / Ctrl+Y</b> annuler / rétablir</div>
+        <div><b>Câble/Tuyau</b> : clic gauche couper — clic droit angles 90°</div>
+        <div><b>R</b> pivoter — <b>Ctrl+Z / Ctrl+Y</b> annuler / rétablir</div>
       `;
     }
   }

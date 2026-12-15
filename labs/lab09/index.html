@@ -7,15 +7,15 @@
       name="description"
       content="Laboratoire 09 — Connectique industrielle TP 3 : démarrage Étoile-Triangle (KM1 ligne, KM2 étoile, KM3 triangle, temporisation KT1, relais thermique F1) sur platine à goulottes."
     />
-    <title>Labo 09 · Démarrage Étoile-Triangle (TP 3) — LaboApp</title>
+    <title>Labo 09 — Démarrage Étoile-Triangle (TP 3) — LaboApp</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="../../shared/css/base.css" />
-    <link rel="stylesheet" href="../../shared/css/shell.css" />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="../../shared/css/base.css?v=clean2" />
+    <link rel="stylesheet" href="../../shared/css/shell.css?v=clean2" />
+    <link rel="stylesheet" href="./style.css?v=clean2" />
   </head>
   <body class="erea-body">
     <div class="erea-app">
@@ -27,11 +27,9 @@
           </a>
           <span class="topbar__divider" aria-hidden="true"></span>
           <span class="erea-lab-badge">LAB 09</span>
-          <h1 class="erea-topbar__title">Connectique · TP 3 (Étoile-Triangle)</h1>
+          <h1 class="erea-topbar__title">Connectique — TP 3 (Étoile-Triangle)</h1>
 
-          <button type="button" class="erea-btn" id="hdr-toggle-left" title="Réduire / Ouvrir la palette">
-            <span id="hdr-left-ico">&#9664;</span>
-            <span>Matériel</span>
+          <button type="button" class="erea-btn" id="hdr-toggle-left" title="Réduire / Ouvrir la palette"><span>Matériel</span>
           </button>
         </div>
 
@@ -64,9 +62,7 @@
           <button type="button" class="erea-btn" id="clr-wires">Décâbler</button>
           <button type="button" class="erea-btn erea-btn--danger" id="clr-all">Réinit.</button>
           <button type="button" class="erea-btn" id="hdr-toggle-right" title="Réduire / Ouvrir le schéma">
-            <span>Schéma</span>
-            <span id="hdr-right-ico">&#9654;</span>
-          </button>
+            <span>Schéma</span></button>
         </div>
       </header>
 
@@ -76,16 +72,14 @@
       </div>
 
       <main class="erea-main">
-        <div class="erea-collapsed-tab" id="left-collapsed-tab" hidden>
-          <span class="erea-collapsed-tab__ico">&#9654;</span>
-          <span class="erea-collapsed-tab__txt">Matériel</span>
+        <div class="erea-collapsed-tab" id="left-collapsed-tab" hidden><span class="erea-collapsed-tab__txt">Matériel</span>
         </div>
 
         <aside class="erea-palette" id="pal" aria-label="Matériel industriel">
           <div class="erea-palette__head">
             <div class="erea-palette__head-row">
               <span class="erea-palette__title mono">MATÉRIEL INDUSTRIEL</span>
-              <button type="button" class="erea-mini-btn" id="btn-collapse-left">&lsaquo; Réduire</button>
+              <button type="button" class="erea-mini-btn" id="btn-collapse-left">Réduire</button>
             </div>
             <div class="erea-cats" id="pal-cats"></div>
           </div>
@@ -93,11 +87,11 @@
           <div class="erea-palette__grid" id="pl"></div>
 
           <div class="erea-palette__tips">
-            <div>&bull; <b>Goulottes</b> : routage auto orthogonal par les peignes</div>
-            <div>&bull; <b>Câble</b> : clic gauche couper · clic droit (glisser) faire des angles</div>
-            <div>&bull; <b>Séquence Y &rarr; &Delta;</b> : KM1 (ligne), KM2 (Y), KM3 (&Delta;) + KT1</div>
-            <div>&bull; <b>Verrouillage</b> : 21-22 entre KM2 et KM3 · F1 sur 95-96</div>
-            <div>&bull; <b>R / Ctrl+R</b> : pivoter · <b>Clic droit composant</b> : supprimer</div>
+            <div><b>Goulottes</b> : routage auto orthogonal par les peignes</div>
+            <div><b>Câble</b> : clic gauche couper — clic droit (glisser) faire des angles</div>
+            <div><b>Séquence Y &rarr; &Delta;</b> : KM1 (ligne), KM2 (Y), KM3 (&Delta;) + KT1</div>
+            <div><b>Verrouillage</b> : 21-22 entre KM2 et KM3 — F1 sur 95-96</div>
+            <div><b>R / Ctrl+R</b> : pivoter — <b>Clic droit composant</b> : supprimer</div>
           </div>
         </aside>
 
@@ -113,7 +107,7 @@
             <span class="indus-wire-bar__tag" id="wire-bar-tag">Fil</span>
             <button type="button" id="wire-snap-btn" class="is-active" title="Basculer entre aimantation 90° et angles libres">Snap 90° : ON</button>
             <button type="button" id="wire-add-bend-btn" title="Ajouter un coude modifiable">+ Coude</button>
-            <button type="button" id="wire-duct-btn" title="Repasser proprement par la goulotte">&#8634; Goulotte</button>
+            <button type="button" id="wire-duct-btn" title="Repasser proprement par la goulotte">Goulotte</button>
             <button type="button" id="wire-del-btn" class="is-danger" title="Supprimer ce câble">&times; Fil</button>
           </div>
 
@@ -156,7 +150,7 @@
             </div>
             <div class="erea-right-head__left">
               <button type="button" class="erea-mini-btn" id="btn-5050-right">50/50</button>
-              <button type="button" class="erea-mini-btn" id="btn-collapse-right">Réduire &rsaquo;</button>
+              <button type="button" class="erea-mini-btn" id="btn-collapse-right">Réduire</button>
             </div>
           </div>
 
@@ -187,9 +181,7 @@
           </div>
         </aside>
 
-        <div class="erea-collapsed-tab erea-collapsed-tab--right" id="right-collapsed-tab" hidden>
-          <span class="erea-collapsed-tab__ico">&#9664;</span>
-          <span class="erea-collapsed-tab__txt">Schéma</span>
+        <div class="erea-collapsed-tab erea-collapsed-tab--right" id="right-collapsed-tab" hidden><span class="erea-collapsed-tab__txt">Schéma</span>
         </div>
       </main>
     </div>
@@ -209,6 +201,6 @@
     </div>
 
     <div id="gh" aria-hidden="true"></div>
-    <script type="module" src="./app.js?v=admin3"></script>
+    <script type="module" src="./app.js?v=admin4"></script>
   </body>
 </html>

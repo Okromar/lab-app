@@ -395,7 +395,7 @@ export const INDUS_ADMIN_PRESETS = {
       id: "lab07-bornier-sectionneur",
       badge: "Diagnostic Bornier",
       badgeTone: "warn",
-      title: "Test Bornier Wago · Sectionneur X22:1 ouvert + Pontage X21",
+      title: "Test Bornier Wago — Sectionneur X22:1 ouvert + Pontage X21",
       desc: "Montage auto-maintien identique au Test 1 mais avec le sectionneur orange Wago X22:1 volontairement ouvert et un peigne de pontage posé entre X21:1 et X21:2.",
       tags: ["Sectionneur X22:1 OUVERT", "Pontage Wago X21:1-2", "LEDs X22 ↔ P2_X22"],
       steps: [
@@ -546,7 +546,7 @@ export const INDUS_ADMIN_PRESETS = {
       id: "lab09-yd-complet",
       badge: "Fonctionnel",
       badgeTone: "ok",
-      title: "Démarrage Étoile-Triangle complet (Y → Δ · 3,0 s)",
+      title: "Démarrage Étoile-Triangle complet (Y → Δ — 3,0 s)",
       desc: "Séquence complète 3 contacteurs : KM1 (Ligne) + KT1 (3 s) + KM2 (Étoile Y via KT1.55-56) puis bascule automatique sur KM3 (Triangle Δ via KT1.67-68) avec verrouillage croisé KM2/KM3 et protection thermique F1.",
       tags: ["KM1 Ligne", "KM2 Étoile (55-56)", "KM3 Triangle (67-68)", "KT1 (3,0 s)", "F1 + H1/H2"],
       steps: [

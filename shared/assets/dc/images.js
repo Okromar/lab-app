@@ -314,7 +314,7 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
     svgEl.innerHTML = `
       ${gridDefs}
       <g>
-        <rect x="26" y="24" width="${W - 52}" height="${H - 48}" rx="8" fill="rgba(251,250,246,0.78)" stroke="#d4cfc3" stroke-width="1.2" stroke-dasharray="5 5" />
+        <rect x="26" y="24" width="${W - 52}" height="${H - 48}" rx="8" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.2" stroke-dasharray="5 5" />
         <text x="${W / 2}" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#57534c">
           Schéma équivalent en direct
         </text>
@@ -584,7 +584,7 @@ export function renderLiveSchematic(svgEl, statusEl, snapshot) {
   if (shortCircuit) {
     out += `
       <rect x="${W / 2 - 74}" y="${midY - 12}" width="148" height="24" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5" />
-      <text x="${W / 2}" y="${midY + 3.5}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#b91c1c">⚡ COURT-CIRCUIT</text>
+      <text x="${W / 2}" y="${midY + 3.5}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="9.2" font-weight="800" fill="#b91c1c">COURT-CIRCUIT</text>
     `;
   }
 
