@@ -97,7 +97,7 @@ export function buildDrawers(eng) {
     v32s: (c) => {
       const p = !!c.pressed;
       return `
-        <text x="56" y="13" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">${c.id} · ${c.cyl || "A"}${c.end ?? 0}</text>
+        <text x="56" y="13" text-anchor="middle" fill="#111827" font-size="10.5" font-weight="700">${c.id} — ${c.cyl || "A"}${c.end ?? 0}</text>
         <rect x="20" y="20" width="36" height="32" fill="${p ? "#bbf7d0" : "#ffffff"}" stroke="#111827" stroke-width="1.8"/>
         <rect x="56" y="20" width="36" height="32" fill="${!p ? "#f8fafc" : "#ffffff"}" stroke="#111827" stroke-width="1.8"/>
         ${arrowPath("M30,48 L44,24")}
@@ -341,7 +341,7 @@ export function buildDrawers(eng) {
         <line x1="32" y1="32" x2="${(32 + 13 * Math.cos(a)).toFixed(1)}" y2="${(32 + 13 * Math.sin(a)).toFixed(1)}" stroke="#dc2626" stroke-width="2.2" stroke-linecap="round"/>
         <circle cx="32" cy="32" r="2.2" fill="#111827"/>
         <text x="98" y="27" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">AIR COMPRIMÉ</text>
-        <text x="98" y="42" text-anchor="middle" fill="${eng.power ? "#38bdf8" : "#94a3b8"}" font-size="9.5" font-family="monospace" font-weight="700">${eng.power ? "6.0 BAR · ON" : "0.0 BAR · OFF"}</text>
+        <text x="98" y="42" text-anchor="middle" fill="${eng.power ? "#38bdf8" : "#94a3b8"}" font-size="9.5" font-family="monospace" font-weight="700">${eng.power ? "6.0 BAR — ON" : "0.0 BAR — OFF"}</text>
         <text x="98" y="54" text-anchor="middle" fill="#cbd5e1" font-size="7.5">Sortie unique (FRL)</text>
         <rect x="69" y="62" width="14" height="8" rx="1.5" fill="#94a3b8" stroke="#111827" stroke-width="1.1"/>
         ${ln(76, 70, 76, 80, eng.power ? "#0284c7" : "#64748b", 3.4)}
@@ -369,7 +369,7 @@ export function buildDrawers(eng) {
         <rect x="126" y="28" width="10" height="36" rx="1.5" fill="#1e293b"/>
         <rect x="${(p + 8).toFixed(1)}" y="42" width="98" height="8" fill="#d5dbe3" stroke="#111827" stroke-width="1.4"/>
         <rect x="${(p + 106).toFixed(1)}" y="39" width="9" height="14" rx="2" fill="#64748b" stroke="#111827" stroke-width="1.2"/>
-        <text x="75" y="79" text-anchor="middle" fill="#111827" font-size="11" font-weight="700">Vérin ${c.id} · ${c.single ? "SE" : "DE"} (${Math.round(c.pos * 100)}%)</text>
+        <text x="75" y="79" text-anchor="middle" fill="#111827" font-size="11" font-weight="700">Vérin ${c.id} — ${c.single ? "SE" : "DE"} (${Math.round(c.pos * 100)}%)</text>
       `;
     },
 
@@ -378,7 +378,7 @@ export function buildDrawers(eng) {
       const a = c.s === 1;
       const conf = !!c.conflict;
       let s = `
-        <text x="95" y="12" text-anchor="middle" fill="${conf ? "#b45309" : "#111827"}" font-size="11" font-weight="700">${c.id}${conf ? " ⚠ CONFLIT" : ""}</text>
+        <text x="95" y="12" text-anchor="middle" fill="${conf ? "#b45309" : "#111827"}" font-size="11" font-weight="700">${c.id}${conf ? " [CONFLIT]" : ""}</text>
         ${ln(65, 14, 65, 30, "#0284c7", 3)}
         ${ln(125, 14, 125, 30, "#0284c7", 3)}
         ${ln(95, 94, 95, 80, "#0284c7", 3)}
@@ -447,7 +447,7 @@ export function buildDrawers(eng) {
       ${ln(20, 68, 20, 52, "#0284c7", 3)}
       ${ln(100, 68, 100, 52, "#0284c7", 3)}
       <rect x="14" y="26" width="92" height="30" rx="5" fill="${c.on ? "#bae6fd" : "#f8fafc"}" stroke="${c.on ? "#0284c7" : "#0369a1"}" stroke-width="1.8"/>
-      <text x="60" y="45" text-anchor="middle" fill="#0c4a6e" font-size="11.5" font-weight="800">${c.id} · ET (&amp;)</text>
+      <text x="60" y="45" text-anchor="middle" fill="#0c4a6e" font-size="11.5" font-weight="800">${c.id} — ET (&amp;)</text>
     `,
 
     pneu_or: (c) => `
@@ -455,7 +455,7 @@ export function buildDrawers(eng) {
       ${ln(20, 68, 20, 52, "#0284c7", 3)}
       ${ln(100, 68, 100, 52, "#0284c7", 3)}
       <rect x="14" y="26" width="92" height="30" rx="5" fill="${c.on ? "#bae6fd" : "#f8fafc"}" stroke="${c.on ? "#0284c7" : "#0369a1"}" stroke-width="1.8"/>
-      <text x="60" y="45" text-anchor="middle" fill="#0c4a6e" font-size="11.5" font-weight="800">${c.id} · OU (≥1)</text>
+      <text x="60" y="45" text-anchor="middle" fill="#0c4a6e" font-size="11.5" font-weight="800">${c.id} — OU (≥1)</text>
     `,
   };
   DR.v52e = DR.v52;

@@ -15,7 +15,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin3";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin4";
 
 const COLS = 12;
 const ROWS = 10;
@@ -52,11 +52,11 @@ const BOARD_SOCKETS = [];
 for (let c = 0; c < COLS; c += 1) {
   const id1 = `red1-${c}`;
   BOARD_SOCKETS.push(id1);
-  BOARD_SOCKET_POS.set(id1, { x: colX(c), y: RED1_Y, label: `Rail rouge 1 · col ${c + 1}` });
+  BOARD_SOCKET_POS.set(id1, { x: colX(c), y: RED1_Y, label: `Rail rouge 1 — col ${c + 1}` });
 
   const id2 = `red2-${c}`;
   BOARD_SOCKETS.push(id2);
-  BOARD_SOCKET_POS.set(id2, { x: colX(c), y: RED2_Y, label: `Rail rouge 2 · col ${c + 1}` });
+  BOARD_SOCKET_POS.set(id2, { x: colX(c), y: RED2_Y, label: `Rail rouge 2 — col ${c + 1}` });
 }
 
 for (let r = 0; r < ROWS; r += 1) {
@@ -70,7 +70,7 @@ for (let r = 0; r < ROWS; r += 1) {
 for (let c = 0; c < COLS; c += 1) {
   const idB = `blue-${c}`;
   BOARD_SOCKETS.push(idB);
-  BOARD_SOCKET_POS.set(idB, { x: colX(c), y: BLUE_Y, label: `Rail bleu 0V · col ${c + 1}` });
+  BOARD_SOCKET_POS.set(idB, { x: colX(c), y: BLUE_Y, label: `Rail bleu 0V — col ${c + 1}` });
 }
 
 const DEVICE_SOCKETS = [
@@ -654,7 +654,7 @@ function renderPlugins() {
     const freeExtras = sw.onBoard
       ? ""
       : `
-        <button type="button" class="elo-plugin__rotate" data-rotate-free="switch" title="Pivoter 90° (R)" aria-label="Pivoter l'interrupteur">&#8635;</button>
+        <button type="button" class="elo-plugin__rotate" data-rotate-free="switch" title="Pivoter 90° (R)" aria-label="Pivoter l'interrupteur">R</button>
         <button type="button" class="free-pin-jack free-pin-jack--pos free-pin-jack--a" data-socket="free-switch-a" id="socket-free-switch-a" aria-label="Borne A interrupteur"></button>
         <button type="button" class="free-pin-jack free-pin-jack--b" data-socket="free-switch-b" id="socket-free-switch-b" aria-label="Borne B interrupteur"></button>
       `;
@@ -1064,13 +1064,13 @@ function renderDevices() {
     const pal = document.getElementById(`palette-${devId}`);
     const st = document.querySelector(`[data-state-for="${devId}"]`);
     if (pal) pal.classList.toggle("is-placed", dev.placed);
-    if (st) st.textContent = dev.placed ? "✓" : "+";
+    if (st) st.textContent = dev.placed ? "OK" : "+";
   });
 
   const swPal = document.getElementById("palette-switch");
   const swSt = document.querySelector('[data-state-for="switch"]');
   if (swPal) swPal.classList.toggle("is-placed", state.plugins.switch.placed);
-  if (swSt) swSt.textContent = state.plugins.switch.placed ? "✓" : "+";
+  if (swSt) swSt.textContent = state.plugins.switch.placed ? "OK" : "+";
 }
 
 function placeDevice(devId, x = null, y = null) {
@@ -1117,7 +1117,7 @@ function updateLampVisual() {
   if (glass) {
     glass.setAttribute("fill", bright > 0.06 ? `rgba(254, 243, 199, ${(0.65 + bright * 0.3).toFixed(2)})` : "rgba(241, 245, 249, 0.72)");
   }
-  if (caption) caption.textContent = `6 V · ${fmt(state.lampPower, 2)} W`;
+  if (caption) caption.textContent = `6 V — ${fmt(state.lampPower, 2)} W`;
 }
 
 function updateLiveSchematic() {
@@ -1556,7 +1556,7 @@ document.addEventListener("DOMContentLoaded", () => {
         badgeTone: "measure",
         title: "Mesure R_pile (Pile 9 V + Boîte à décades 10 Ω)",
         desc: "Pile 9 V câblée via l'interrupteur (fermé) et DMM-2 en ampèremètre (mA) sur la boîte à décades réglée à 10 Ω, avec DMM-1 en voltmètre aux bornes de la pile.",
-        tags: ["Pile 9 V", "Décade 10 Ω", "Interrupteur", "DMM-1 (V) · DMM-2 (mA)"],
+        tags: ["Pile 9 V", "Décade 10 Ω", "Interrupteur", "DMM-1 (V) — DMM-2 (mA)"],
         steps: [
           "Relevez la tension en charge sur DMM-1 (~7,63 V) et le courant sur DMM-2 (~763 mA).",
           "Ouvrez l'interrupteur sur la platine pour mesurer la fem à vide E = 9,000 V.",

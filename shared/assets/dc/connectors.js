@@ -289,7 +289,7 @@ export function createCableManager({
       h.setAttribute("r", "6.4");
       h.dataset.pt = String(idx);
       const title = document.createElementNS(SVG_NS, "title");
-      title.textContent = "Glisser pour ajuster l'angle · 2×clic pour retirer l'angle";
+      title.textContent = "Glisser pour ajuster l'angle — 2×clic pour retirer l'angle";
       h.appendChild(title);
       handlesGroupEl.appendChild(h);
     });
@@ -388,7 +388,7 @@ export function createCableManager({
       hit.setAttribute("class", "wire-hit");
       hit.dataset.wireId = String(wire.id);
       const title = document.createElementNS(SVG_NS, "title");
-      title.textContent = "Clic gauche : couper · Clic droit (ou glisser) : faire des angles propres";
+      title.textContent = "Clic gauche : couper — Clic droit (ou glisser) : faire des angles propres";
       hit.appendChild(title);
       g.appendChild(hit);
 
@@ -502,7 +502,7 @@ export function createCableManager({
       return;
     }
 
-    // 3) Câble existant (.wire-hit) : clic gauche = COUPE · clic droit = ANGLES PROPRES
+    // 3) Câble existant (.wire-hit) : clic gauche = COUPE — clic droit = ANGLES PROPRES
     const hitEl = e.target.closest?.(".wire-hit");
     if (hitEl) {
       const wireId = Number(hitEl.dataset.wireId);
@@ -745,8 +745,8 @@ export function createCableManager({
     const grp = document.createElement("div");
     grp.className = "wb-tool-group";
     grp.innerHTML = `
-      <button type="button" class="wb-mini-btn" id="btn-dc-undo" title="Annuler le dernier cordon (Ctrl+Z)" disabled>&#8630;</button>
-      <button type="button" class="wb-mini-btn" id="btn-dc-redo" title="Rétablir le cordon (Ctrl+Y)" disabled>&#8631;</button>
+      <button type="button" class="wb-mini-btn" id="btn-dc-undo" title="Annuler le dernier cordon (Ctrl+Z)" disabled>Annuler</button>
+      <button type="button" class="wb-mini-btn" id="btn-dc-redo" title="Rétablir le cordon (Ctrl+Y)" disabled>Rétablir</button>
     `;
     topNav.insertBefore(grp, topNav.firstChild);
     undoBtn = document.getElementById("btn-dc-undo");
@@ -766,7 +766,7 @@ export function createCableManager({
     schHead.appendChild(expGrp);
     const buildDcExportOpts = () => ({
       svgEl: document.getElementById("live-schematic-svg"),
-      labBadge: dcLabId.toUpperCase().replace("LAB", "LAB ") + " · DC",
+      labBadge: dcLabId.toUpperCase().replace("LAB", "LAB ") + " — DC",
       title: document.querySelector(".bench-topbar__title, [data-topbar-context]")?.textContent?.trim() || "Schéma DC",
       subtitle: "Schéma équivalent relevé en direct sur platine 120 points",
       notesText: document.getElementById("live-schematic-status")?.textContent || "",

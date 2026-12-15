@@ -93,8 +93,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js?v=admin3";
-import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin3";
+import { initAdminMode } from "./admin-mode.js?v=admin4";
+import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin4";
 
 export { DUCTS, INDUS_CATALOG };
 
@@ -212,11 +212,11 @@ class IndusEngine {
   /** Mesure de continuité / résistance entre deux bornes (hors tension) */
   measureContinuity(termA, termB) {
     if (!termA || !termB) return { status: "WAIT", label: "Cliquer 2 bornes" };
-    if (termA === termB) return { status: "BIP", label: "0.0 Ω · BIP" };
+    if (termA === termB) return { status: "BIP", label: "0.0 Ω — BIP" };
 
     const find = this.buildConductivityUF(false);
     if (find(termA) === find(termB)) {
-      return { status: "BIP", label: "0.2 Ω · BIP CONTINUITÉ" };
+      return { status: "BIP", label: "0.2 Ω — BIP CONTINUITÉ" };
     }
 
     // Construire graphe avec impédances des bobines / voyants pour détection de charge
@@ -262,7 +262,7 @@ class IndusEngine {
         }
       }
     }
-    return { status: "OL", label: "OL · Circuit ouvert" };
+    return { status: "OL", label: "OL — Circuit ouvert" };
   }
 
   step(dt) {
@@ -839,7 +839,7 @@ export function initIndusWorkbench({
     }
     // Poignées d'angle déplaçables (sommets intermédiaires)
     (w.pts || []).forEach((pt, idx) => {
-      html += `<circle class="wire-handle-pt" data-pt="${idx}" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="6.2"><title>Glisser pour modifier l'angle · 2×clic pour retirer l'angle</title></circle>`;
+      html += `<circle class="wire-handle-pt" data-pt="${idx}" cx="${pt[0].toFixed(1)}" cy="${pt[1].toFixed(1)}" r="6.2"><title>Glisser pour modifier l'angle — 2×clic pour retirer l'angle</title></circle>`;
     });
     hl.innerHTML = html;
   }
@@ -867,7 +867,7 @@ export function initIndusWorkbench({
             <path class="wire-outline" d="${d}"/>
             <path class="wire-path" d="${d}" stroke="${w.color}" ${peDash}/>
             <path class="wire-gloss" d="${d}" transform="translate(-0.4,-0.6)"/>
-            <path class="wire-hit" d="${d}"><title>Clic gauche : couper le câble · Clic droit (ou glisser) : angles propres</title></path>
+            <path class="wire-hit" d="${d}"><title>Clic gauche : couper le câble — Clic droit (ou glisser) : angles propres</title></path>
             ${fA}
             ${fB}
           </g>
@@ -1058,7 +1058,7 @@ export function initIndusWorkbench({
       <rect x="0" y="0" width="${W}" height="${H}" fill="#fbfaf6"/>
       <rect x="4" y="22" width="${W - 8}" height="${H - 26}" rx="4" fill="url(#indusPwrGrid)" stroke="#e2ddd2" stroke-width="1"/>
       <rect x="0" y="0" width="${W}" height="20" fill="#f3f0e8" stroke="#e3ded3" stroke-width="1"/>
-      <text x="10" y="13.5" fill="#0f6b5e" font-size="9" font-weight="700" font-family="monospace">SCHÉMA DE PUISSANCE TRIPHASÉ 400 V · ${labKind === "tp2" ? "2 SENS (KM1/KM2)" : "ÉTOILE-TRIANGLE (Y → Δ)"}</text>
+      <text x="10" y="13.5" fill="#0f6b5e" font-size="9" font-weight="700" font-family="monospace">SCHÉMA DE PUISSANCE TRIPHASÉ 400 V — ${labKind === "tp2" ? "2 SENS (KM1/KM2)" : "ÉTOILE-TRIANGLE (Y → Δ)"}</text>
     `;
 
     // Jeu de barres L1 / L2 / L3 / PE en haut
@@ -1208,7 +1208,7 @@ export function initIndusWorkbench({
       <text x="252" y="321" fill="#94a3b8" font-size="7.5" font-family="monospace" font-weight="700">M3~ : ${motor?.mode || "ARRÊT"}</text>
       <text x="444" y="321" text-anchor="end" fill="${curA > 20 ? "#fca5a5" : "#6ee7b7"}" font-size="8.6" font-family="monospace" font-weight="800">I = ${curA.toFixed(1)} A</text>
       <text x="252" y="336" fill="#fbbf24" font-size="7.2" font-family="monospace">Pic mesuré : ${peakA.toFixed(1)} A</text>
-      <text x="444" y="336" text-anchor="end" fill="#cbd5e1" font-size="7.2" font-family="monospace">${labKind === "tp3" ? "Y: ~14A (÷3) vs Dir: 42A" : "In = 7.2 A · Direct"}</text>
+      <text x="444" y="336" text-anchor="end" fill="#cbd5e1" font-size="7.2" font-family="monospace">${labKind === "tp3" ? "Y: ~14A (÷3) vs Dir: 42A" : "In = 7.2 A — Direct"}</text>
     `;
 
     folio.innerHTML = svg;
@@ -1244,7 +1244,7 @@ export function initIndusWorkbench({
       <rect x="0" y="0" width="${W}" height="${H}" fill="#fbfaf6"/>
       <rect x="4" y="22" width="${W - 8}" height="${H - 26}" rx="4" fill="url(#indusFolioGrid)" stroke="#e2ddd2" stroke-width="1"/>
       <rect x="0" y="0" width="${W}" height="20" fill="#f3f0e8" stroke="#e3ded3" stroke-width="1"/>
-      <text x="10" y="13.5" fill="#0f6b5e" font-size="9" font-weight="700" font-family="monospace">SCHÉMA DE COMMANDE · BORNES, BORNIERS &amp; POTENCES</text>
+      <text x="10" y="13.5" fill="#0f6b5e" font-size="9" font-weight="700" font-family="monospace">SCHÉMA DE COMMANDE — BORNES, BORNIERS &amp; POTENCES</text>
       <line x1="38" y1="${topY}" x2="${W - 16}" y2="${topY}" stroke="${pw ? "#dc2626" : "#b91c1c"}" stroke-width="2.4"/>
       <text x="8" y="${topY + 4}" fill="#b91c1c" font-size="9.5" font-family="monospace" font-weight="800">L / +</text>
       <line x1="38" y1="${botY}" x2="${W - 16}" y2="${botY}" stroke="#1d4ed8" stroke-width="2.4"/>
@@ -1253,7 +1253,7 @@ export function initIndusWorkbench({
 
     if (!branches.length) {
       svg += `
-        <rect x="34" y="122" width="${W - 68}" height="82" rx="8" fill="rgba(251,250,246,0.86)" stroke="#d4cfc3" stroke-width="1.2" stroke-dasharray="5 5"/>
+        <rect x="34" y="122" width="${W - 68}" height="82" rx="8" fill="#ffffff" stroke="#cfd5dd" stroke-width="1.2" stroke-dasharray="5 5"/>
         <text x="${W / 2}" y="156" text-anchor="middle" fill="#57534c" font-size="11.5" font-weight="700">
           Câblez depuis X21 (1:L, 4:N) via Q0/Q1, boutons et contacteurs.
         </text>
@@ -1395,7 +1395,7 @@ export function initIndusWorkbench({
           const ref = xrefs.get(branch.comp.id);
           if (ref && (ref.no.length || ref.nf.length)) {
             const py = botY + 14;
-            const fmtRef = (s) => s.replace(" (col.", "·").replace(")", "");
+            const fmtRef = (s) => s.replace(" (col.", " / ").replace(")", "");
             const noList = ref.no.slice(0, 3).map(fmtRef);
             const nfList = ref.nf.slice(0, 3).map(fmtRef);
             const rows = Math.max(1, noList.length, nfList.length);
@@ -1436,7 +1436,7 @@ export function initIndusWorkbench({
           usedX22.push(`X22:${i}`);
         }
       }
-      if (usedX22.length) lines.push(`Bornier utilisé : ${usedX22.join(" · ")}`);
+      if (usedX22.length) lines.push(`Bornier utilisé : ${usedX22.join(" — ")}`);
       const activeBridges = [];
       const openKnivesList = [];
       for (const c of eng.comps) {
@@ -1449,8 +1449,8 @@ export function initIndusWorkbench({
           }
         }
       }
-      if (activeBridges.length) lines.push(`Pontages Wago : ${activeBridges.join(" · ")}`);
-      if (openKnivesList.length) lines.push(`Sectionneurs ouverts : ${openKnivesList.join(" · ")}`);
+      if (activeBridges.length) lines.push(`Pontages Wago : ${activeBridges.join(" — ")}`);
+      if (openKnivesList.length) lines.push(`Sectionneurs ouverts : ${openKnivesList.join(" — ")}`);
       xrefBox.textContent = lines.length ? lines.join("\n") : "Aucune bobine avec contacts croisés détectée pour l'instant.";
     }
   }
@@ -1557,7 +1557,7 @@ export function initIndusWorkbench({
       return;
     }
     if (!probeB) {
-      info.textContent = `Pointe 1 : ${probeA} · cliquez pointe 2`;
+      info.textContent = `Pointe 1 : ${probeA} — cliquez pointe 2`;
       lcd.textContent = "Attente…";
       lcd.classList.remove("is-short");
       return;
@@ -1722,15 +1722,15 @@ export function initIndusWorkbench({
         playIndusSound("trip");
         showMsg(
           comp.resetMode === "A"
-            ? `Défaut thermique ${comp.id} simulé (95-96 ouvert · 97-98 fermé) — réarmement auto dans 3 s.`
-            : `Défaut thermique ${comp.id} simulé (95-96 ouvert · 97-98 fermé) — appuyez sur RESET bleu.`
+            ? `Défaut thermique ${comp.id} simulé (95-96 ouvert — 97-98 fermé) — réarmement auto dans 3 s.`
+            : `Défaut thermique ${comp.id} simulé (95-96 ouvert — 97-98 fermé) — appuyez sur RESET bleu.`
         );
       } else if (action === "thermal-reset") {
         if (comp.tripped) {
           comp.tripped = false;
           comp._autoResetT = 0;
           playIndusSound("breaker");
-          showMsg(`Relais thermique ${comp.id} réarmé (95-96 fermé · 97-98 ouvert).`);
+          showMsg(`Relais thermique ${comp.id} réarmé (95-96 fermé — 97-98 ouvert).`);
         } else {
           playIndusSound("btn");
         }
@@ -1903,7 +1903,7 @@ export function initIndusWorkbench({
     panStart = { x: sp.x - panX, y: sp.y - panY };
   });
 
-  // Double-clic sur une poignée d'angle -> retire ce coude · Double-clic sur composant -> renommer
+  // Double-clic sur une poignée d'angle -> retire ce coude — Double-clic sur composant -> renommer
   sv.addEventListener("dblclick", (e) => {
     const hPt = e.target.closest(".wire-handle-pt");
     if (hPt && selectedWireIdx >= 0 && !isLockedByPower()) {
@@ -2308,8 +2308,6 @@ export function initIndusWorkbench({
     isLeftCollapsed = typeof force === "boolean" ? force : !isLeftCollapsed;
     $("pal").hidden = isLeftCollapsed;
     $("left-collapsed-tab").hidden = !isLeftCollapsed;
-    const ico = $("hdr-left-ico");
-    if (ico) ico.textContent = isLeftCollapsed ? "▶" : "◀";
   }
 
   function toggleRightPanel(force) {
@@ -2317,8 +2315,6 @@ export function initIndusWorkbench({
     $("right-panel").hidden = isRightCollapsed;
     $("right-splitter").hidden = isRightCollapsed;
     $("right-collapsed-tab").hidden = !isRightCollapsed;
-    const ico = $("hdr-right-ico");
-    if (ico) ico.textContent = isRightCollapsed ? "◀" : "▶";
   }
 
   $("btn-collapse-left")?.addEventListener("click", () => toggleLeftPanel(true));
@@ -2475,7 +2471,7 @@ export function initIndusWorkbench({
           } else if (c.type === "thermal") {
             items.push(`<div class="erea-diag-item ${c.tripped ? "" : "is-active"}"><b>${c.id}</b><span>${c.tripped ? "DÉFAUT" : `OK (${c.resetMode || "H"})`}</span></div>`);
           } else if (c.type === "motor3") {
-            const iTxt = c.currentA > 0.05 ? ` · ${c.currentA.toFixed(1)} A` : "";
+            const iTxt = c.currentA > 0.05 ? ` — ${c.currentA.toFixed(1)} A` : "";
             items.push(`<div class="erea-diag-item ${c.dir ? "is-active" : ""}"><b>${c.id}</b><span>${c.mode || "ARRÊT"}${iTxt}</span></div>`);
           } else if (c.on || c.manualPush) {
             items.push(`<div class="erea-diag-item is-active"><b>${c.id}</b><span>${c.on ? "ON" : "TEST"}</span></div>`);
@@ -2502,7 +2498,7 @@ export function initIndusWorkbench({
 
   // 11. HISTORIQUE Ctrl+Z/Y, SAUVEGARDE JSON/LOCALSTORAGE, EXPORT & CONSIGNES
   const labId = labKind === "tp1" ? "lab07" : labKind === "tp2" ? "lab08" : "lab09";
-  const labBadge = labKind === "tp1" ? "LAB 07 · TP 1" : labKind === "tp2" ? "LAB 08 · TP 2" : "LAB 09 · TP 3";
+  const labBadge = labKind === "tp1" ? "LAB 07 — TP 1" : labKind === "tp2" ? "LAB 08 — TP 2" : "LAB 09 — TP 3";
   const storage = createAutoStorage(`laboapp_indus_${labKind}`);
   let lastPersistedSig = "";
 
@@ -2635,10 +2631,10 @@ export function initIndusWorkbench({
       const grp = document.createElement("div");
       grp.className = "wb-tool-group";
       grp.innerHTML = `
-        <button type="button" class="wb-mini-btn" id="btn-undo" title="Annuler (Ctrl+Z)" disabled>&#8630;</button>
-        <button type="button" class="wb-mini-btn" id="btn-redo" title="Rétablir (Ctrl+Y)" disabled>&#8631;</button>
-        <button type="button" class="wb-mini-btn" id="btn-save-json" title="Sauvegarder le câblage (.json)">JSON &#8595;</button>
-        <button type="button" class="wb-mini-btn" id="btn-load-json" title="Charger un câblage (.json)">&#8593;</button>
+        <button type="button" class="wb-mini-btn" id="btn-undo" title="Annuler (Ctrl+Z)" disabled>Annuler</button>
+        <button type="button" class="wb-mini-btn" id="btn-redo" title="Rétablir (Ctrl+Y)" disabled>Rétablir</button>
+        <button type="button" class="wb-mini-btn" id="btn-save-json" title="Sauvegarder le câblage (.json)">Exporter</button>
+        <button type="button" class="wb-mini-btn" id="btn-load-json" title="Charger un câblage (.json)">Importer</button>
       `;
       topRight.insertBefore(grp, clrWiresBtn);
       undoBtn = $("btn-undo");
@@ -2705,7 +2701,7 @@ export function initIndusWorkbench({
         svgEl: $("folio-svg"),
         labBadge,
         title: document.querySelector(".erea-topbar__title")?.textContent?.trim() || "Schéma industriel",
-        subtitle: rightFolioTab === "pwr" ? "Schéma de puissance triphasé 400 V" : "Schéma de commande développé · Bornes, Borniers X22 & Potences",
+        subtitle: rightFolioTab === "pwr" ? "Schéma de puissance triphasé 400 V" : "Schéma de commande développé — Bornes, Borniers X22 & Potences",
         notesText: $("eq-readonly")?.textContent || "",
         filename: `${labId}-${rightFolioTab === "pwr" ? "puissance" : "commande"}.svg`,
       });
@@ -2723,8 +2719,8 @@ export function initIndusWorkbench({
     const tips = document.querySelector(".erea-palette__tips");
     if (tips) {
       tips.innerHTML = `
-        <div>&bull; <b>Câble</b> : clic gauche couper · clic droit angles 90°</div>
-        <div>&bull; <b>R</b> pivoter · <b>Ctrl+Z / Ctrl+Y</b> annuler / rétablir</div>
+        <div><b>Câble</b> : clic gauche couper — clic droit angles 90°</div>
+        <div><b>R</b> pivoter — <b>Ctrl+Z / Ctrl+Y</b> annuler / rétablir</div>
       `;
     }
   }

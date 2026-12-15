@@ -101,7 +101,7 @@ export function createTerminal(container, options) {
 }
 
 /**
- * Crée une jauge linéaire simple.
+ * Crée une jauge linéaire.
  * @param {HTMLElement} container
  * @param {{ label?: string, min?: number, max?: number, unit?: string, decimals?: number }} [options]
  */

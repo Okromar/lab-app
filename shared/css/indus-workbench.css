@@ -56,7 +56,7 @@
 .indus-wire-bar button.is-active {
   background-color: var(--color-ink);
   border-color: var(--color-ink);
-  color: #faf9f6;
+  color: #ffffff;
 }
 
 .indus-wire-bar button.is-danger:hover {
@@ -76,7 +76,7 @@
   align-items: center;
   gap: 0.6rem;
   background-color: #1b1a17;
-  color: #faf9f6;
+  color: #ffffff;
   border: 1px solid #3c3a35;
   border-radius: 10px;
   padding: 6px 12px;
@@ -194,7 +194,7 @@
 }
 
 .comp-action-btn:hover {
-  filter: brightness(1.13) drop-shadow(0 0 2.5px rgba(255, 255, 255, 0.35));
+  filter: brightness(1.1);
 }
 
 .comp-action-btn:active {
@@ -247,7 +247,7 @@
   stroke: #0f6b5e;
   stroke-width: 3px;
   fill: #a7f3d0;
-  filter: drop-shadow(0 0 3.5px rgba(15, 107, 94, 0.75));
+  opacity: 0.9;
 }
 
 .tb-bridge-slot:hover .tb-bridge-hint {
@@ -266,7 +266,7 @@
 /* Tableau des références croisées / borniers */
 .indus-xref-list {
   padding: 0.52rem 0.78rem;
-  background-color: #fcfbf8;
+  background-color: #ffffff;
   font-family: var(--font-mono);
   font-size: 0.67rem;
   line-height: 1.5;

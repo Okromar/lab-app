@@ -15,7 +15,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin3";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin4";
 
 const COLS = 12;
 const ROWS = 10;
@@ -42,11 +42,11 @@ const BOARD_SOCKETS = [];
 for (let c = 0; c < COLS; c += 1) {
   const id1 = `red1-${c}`;
   BOARD_SOCKETS.push(id1);
-  BOARD_SOCKET_POS.set(id1, { x: colX(c), y: RED1_Y, label: `Rail rouge 1 · col ${c + 1}` });
+  BOARD_SOCKET_POS.set(id1, { x: colX(c), y: RED1_Y, label: `Rail rouge 1 — col ${c + 1}` });
 
   const id2 = `red2-${c}`;
   BOARD_SOCKETS.push(id2);
-  BOARD_SOCKET_POS.set(id2, { x: colX(c), y: RED2_Y, label: `Rail rouge 2 · col ${c + 1}` });
+  BOARD_SOCKET_POS.set(id2, { x: colX(c), y: RED2_Y, label: `Rail rouge 2 — col ${c + 1}` });
 }
 
 for (let r = 0; r < ROWS; r += 1) {
@@ -60,7 +60,7 @@ for (let r = 0; r < ROWS; r += 1) {
 for (let c = 0; c < COLS; c += 1) {
   const idB = `blue-${c}`;
   BOARD_SOCKETS.push(idB);
-  BOARD_SOCKET_POS.set(idB, { x: colX(c), y: BLUE_Y, label: `Rail bleu 0V · col ${c + 1}` });
+  BOARD_SOCKET_POS.set(idB, { x: colX(c), y: BLUE_Y, label: `Rail bleu 0V — col ${c + 1}` });
 }
 
 const DEVICE_SOCKETS = [
@@ -555,7 +555,7 @@ function renderPlugins() {
     const freeExtras = p.onBoard
       ? ""
       : `
-        <button type="button" class="elo-plugin__rotate" data-rotate-free="${key}" title="Pivoter 90° (R)" aria-label="Pivoter ${p.label}">&#8635;</button>
+        <button type="button" class="elo-plugin__rotate" data-rotate-free="${key}" title="Pivoter 90° (R)" aria-label="Pivoter ${p.label}">R</button>
         <button type="button" class="free-pin-jack free-pin-jack--a" data-socket="free-${key}-a" id="socket-free-${key}-a" aria-label="Borne A de ${p.label}"></button>
         <button type="button" class="free-pin-jack free-pin-jack--b" data-socket="free-${key}-b" id="socket-free-${key}-b" aria-label="Borne B de ${p.label}"></button>
       `;
@@ -563,7 +563,7 @@ function renderPlugins() {
       ${freeExtras}
       <button type="button" class="elo-plugin__remove" data-unplug="${key}" aria-label="Retirer ${p.label}">&times;</button>
       ${buildResistorSvg(key, state.resValues[key], p.orientation)}
-      <span class="real-comp-tag">${p.label} · ${formatOhmTag(state.resValues[key], state.resUnits[key])}</span>
+      <span class="real-comp-tag">${p.label} — ${formatOhmTag(state.resValues[key], state.resUnits[key])}</span>
     `;
     card.addEventListener("pointerenter", () => { state.hoveredPlugin = key; });
     card.addEventListener("pointerleave", () => { if (state.hoveredPlugin === key) state.hoveredPlugin = null; });
@@ -846,7 +846,7 @@ function startPluginDrag(kind, e, { fromElement = null, fromPalette = true } = {
       moved = true;
       if (fromElement) fromElement.classList.add("is-dragging");
       else if (ghost) {
-        ghost.textContent = kind === "jumper" ? "Jumper / Cavalier" : `${plug.label} (${formatOhmTag(state.resValues[kind], state.resUnits[kind])}) · R : pivoter`;
+        ghost.textContent = kind === "jumper" ? "Jumper / Cavalier" : `${plug.label} (${formatOhmTag(state.resValues[kind], state.resUnits[kind])}) — R : pivoter`;
         ghost.hidden = false;
       }
     }
@@ -955,14 +955,14 @@ function renderDevices() {
     const pal = document.getElementById(`palette-${devId}`);
     const st = document.querySelector(`[data-state-for="${devId}"]`);
     if (pal) pal.classList.toggle("is-placed", dev.placed);
-    if (st) st.textContent = dev.placed ? "✓" : "+";
+    if (st) st.textContent = dev.placed ? "OK" : "+";
   });
 
   Object.entries(state.plugins).forEach(([key, plug]) => {
     const pal = document.getElementById(`palette-${key}`);
     const st = document.querySelector(`[data-state-for="${key}"]`);
     if (pal) pal.classList.toggle("is-placed", plug.placed);
-    if (st) st.textContent = plug.placed ? "✓" : "+";
+    if (st) st.textContent = plug.placed ? "OK" : "+";
   });
 }
 
@@ -1015,7 +1015,7 @@ function updateLiveSchematic() {
       kind: "resistor",
       label: p.label,
       valueText: formatOhmTag(state.resValues[k], state.resUnits[k]),
-      detail: iR > 1e-5 ? `${fmt(uR, 2)}V · ${fmt(iR * 1000, 1)}mA` : "",
+      detail: iR > 1e-5 ? `${fmt(uR, 2)}V — ${fmt(iR * 1000, 1)}mA` : "",
       currentA: iR,
       voltageV: uR,
     });
@@ -1348,7 +1348,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   renderSharedDmmInto(document.getElementById("mod-dmm1"), { id: "dmm1", title: "DMM-1", defaultMode: "a", defaultUnit: "mA", variant: "yellow" });
   renderSharedDmmInto(document.getElementById("mod-dmm2"), { id: "dmm2", title: "DMM-2", defaultMode: "v", defaultUnit: "V", variant: "yellow" });
-  renderSharedDmmInto(document.getElementById("mod-dmm3"), { id: "dmm3", title: "DMM-3 · VOLANT", defaultMode: "ohm", defaultUnit: "Ω", variant: "amber" });
+  renderSharedDmmInto(document.getElementById("mod-dmm3"), { id: "dmm3", title: "DMM-3 — VOLANT", defaultMode: "ohm", defaultUnit: "Ω", variant: "amber" });
 
   cableManager = createCableManager({
     workbenchEl: document.getElementById("workbench"),
@@ -1389,7 +1389,7 @@ document.addEventListener("DOMContentLoaded", () => {
         id: "lab05-serie",
         badge: "Voltampèremétrique",
         badgeTone: "ok",
-        title: "Groupement Série (R1 + R2 + R3 = 1430 Ω · 10 V)",
+        title: "Groupement Série (R1 + R2 + R3 = 1430 Ω — 10 V)",
         desc: "Trois résistances (100 Ω, 330 Ω, 1 kΩ) montées en série sous 10 V avec ampèremètre DMM-1 en série et voltmètre DMM-2 aux bornes de l'ensemble.",
         tags: ["100 Ω + 330 Ω + 1 kΩ", "Alim 10 V", "DMM-1 (mA)", "DMM-2 (V)"],
         steps: [
@@ -1462,7 +1462,7 @@ document.addEventListener("DOMContentLoaded", () => {
         id: "lab05-mixte",
         badge: "Montage Mixte",
         badgeTone: "info",
-        title: "Groupement Mixte R1 + (R2 // R3) · 10 V",
+        title: "Groupement Mixte R1 + (R2 // R3) — 10 V",
         desc: "R1 (100 Ω) en série avec le bloc parallèle R2 // R3 (330 Ω // 1 kΩ ≈ 248,1 Ω) sous 10 V, avec mesure du courant total I et de la tension partielle sur R2 // R3.",
         tags: ["R1 + (R2 // R3)", "Req ≈ 348,1 Ω", "Alim 10 V", "DMM-1 / DMM-2"],
         steps: [

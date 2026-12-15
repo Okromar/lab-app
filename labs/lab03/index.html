@@ -7,15 +7,15 @@
       name="description"
       content="Laboratoire 03 — Électropneumatique (commande 24 V DC + puissance air 6 bar) : relais KA, fins de course électriques, électrovannes 5/2 et 3/2, vérins double et simple effet et schéma en direct."
     />
-    <title>Labo 03 · Électropneumatique — LaboApp</title>
+    <title>Labo 03 — Électropneumatique — LaboApp</title>
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b1a17'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="../../shared/css/base.css" />
-    <link rel="stylesheet" href="../../shared/css/shell.css" />
-    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="../../shared/css/base.css?v=clean2" />
+    <link rel="stylesheet" href="../../shared/css/shell.css?v=clean2" />
+    <link rel="stylesheet" href="./style.css?v=clean2" />
   </head>
   <body class="erea-body">
     <div class="erea-app">
@@ -28,11 +28,9 @@
           </a>
           <span class="topbar__divider" aria-hidden="true"></span>
           <span class="erea-lab-badge">LAB 03</span>
-          <h1 class="erea-topbar__title">Électropneumatique · 24 V / 6 bar</h1>
+          <h1 class="erea-topbar__title">Électropneumatique — 24 V / 6 bar</h1>
 
-          <button type="button" class="erea-btn" id="hdr-toggle-left" title="Réduire / Ouvrir la palette">
-            <span id="hdr-left-ico">&#9664;</span>
-            <span>Composants</span>
+          <button type="button" class="erea-btn" id="hdr-toggle-left" title="Réduire / Ouvrir la palette"><span>Composants</span>
           </button>
 
           <div class="erea-seg" role="group" aria-label="Mode d'affichage">
@@ -70,9 +68,7 @@
           <button type="button" class="erea-btn" id="clr-wires">Décâbler</button>
           <button type="button" class="erea-btn erea-btn--danger" id="clr-all">Vider</button>
           <button type="button" class="erea-btn" id="hdr-toggle-right" title="Réduire / Ouvrir le schéma">
-            <span>Schéma</span>
-            <span id="hdr-right-ico">&#9654;</span>
-          </button>
+            <span>Schéma</span></button>
         </div>
       </header>
 
@@ -82,16 +78,14 @@
       </div>
 
       <main class="erea-main">
-        <div class="erea-collapsed-tab" id="left-collapsed-tab" hidden title="Déployer les composants">
-          <span class="erea-collapsed-tab__ico">&#9654;</span>
-          <span class="erea-collapsed-tab__txt">Composants</span>
+        <div class="erea-collapsed-tab" id="left-collapsed-tab" hidden title="Déployer les composants"><span class="erea-collapsed-tab__txt">Composants</span>
         </div>
 
         <aside class="erea-palette" id="pal" aria-label="Composants électropneumatiques">
           <div class="erea-palette__head">
             <div class="erea-palette__head-row">
               <span class="erea-palette__title mono">ÉLECTROPNEUMATIQUE</span>
-              <button type="button" class="erea-mini-btn" id="btn-collapse-left">&lsaquo; Réduire</button>
+              <button type="button" class="erea-mini-btn" id="btn-collapse-left">Réduire</button>
             </div>
             <div class="erea-cats" id="pal-cats"></div>
           </div>
@@ -99,12 +93,12 @@
           <div class="erea-palette__grid" id="pl"></div>
 
           <div class="erea-palette__tips">
-            <div>&bull; <b>Noir/blanc</b> : 24 V · <b>Bleu</b> : air 6 bar (Raccord en T pour dériver)</div>
-            <div>&bull; <b>Câbler</b> : glisser ou cliquer 2 bornes de même nature</div>
-            <div>&bull; <b>Galets a0/a1</b> : auto sur vérin + clic test (2&times;clic : lier)</div>
-            <div>&bull; <b>R / Ctrl+R</b> : pivoter 90° · <b>Shift+Clic</b> : verrouiller</div>
-            <div>&bull; <b>Câble / tuyau</b> : clic gauche couper · clic droit (glisser) angles 90°</div>
-            <div>&bull; <b>Clic droit composant</b> : supprimer</div>
+            <div><b>Noir/blanc</b> : 24 V — <b>Bleu</b> : air 6 bar (Raccord en T pour dériver)</div>
+            <div><b>Câbler</b> : glisser ou cliquer 2 bornes de même nature</div>
+            <div><b>Galets a0/a1</b> : auto sur vérin + clic test (2&times;clic : lier)</div>
+            <div><b>R / Ctrl+R</b> : pivoter 90° — <b>Shift+Clic</b> : verrouiller</div>
+            <div><b>Câble / tuyau</b> : clic gauche couper — clic droit (glisser) angles 90°</div>
+            <div><b>Clic droit composant</b> : supprimer</div>
           </div>
         </aside>
 
@@ -168,7 +162,7 @@
             </div>
             <div class="erea-right-head__left">
               <button type="button" class="erea-mini-btn" id="btn-5050-right">50/50</button>
-              <button type="button" class="erea-mini-btn" id="btn-collapse-right">Réduire &rsaquo;</button>
+              <button type="button" class="erea-mini-btn" id="btn-collapse-right">Réduire</button>
             </div>
           </div>
 
@@ -199,9 +193,7 @@
           </div>
         </aside>
 
-        <div class="erea-collapsed-tab erea-collapsed-tab--right" id="right-collapsed-tab" hidden title="Déployer le folio">
-          <span class="erea-collapsed-tab__ico">&#9664;</span>
-          <span class="erea-collapsed-tab__txt">Schéma</span>
+        <div class="erea-collapsed-tab erea-collapsed-tab--right" id="right-collapsed-tab" hidden title="Déployer le folio"><span class="erea-collapsed-tab__txt">Schéma</span>
         </div>
       </main>
     </div>
@@ -237,6 +229,6 @@
 
     <div id="gh" aria-hidden="true"></div>
 
-    <script type="module" src="./app.js?v=admin3"></script>
+    <script type="module" src="./app.js?v=admin4"></script>
   </body>
 </html>

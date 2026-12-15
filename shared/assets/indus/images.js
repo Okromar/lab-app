@@ -233,7 +233,7 @@ export function drawStaticPanelBackdrop(showMotor) {
     <path d="M 168,${boxY + boxH} L 168,698 Q 168,714 184,714 L 948,714 Q 964,714 964,698 L 964,638" fill="none" stroke="#22c55e" stroke-width="4.6" stroke-linecap="round" opacity="0.62"/>
     <path d="M 168,${boxY + boxH} L 168,698 Q 168,714 184,714 L 948,714 Q 964,714 964,698 L 964,638" fill="none" stroke="#bbf7d0" stroke-width="1.1" stroke-linecap="round" opacity="0.45"/>
     <rect x="572" y="705" width="184" height="18" rx="9" fill="#eaf4f2" stroke="#bfe0da" stroke-width="1"/>
-    <text x="664" y="717" text-anchor="middle" fill="#0f6b5e" font-size="8.5" font-family="monospace" font-weight="700">GAINE VERTE · POSTE 2 ↔ X22</text>
+    <text x="664" y="717" text-anchor="middle" fill="#0f6b5e" font-size="8.5" font-family="monospace" font-weight="700">GAINE VERTE / POSTE 2 ↔ X22</text>
   `;
 
   // Câble d'alimentation secteur / 24V arrivant sous X21 (gauche)
@@ -285,7 +285,7 @@ export function drawStaticPanelBackdrop(showMotor) {
         .join("")}
       <!-- Entête étiquette gravée Poste 2 -->
       <rect x="${boxX + 24}" y="${boxY + 16}" width="${boxW - 48}" height="22" rx="4" fill="#e5e8ec" stroke="#c3cad3" stroke-width="0.9"/>
-      <text x="${boxX + 32}" y="${boxY + 30.5}" fill="#1b1a17" font-size="9.5" font-family="monospace" font-weight="800">POSTE 2 · COMMANDE</text>
+      <text x="${boxX + 32}" y="${boxY + 30.5}" fill="#1b1a17" font-size="9.5" font-family="monospace" font-weight="800">POSTE 2 / COMMANDE</text>
       <text x="${boxX + boxW - 32}" y="${boxY + 30.5}" text-anchor="end" fill="#0f6b5e" font-size="8.2" font-family="monospace" font-weight="700">LEGRAND IP65</text>
       <!-- Rail DIN interne miniature sous X22 -->
       <rect x="${boxX + 16}" y="${boxY + 334}" width="${boxW - 32}" height="16" rx="2" fill="url(#gDinSteel)" stroke="#6c7580" stroke-width="0.9"/>
@@ -311,7 +311,7 @@ export function drawStaticPanelBackdrop(showMotor) {
     <g>
       <rect x="${panelX + 4}" y="${panelY + 5}" width="${panelW}" height="${panelH}" rx="12" fill="rgba(18,22,27,0.1)"/>
       <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="12" fill="#f6f4ee" stroke="#2b2d31" stroke-width="1.8"/>
-      <text x="${panelX + 18}" y="${panelY + 17}" fill="#57534c" font-size="9.5" font-family="monospace" font-weight="700">PLATINE INDUSTRIELLE · RAILS DIN &amp; GOULOTTES HAGER</text>
+      <text x="${panelX + 18}" y="${panelY + 17}" fill="#57534c" font-size="9.5" font-family="monospace" font-weight="700">PLATINE INDUSTRIELLE / RAILS DIN &amp; GOULOTTES HAGER</text>
       <text x="${panelX + panelW - 18}" y="${panelY + 17}" text-anchor="end" fill="#868077" font-size="8.5" font-family="monospace">CÂBLAGE 1 mm²</text>
 
       <!-- Goulottes à peignes (Haut, Milieu, Bas, Gauche, Droite) -->
@@ -322,9 +322,9 @@ export function drawStaticPanelBackdrop(showMotor) {
       ${hComb(leftX - 13, rightX + 13, botY)}
 
       <!-- 3 Rails DIN horizontaux -->
-      ${dinRail(178, "RAIL DIN 1 · PROTECTION")}
-      ${dinRail(390, "RAIL DIN 2 · CONTACTEURS &amp; TEMPO")}
-      ${dinRail(602, "RAIL DIN 3 · BORNIERS X21 / X23 / X22")}
+      ${dinRail(178, "RAIL DIN 1 / PROTECTION")}
+      ${dinRail(390, "RAIL DIN 2 / CONTACTEURS &amp; TEMPO")}
+      ${dinRail(602, "RAIL DIN 3 / BORNIERS X21 / X23 / X22")}
     </g>
 
     ${greenCable}
@@ -379,7 +379,7 @@ export function buildIndusDrawers(eng) {
         <rect x="35" y="31.5" width="69" height="4.2" rx="0.9" fill="url(#gHagerBlue)"/>
         <!-- Référence CDA 440E + calibre + repère -->
         <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="700">CDA 440E</text>
-        <text x="45" y="45" fill="#64707d" font-size="5.8" font-family="monospace">40A·30mA</text>
+        <text x="45" y="45" fill="#64707d" font-size="5.8" font-family="monospace">40A / 30mA</text>
         <rect x="85" y="37.5" width="19" height="9.5" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
         <text x="94.5" y="44.5" text-anchor="middle" fill="#1b1a17" font-size="7" font-family="monospace" font-weight="900">${c.id}</text>
 
@@ -399,7 +399,7 @@ export function buildIndusDrawers(eng) {
         <!-- Zone centrale bombée : manette interactive à gauche + schéma gravé à droite -->
         <rect x="4" y="60" width="104" height="21" fill="#e6eaef" stroke="#c3cad3" stroke-width="0.7"/>
         <g class="comp-action-btn" data-action="breaker-toggle" data-comp="${c.id}">
-          <title>Manette ${c.id} (${cl ? "Fermé · ON" : "Ouvert · OFF"}) — Cliquer pour basculer</title>
+          <title>Manette ${c.id} (${cl ? "Fermé / ON" : "Ouvert / OFF"}) — Cliquer pour basculer</title>
           <rect x="10.5" y="61.2" width="25" height="18.6" rx="2.6" fill="#c5cdd6" stroke="#76818e" stroke-width="0.85"/>
           ${
             cl
@@ -429,7 +429,7 @@ export function buildIndusDrawers(eng) {
         <!-- Volet porte-étiquette bleu ciel translucide avec reflet vitré (photo 001) -->
         <rect x="6" y="81.5" width="100" height="10.5" rx="1.8" fill="url(#gHagerGlass)" stroke="#58a8cc" stroke-width="0.9"/>
         <line x1="8" y1="83.2" x2="104" y2="83.2" stroke="#ffffff" stroke-width="1.3" opacity="0.8"/>
-        <text x="56" y="89.2" text-anchor="middle" fill="#13425a" font-size="5.8" font-family="monospace" font-weight="800">${testTrip ? "TEST T · DÉCLENCHÉ" : "DIFFÉRENTIEL 30 mA"}</text>
+        <text x="56" y="89.2" text-anchor="middle" fill="#13425a" font-size="5.8" font-family="monospace" font-weight="800">${testTrip ? "TEST T / DÉCLENCHÉ" : "DIFFÉRENTIEL 30 mA"}</text>
       `;
     },
 
@@ -463,7 +463,7 @@ export function buildIndusDrawers(eng) {
 
         <!-- Manette jumelée 2P grise crantée interactive (photo 002) -->
         <g class="comp-action-btn" data-action="breaker-toggle" data-comp="${c.id}">
-          <title>Disjoncteur ${c.id} (${cl ? "Fermé · ON" : "Ouvert · OFF"}) — Cliquer pour basculer</title>
+          <title>Disjoncteur ${c.id} (${cl ? "Fermé / ON" : "Ouvert / OFF"}) — Cliquer pour basculer</title>
           <rect x="9" y="57" width="66" height="23" rx="3" fill="#d9dfe6" stroke="#8e98a4" stroke-width="0.85"/>
           <rect x="14" y="59" width="22" height="19" rx="2" fill="#c3ccd6" stroke="#7d8895" stroke-width="0.7"/>
           <rect x="48" y="59" width="22" height="19" rx="2" fill="#c3ccd6" stroke="#7d8895" stroke-width="0.7"/>
@@ -523,7 +523,7 @@ export function buildIndusDrawers(eng) {
 
         <!-- Bande intermédiaire LC1 D09 -->
         <text x="12" y="36" fill="#e8edf2" font-size="7.2" font-family="monospace" font-weight="800">LC1 D09</text>
-        <text x="119" y="36" text-anchor="end" fill="#9aa4b0" font-size="5.8" font-family="monospace" font-weight="700">13 NO · 21 NC</text>
+        <text x="119" y="36" text-anchor="end" fill="#9aa4b0" font-size="5.8" font-family="monospace" font-weight="700">13 NO / 21 NC</text>
 
         <!-- Capot avant Schneider Electric TeSys (bandeau vert brillant + vitre fumée Control) -->
         <rect x="9" y="39" width="114" height="46" rx="4.5" fill="url(#gTesysSmoke)" stroke="#0d1014" stroke-width="1.4"/>
@@ -560,7 +560,7 @@ export function buildIndusDrawers(eng) {
         <rect x="12.2" y="92.5" width="2.8" height="2.8" fill="#1b2026"/>
         <rect x="16.2" y="91.8" width="1.6" height="1.6" fill="#1b2026"/>
         <rect x="18.3" y="93.5" width="1.5" height="1.8" fill="#1b2026"/>
-        <text x="76" y="94" text-anchor="middle" fill="#cbd5e1" font-size="5.4" font-family="monospace" font-weight="700">13-14 NO · 21-22 NC · 33-34 NO</text>
+        <text x="76" y="94" text-anchor="middle" fill="#cbd5e1" font-size="5.4" font-family="monospace" font-weight="700">13-14 NO / 21-22 NC / 33-34 NO</text>
       `;
     },
 
@@ -652,7 +652,7 @@ export function buildIndusDrawers(eng) {
         </g>
 
         <rect x="16" y="88.5" width="84" height="9" rx="2" fill="#1b2026" stroke="#47525e" stroke-width="0.6"/>
-        <text x="58" y="95" text-anchor="middle" fill="${done ? "#34d399" : on ? "#fbbf24" : "#cbd5e1"}" font-size="5.8" font-family="monospace" font-weight="800">${done ? "● TEMPO ÉCOULÉE" : on ? "◷ COMPTAGE…" : "55-56 NC · 67-68 NO"}</text>
+        <text x="58" y="95" text-anchor="middle" fill="${done ? "#34d399" : on ? "#fbbf24" : "#cbd5e1"}" font-size="5.8" font-family="monospace" font-weight="800">${done ? "● TEMPO ÉCOULÉE" : on ? "◷ COMPTAGE…" : "55-56 NC / 67-68 NO"}</text>
       `;
     },
 
@@ -726,7 +726,7 @@ export function buildIndusDrawers(eng) {
 
         <!-- Badge état 95-96 / 97-98 -->
         <rect x="65" y="42" width="43" height="12" rx="2" fill="${tr ? "#7f1d1d" : "#14532d"}" stroke="${tr ? "#f87171" : "#4ade80"}" stroke-width="0.8"/>
-        <text x="86.5" y="50.2" text-anchor="middle" fill="#ffffff" font-size="5.6" font-family="monospace" font-weight="800">${tr ? "DÉFAUT 97-98" : "OK · 95-96"}</text>
+        <text x="86.5" y="50.2" text-anchor="middle" fill="#ffffff" font-size="5.6" font-family="monospace" font-weight="800">${tr ? "DÉFAUT 97-98" : "OK / 95-96"}</text>
 
         <!-- Bouton ROUGE STOP dédié (déclenche le défaut thermique F1) -->
         <g class="comp-action-btn" data-action="thermal-stop" data-comp="${c.id}">
@@ -805,7 +805,7 @@ export function buildIndusDrawers(eng) {
         ${slices}
         ${bridgeHtml}
         <rect x="18" y="64" width="94" height="12" rx="3" fill="#f3f0e8" stroke="#cfc9bc" stroke-width="0.8"/>
-        <text x="65" y="72.5" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="800">${c.id} · 1:L · 4:N · 5:PE</text>
+        <text x="65" y="72.5" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="800">${c.id} / 1:L / 4:N / 5:PE</text>
       `;
     },
 
@@ -861,7 +861,7 @@ export function buildIndusDrawers(eng) {
         ${slices}
         ${bridgeHtml}
         <rect x="30" y="64" width="94" height="12" rx="3" fill="#f3f0e8" stroke="#cfc9bc" stroke-width="0.8"/>
-        <text x="77" y="72.5" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="800">${c.id} · PUISSANCE</text>
+        <text x="77" y="72.5" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="800">${c.id} / PUISSANCE</text>
       `;
     },
 
@@ -923,7 +923,7 @@ export function buildIndusDrawers(eng) {
         ${slices}
         ${bridgeHtml}
         <rect x="44" y="64" width="140" height="12" rx="3" fill="#eaf4f2" stroke="#bfe0da" stroke-width="0.8"/>
-        <text x="114" y="72.5" text-anchor="middle" fill="#0f6b5e" font-size="7.2" font-family="monospace" font-weight="800">${c.id} · POSTE 2 (1..10)</text>
+        <text x="114" y="72.5" text-anchor="middle" fill="#0f6b5e" font-size="7.2" font-family="monospace" font-weight="800">${c.id} / POSTE 2 (1..10)</text>
       `;
     },
 
@@ -994,7 +994,7 @@ export function buildIndusDrawers(eng) {
       const cy = p ? 35.4 : 34;
       const capGrad = c.color === "#dc2626" ? "url(#gBtnRed)" : c.color === "#16a34a" ? "url(#gBtnGreen)" : c.color;
       return `
-        <text x="48" y="10.5" text-anchor="middle" fill="#1b1a17" font-size="10" font-family="monospace" font-weight="800">${c.id}${c.latch ? " 🔒" : ""}</text>
+        <text x="48" y="10.5" text-anchor="middle" fill="#1b1a17" font-size="10" font-family="monospace" font-weight="800">${c.id}${c.latch ? " [V]" : ""}</text>
         <!-- Bloc contact arrière ZB5 anthracite + bague verte + cosses -->
         <rect x="19" y="24" width="58" height="20" rx="3" fill="url(#gTesysBody)" stroke="#181c20" stroke-width="1"/>
         <rect x="24" y="21" width="48" height="26" rx="4" fill="url(#gTesysGreen)" opacity="0.9"/>
@@ -1088,8 +1088,8 @@ export function buildIndusDrawers(eng) {
       return `
         <rect x="4" y="5" width="262" height="172" rx="12" fill="rgba(18,22,27,0.1)"/>
         <rect x="2" y="2" width="262" height="172" rx="12" fill="#fbfaf7" stroke="#2b2d31" stroke-width="1.6"/>
-        <rect x="10" y="10" width="246" height="23" rx="5" fill="#efece4"/>
-        <text x="18" y="25" fill="#1b1a17" font-size="9" font-family="monospace" font-weight="800">MOTEUR 3~ · ${c.id}</text>
+        <rect x="10" y="10" width="246" height="23" rx="5" fill="#edf0f3"/>
+        <text x="18" y="25" fill="#1b1a17" font-size="9" font-family="monospace" font-weight="800">MOTEUR 3~ / ${c.id}</text>
         <text x="248" y="25" text-anchor="end" fill="${modeCol}" font-size="9" font-family="monospace" font-weight="800">${c.mode || "ARRÊT"}</text>
 
         <!-- Boîte à bornes supérieure + presse-étoupe -->

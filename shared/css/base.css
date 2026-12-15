@@ -1,58 +1,56 @@
-/* base.css — Reset moderne, palette éditoriale claire et typographie — Socle partagé de LaboApp */
+/* base.css — Reset moderne, palette claire neutre et typographie — Socle partagé de LaboApp */
 
 :root {
   color-scheme: light;
 
-  /* Surfaces claires organiques (papier technique chaud + blanc pur) */
-  --color-bg: #faf9f6;
+  /* Surfaces claires neutres (blanc pur + gris architecturaux neutres) */
+  --color-bg: #ffffff;
   --color-bg-elevated: #ffffff;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f3f1eb;
-  --color-surface-hover: #eeebe3;
-  --color-surface-recessed: #ece9e1;
+  --color-surface-subtle: #f5f6f8;
+  --color-surface-hover: #eceef2;
+  --color-surface-recessed: #e6e9ef;
 
-  /* Filets et bordures chaudes très fines */
-  --color-border: #e6e2d9;
-  --color-border-subtle: #efece4;
-  --color-border-strong: #d4cfc3;
-  --color-border-hover: #b5afa2;
+  /* Filets et bordures neutres fines */
+  --color-border: #e2e5ea;
+  --color-border-subtle: #edf0f3;
+  --color-border-strong: #cfd5dd;
+  --color-border-hover: #adb5c0;
 
   /* Encres & hiérarchie typographique */
-  --color-text: #181715;
-  --color-text-secondary: #57534c;
-  --color-text-muted: #868077;
-  --color-text-faint: #aba499;
+  --color-text: #111318;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #6b7280;
+  --color-text-faint: #9ca3af;
 
-  /* Action principale (encre charbon) & accent scientifique (vert pétrole) */
-  --color-ink: #1b1a17;
-  --color-ink-hover: #2e2c27;
+  /* Action principale (noir neutre) & accent technique */
+  --color-ink: #111318;
+  --color-ink-hover: #262b34;
   --color-accent: #0f6b5e;
   --color-accent-hover: #0b554a;
   --color-accent-active: #08433a;
-  --color-accent-soft: #eaf4f2;
-  --color-accent-soft-hover: #d8ece8;
-  --color-accent-border: #bfe0da;
-  --color-accent-ring: rgba(15, 107, 94, 0.2);
+  --color-accent-soft: #eef5f4;
+  --color-accent-soft-hover: #dfecea;
+  --color-accent-border: #c4ddd8;
+  --color-accent-ring: rgba(15, 107, 94, 0.16);
 
   /* Sémantique (instruments, états, bornes) */
   --color-success: #166534;
-  --color-success-soft: #eef8f1;
-  --color-success-border: #c5e6cf;
+  --color-success-soft: #eef7f1;
+  --color-success-border: #c5e3cf;
   --color-warning: #a1520a;
-  --color-warning-soft: #fdf5ea;
-  --color-warning-border: #f3d9b5;
+  --color-warning-soft: #fcf4ea;
+  --color-warning-border: #f0d7b5;
   --color-danger: #b42318;
-  --color-danger-soft: #fdf0ef;
-  --color-danger-border: #f5cbc7;
+  --color-danger-soft: #fcf0ef;
+  --color-danger-border: #f3c8c4;
   --color-signal: #0f6b5e;
-  --color-signal-soft: #eaf4f2;
-  --color-ground: #3f3c37;
+  --color-signal-soft: #eef5f4;
+  --color-ground: #374151;
 
-  /* Typographie locale soignée (zéro dépendance externe) */
+  /* Typographie sans-serif propre (zéro serif décoratif) */
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
-  --font-serif: "Iowan Old Style", "Palatino Linotype", "URW Palladio L",
-    Georgia, serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Monaco,
     Consolas, "Liberation Mono", monospace;
 
@@ -77,26 +75,26 @@
   --space-10: 2.75rem;
   --space-12: 3.5rem;
 
-  /* Rayons doux et organiques */
+  /* Rayons sobres */
   --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --radius-full: 9999px;
 
-  /* Ombres à peine perceptibles */
-  --shadow-xs: 0 1px 2px rgba(24, 23, 21, 0.04);
-  --shadow-sm: 0 2px 10px -4px rgba(24, 23, 21, 0.06);
-  --shadow-md: 0 10px 28px -10px rgba(24, 23, 21, 0.1);
-  --shadow-inset: inset 0 1px 2px rgba(24, 23, 21, 0.05);
+  /* Ombres nettes et très discrètes (sans halo flou) */
+  --shadow-xs: 0 1px 2px rgba(17, 19, 24, 0.04);
+  --shadow-sm: 0 1px 3px rgba(17, 19, 24, 0.06);
+  --shadow-md: 0 4px 12px rgba(17, 19, 24, 0.07);
+  --shadow-inset: inset 0 1px 2px rgba(17, 19, 24, 0.05);
   --shadow-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 
   /* Layout & rythme d'animation */
-  --topbar-height: 64px;
+  --topbar-height: 60px;
   --container-max: 1120px;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-fast: 160ms var(--ease-out);
-  --transition-base: 240ms var(--ease-out);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 220ms var(--ease-out);
 }
 
 *,

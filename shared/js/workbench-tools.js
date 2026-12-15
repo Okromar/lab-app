@@ -197,7 +197,7 @@ function buildCartoucheSvgMarkup({ svgEl, title, labBadge, subtitle, notesText =
 
   const notesBlock = noteLines.length
     ? `
-      <rect x="${pad}" y="${notesY}" width="${totalW - pad * 2}" height="${notesH}" rx="4" fill="#f7f5f0" stroke="#d4cfc3" stroke-width="1"/>
+      <rect x="${pad}" y="${notesY}" width="${totalW - pad * 2}" height="${notesH}" rx="4" fill="#f5f6f8" stroke="#cfd5dd" stroke-width="1"/>
       <text x="${pad + 10}" y="${notesY + 14}" font-family="ui-monospace, monospace" font-size="9" font-weight="700" fill="#0f6b5e">ANNOTATIONS / RÉFÉRENCES CROISÉES / MESURES</text>
       ${noteLines
         .map(
@@ -229,7 +229,7 @@ function buildCartoucheSvgMarkup({ svgEl, title, labBadge, subtitle, notesText =
     <text x="138" y="22" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#1b1a17">${escXml(title || "Schéma de laboratoire")}</text>
     <text x="138" y="40" font-family="ui-monospace, monospace" font-size="9" fill="#57534c">${escXml(subtitle || "Schéma de laboratoire")}</text>
     <text x="${totalW - pad * 2 - 200}" y="17" font-family="ui-monospace, monospace" font-size="8.5" fill="#57534c">Étudiant : ______________________</text>
-    <text x="${totalW - pad * 2 - 200}" y="44" font-family="ui-monospace, monospace" font-size="8.5" fill="#57534c">Date : ${escXml(dateStr)} · Folio 1/1</text>
+    <text x="${totalW - pad * 2 - 200}" y="44" font-family="ui-monospace, monospace" font-size="8.5" fill="#57534c">Date : ${escXml(dateStr)} — Folio 1/1</text>
   </g>
 </svg>`;
 }
@@ -266,7 +266,7 @@ export function printFolioSheet(opts) {
     @page { size: A4 landscape; margin: 10mm; }
     body { margin: 0; padding: 18px; background: #f3f0e8; font-family: system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .print-bar { display: flex; gap: 10px; align-items: center; }
-    .print-bar button { padding: 8px 16px; border-radius: 8px; border: 1px solid #d4cfc3; background: #1b1a17; color: #fff; font-weight: 600; cursor: pointer; }
+    .print-bar button { padding: 8px 16px; border-radius: 8px; border: 1px solid #cfd5dd; background: #1b1a17; color: #fff; font-weight: 600; cursor: pointer; }
     .print-bar button.sec { background: #fff; color: #1b1a17; }
     .sheet { background: #fff; padding: 12px; border-radius: 8px; box-shadow: 0 8px 24px rgba(0,0,0,0.12); max-width: 100%; }
     .sheet svg { width: 100%; height: auto; display: block; }
