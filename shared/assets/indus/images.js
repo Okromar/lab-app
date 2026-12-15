@@ -268,7 +268,7 @@ export function drawStaticPanelBackdrop(showMotor) {
 
       <rect x="${boxX + 24}" y="${boxY + 16}" width="${boxW - 48}" height="22" rx="4" fill="#e5e8ec" stroke="#c3cad3" stroke-width="0.9"/>
       <text x="${boxX + 32}" y="${boxY + 30.5}" fill="#1b1a17" font-size="9.5" font-family="monospace" font-weight="800">POSTE 2 / COMMANDE</text>
-      <text x="${boxX + boxW - 32}" y="${boxY + 30.5}" text-anchor="end" fill="#0f6b5e" font-size="8.2" font-family="monospace" font-weight="700">LEGRAND IP65</text>
+      <text x="${boxX + boxW - 32}" y="${boxY + 30.5}" text-anchor="end" fill="#0f6b5e" font-size="8.2" font-family="monospace" font-weight="700">POSTE 2</text>
 
       <rect x="${boxX + 16}" y="${boxY + 334}" width="${boxW - 32}" height="16" rx="2" fill="url(#gDinSteel)" stroke="#6c7580" stroke-width="0.9"/>
 
@@ -292,7 +292,7 @@ export function drawStaticPanelBackdrop(showMotor) {
     <g>
       <rect x="${panelX + 4}" y="${panelY + 5}" width="${panelW}" height="${panelH}" rx="12" fill="rgba(18,22,27,0.1)"/>
       <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="12" fill="#f6f4ee" stroke="#2b2d31" stroke-width="1.8"/>
-      <text x="${panelX + 18}" y="${panelY + 17}" fill="#57534c" font-size="9.5" font-family="monospace" font-weight="700">PLATINE INDUSTRIELLE / RAILS DIN &amp; GOULOTTES HAGER</text>
+      <text x="${panelX + 18}" y="${panelY + 17}" fill="#57534c" font-size="9.5" font-family="monospace" font-weight="700">PLATINE INDUSTRIELLE — RAILS &amp; GOULOTTES</text>
       <text x="${panelX + panelW - 18}" y="${panelY + 17}" text-anchor="end" fill="#868077" font-size="8.5" font-family="monospace">CÂBLAGE 1 mm²</text>
 
       ${vComb(leftX, topY - 13, botY + 13)}
@@ -301,9 +301,9 @@ export function drawStaticPanelBackdrop(showMotor) {
       ${hComb(leftX - 13, rightX + 13, midY)}
       ${hComb(leftX - 13, rightX + 13, botY)}
 
-      ${dinRail(178, "RAIL DIN 1 / PROTECTION")}
-      ${dinRail(390, "RAIL DIN 2 / CONTACTEURS &amp; TEMPO")}
-      ${dinRail(602, "RAIL DIN 3 / BORNIERS X21 / X23 / X22")}
+      ${dinRail(178, "RAIL 1 — PROTECTION")}
+      ${dinRail(390, "RAIL 2 — CONTACTEURS &amp; TEMPO")}
+      ${dinRail(602, "RAIL 3 — BORNIERS X21 / X23 / X22")}
     </g>
 
     ${greenCable}
@@ -353,10 +353,10 @@ export function buildIndusDrawers(eng) {
         <rect x="4" y="27" width="104" height="66" rx="2.5" fill="url(#gHagerFace)" stroke="#a3adb8" stroke-width="0.95"/>
         <line x1="5" y1="28" x2="107" y2="28" stroke="#ffffff" stroke-width="1"/>
 
-        <text x="8" y="36.5" fill="#0077be" font-size="7.8" font-weight="900" letter-spacing="-0.2">hager</text>
+        <text x="8" y="36.5" fill="#0077be" font-size="7.8" font-weight="900" letter-spacing="-0.2">DIFF</text>
         <rect x="35" y="31.5" width="69" height="4.2" rx="0.9" fill="url(#gHagerBlue)"/>
 
-        <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="700">CDA 440E</text>
+        <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="700">40A</text>
         <text x="45" y="45" fill="#64707d" font-size="5.8" font-family="monospace">40A / 30mA</text>
         <rect x="85" y="37.5" width="19" height="9.5" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
         <text x="94.5" y="44.5" text-anchor="middle" fill="#1b1a17" font-size="7" font-family="monospace" font-weight="900">${c.id}</text>
@@ -424,9 +424,9 @@ export function buildIndusDrawers(eng) {
         <rect x="4" y="27" width="76" height="66" rx="2.5" fill="url(#gHagerFace)" stroke="#a3adb8" stroke-width="0.95"/>
         <line x1="42" y1="27" x2="42" y2="93" stroke="#d5dbe2" stroke-width="0.85"/>
         <rect x="7" y="31.5" width="42" height="4.2" rx="0.9" fill="url(#gHagerBlue)"/>
-        <text x="77" y="36.3" text-anchor="end" fill="#0077be" font-size="7.4" font-weight="900" letter-spacing="-0.2">:hager</text>
+        <text x="77" y="36.3" text-anchor="end" fill="#0077be" font-size="7.4" font-weight="900" letter-spacing="-0.2">DISJ</text>
 
-        <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="800">MWN 206A</text>
+        <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="800">C6 230V</text>
         <text x="8" y="53" fill="#27313c" font-size="7.2" font-family="monospace" font-weight="900">C6</text>
         <rect x="57" y="40" width="20" height="10" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
         <text x="67" y="47.3" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">${c.id}</text>
@@ -488,14 +488,14 @@ export function buildIndusDrawers(eng) {
         ${botScrews}
         ${fins}
 
-        <text x="12" y="36" fill="#e8edf2" font-size="7.2" font-family="monospace" font-weight="800">LC1 D09</text>
+        <text x="12" y="36" fill="#e8edf2" font-size="7.2" font-family="monospace" font-weight="800">KM</text>
         <text x="119" y="36" text-anchor="end" fill="#9aa4b0" font-size="5.8" font-family="monospace" font-weight="700">13 NO / 21 NC</text>
 
         <rect x="9" y="39" width="114" height="46" rx="4.5" fill="url(#gTesysSmoke)" stroke="#0d1014" stroke-width="1.4"/>
         <path d="M 10,43.5 Q 10,40 13.5,40 L 118.5,40 Q 122,40 122,43.5 L 122,52 L 10,52 Z" fill="url(#gTesysGreen)"/>
         <line x1="12" y1="41.4" x2="120" y2="41.4" stroke="#6ee787" stroke-width="0.9" opacity="0.65"/>
-        <text x="15" y="48.8" fill="#ffffff" font-size="8" font-weight="800" letter-spacing="0.1">TeSys</text>
-        <text x="86" y="47.2" text-anchor="end" fill="#ecfdf5" font-size="5.6" font-weight="700">Schneider</text>
+        <text x="15" y="48.8" fill="#ffffff" font-size="8" font-weight="800" letter-spacing="0.1">CONT.</text>
+        <text x="86" y="47.2" text-anchor="end" fill="#ecfdf5" font-size="5.6" font-weight="700"></text>
         <text x="86" y="51.2" text-anchor="end" fill="#bbf7d0" font-size="4.4" font-weight="600">Electric</text>
         <rect x="90" y="41.5" width="29" height="9" rx="2" fill="#ffffff"/>
         <text x="104.5" y="48.3" text-anchor="middle" fill="#1b1a17" font-size="7.4" font-family="monospace" font-weight="900">${c.id}</text>
@@ -575,7 +575,7 @@ export function buildIndusDrawers(eng) {
           stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOff.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})" stroke-linecap="round"/>
 
         <g class="comp-action-btn comp-dial-btn" data-action="timer-dial" data-comp="${c.id}">
-          <title>Molette LADT0 (${c.delay.toFixed(1)} s) — Glisser ou utiliser la molette souris pour régler</title>
+          <title>Molette KT1 (${c.delay.toFixed(1)} s) — Glisser ou utiliser la molette souris pour régler</title>
           <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="url(#gDialBezel)" stroke="#0a0d10" stroke-width="1.4"/>
           ${bezelRidges}
           <circle cx="${cx}" cy="${cy}" r="${rOuter - 2.6}" fill="url(#gDialFace)" stroke="#4d5865" stroke-width="0.8"/>
@@ -589,8 +589,8 @@ export function buildIndusDrawers(eng) {
             <line x1="${cx + rArc - 2.4}" y1="${cy + 3.5}" x2="${cx + rArc + 1.2}" y2="${cy + 3.5}" stroke="#f1f5f9" stroke-width="1"/>
           </g>
 
-          <text x="${cx}" y="${cy - 6.2}" text-anchor="middle" fill="#ffffff" font-size="5.2" font-weight="800">Schneider</text>
-          <text x="${cx}" y="${cy + 1.2}" text-anchor="middle" fill="#e2e8f0" font-size="6.1" font-family="monospace" font-weight="800">LADT0</text>
+          <text x="${cx}" y="${cy - 6.2}" text-anchor="middle" fill="#ffffff" font-size="5.2" font-weight="800"></text>
+          <text x="${cx}" y="${cy + 1.2}" text-anchor="middle" fill="#e2e8f0" font-size="6.1" font-family="monospace" font-weight="800">TEMPO</text>
           <text x="${cx}" y="${cy + 7.8}" text-anchor="middle" fill="#cbd5e1" font-size="4.8" font-weight="600">On delay</text>
           <text x="${cx}" y="${cy + 13.6}" text-anchor="middle" fill="${done ? "#34d399" : on ? "#fbbf24" : "#94a3b8"}" font-size="4.8" font-family="monospace" font-weight="800">${(c.elapsed || 0).toFixed(1)}s/${c.delay.toFixed(1)}s</text>
         </g>
@@ -634,8 +634,8 @@ export function buildIndusDrawers(eng) {
 
         <path d="M 4,11 Q 4,8.5 6.5,8.5 L 109.5,8.5 Q 112,8.5 112,11 L 112,21.5 L 4,21.5 Z" fill="url(#gTesysGreen)"/>
         <line x1="6" y1="9.8" x2="110" y2="9.8" stroke="#6ee787" stroke-width="0.8" opacity="0.6"/>
-        <text x="9" y="17.8" fill="#ffffff" font-size="7.6" font-weight="800">TeSys</text>
-        <text x="82" y="16.5" text-anchor="end" fill="#ecfdf5" font-size="5.4" font-weight="700">Schneider</text>
+        <text x="9" y="17.8" fill="#ffffff" font-size="7.6" font-weight="800">CONT.</text>
+        <text x="82" y="16.5" text-anchor="end" fill="#ecfdf5" font-size="5.4" font-weight="700"></text>
         <rect x="85" y="10.2" width="23" height="9.2" rx="2" fill="#ffffff"/>
         <text x="96.5" y="17.1" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">${c.id}</text>
 
@@ -730,7 +730,7 @@ export function buildIndusDrawers(eng) {
           const mx = (x1 + x2) / 2;
           return `
             <g class="comp-action-btn tb-bridge-slot ${on ? "is-bridged" : ""}" data-action="tb-bridge" data-comp="${c.id}" data-idx="${n}">
-              <title>${on ? `Peigne de pontage ${c.id}:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un peigne de pontage Wago entre ${c.id}:${n} et ${c.id}:${n + 1}`}</title>
+              <title>${on ? `Pontage ${c.id}:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un pontage entre ${c.id}:${n} et ${c.id}:${n + 1}`}</title>
               <rect x="${mx - 6}" y="24" width="12" height="12" rx="2" fill="transparent"/>
               ${
                 on
@@ -785,7 +785,7 @@ export function buildIndusDrawers(eng) {
           const mx = (x1 + x2) / 2;
           return `
             <g class="comp-action-btn tb-bridge-slot ${on ? "is-bridged" : ""}" data-action="tb-bridge" data-comp="${c.id}" data-idx="${n}">
-              <title>${on ? `Peigne de pontage ${c.id}:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un peigne de pontage Wago entre ${c.id}:${n} et ${c.id}:${n + 1}`}</title>
+              <title>${on ? `Pontage ${c.id}:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un pontage entre ${c.id}:${n} et ${c.id}:${n + 1}`}</title>
               <rect x="${mx - 6}" y="24" width="12" height="12" rx="2" fill="transparent"/>
               ${
                 on
@@ -851,7 +851,7 @@ export function buildIndusDrawers(eng) {
         const mx = (x1 + x2) / 2;
         return `
           <g class="comp-action-btn tb-bridge-slot ${on ? "is-bridged" : ""}" data-action="tb-bridge" data-comp="${c.id}" data-idx="${n}">
-            <title>${on ? `Peigne de pontage ${c.id}:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un peigne de pontage entre ${c.id}:${n} et ${c.id}:${n + 1}`}</title>
+            <title>${on ? `Pontage ${c.id}:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un peigne de pontage entre ${c.id}:${n} et ${c.id}:${n + 1}`}</title>
             <rect x="${mx - 4}" y="18" width="8" height="6.5" rx="1.5" fill="transparent"/>
             ${
               on
@@ -911,7 +911,7 @@ export function buildIndusDrawers(eng) {
         const mx = (x1 + x2) / 2;
         return `
           <g class="comp-action-btn tb-bridge-slot ${on ? "is-bridged" : ""}" data-action="tb-bridge" data-comp="${c.id}" data-idx="${n}">
-            <title>${on ? `Peigne de pontage Poste 2 X22:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un peigne de pontage entre Poste 2 X22:${n} et ${n + 1}`}</title>
+            <title>${on ? `Pontage Poste 2 X22:${n}–${n + 1} posé — Cliquer pour retirer` : `Cliquer pour poser un peigne de pontage entre Poste 2 X22:${n} et ${n + 1}`}</title>
             <rect x="${mx - 4}" y="14.5" width="8" height="6.2" rx="1.5" fill="transparent"/>
             ${
               on

@@ -210,9 +210,9 @@
         <rect x="4" y="27" width="76" height="66" rx="2.5" fill="url(#gHagerFace)" stroke="#a3adb8" stroke-width="0.95"/>
         <line x1="42" y1="27" x2="42" y2="93" stroke="#d5dbe2" stroke-width="0.85"/>
         <rect x="7" y="31.5" width="42" height="4.2" rx="0.9" fill="url(#gHagerBlue)"/>
-        <text x="77" y="36.3" text-anchor="end" fill="#0077be" font-size="7.4" font-weight="900" letter-spacing="-0.2">:hager</text>
+        <text x="77" y="36.3" text-anchor="end" fill="#0077be" font-size="7.4" font-weight="900" letter-spacing="-0.2">DISJ</text>
 
-        <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="800">MWN 206A</text>
+        <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="800">C6 230V</text>
         <text x="8" y="53" fill="#27313c" font-size="7.2" font-family="monospace" font-weight="900">C6</text>
         <rect x="57" y="40" width="20" height="10" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
         <text x="67" y="47.3" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">Q1</text>

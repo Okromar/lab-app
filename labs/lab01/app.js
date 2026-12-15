@@ -1,4 +1,4 @@
-import { initEreaWorkbench } from "../../shared/js/erea-workbench.js?v=admin5";
+import { initEreaWorkbench } from "../../shared/js/erea-workbench.js?v=admin6";
 import { labImages } from "./assets/images.js";
 import { labConnectors, LAB_CONNECTOR_KEYS } from "./assets/connectors.js";
 

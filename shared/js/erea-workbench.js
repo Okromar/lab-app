@@ -17,8 +17,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js?v=admin5";
-import { EREA_ADMIN_PRESETS } from "./admin-presets.js?v=admin5";
+import { initAdminMode } from "./admin-mode.js?v=admin6";
+import { EREA_ADMIN_PRESETS } from "./admin-presets.js?v=admin6";
 
 export { EREA_CATALOG };
 
@@ -2422,7 +2422,7 @@ export function initEreaWorkbench({
   }
 
   const labId = mode === "elec" ? "lab01" : mode === "pneu" ? "lab02" : "lab03";
-  const labBadge = mode === "elec" ? "LAB 01 — EREA" : mode === "pneu" ? "LAB 02 — PNEUMATIQUE" : "LAB 03 — ÉLECTROPNEU";
+  const labBadge = mode === "elec" ? "LAB 01 — LOGIQUE" : mode === "pneu" ? "LAB 02 — PNEUMATIQUE" : "LAB 03 — ÉLECTROPNEU";
   const storage = createAutoStorage(`laboapp_erea_${mode}`);
   let lastPersistedSig = "";
 
@@ -2669,7 +2669,7 @@ export function initEreaWorkbench({
     labTitle: mode === "elec" ? "Logique câblée 24 V DC" : mode === "pneu" ? "Pneumatique 6 bar" : "Électropneumatique",
     labSubtitle:
       mode === "elec"
-        ? "Banc EREA 24 V DC : auto-maintien par relais 4 RT, verrouillage croisé et inversion moteur."
+        ? "24 V DC : auto-maintien par relais KA, verrouillage croisé et inversion moteur."
         : mode === "pneu"
           ? "Circuit pneumatique 6 bar : distributeur bistable 5/2, cellule logique ET et galets fin de course."
           : "Couplage commande électrique 24 V DC et puissance pneumatique 6 bar : cycles auto et arrêt d'urgence.",

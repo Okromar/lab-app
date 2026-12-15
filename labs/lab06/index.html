@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Laboratoire 06 — Platine de montage 120 points (2/4 mm), jumpers, composants RC enfichables, alimentation DC et oscilloscope."
+      content="Laboratoire 06 — Platine de montage, jumpers, composants RC enfichables, alimentation DC et oscilloscope."
     />
     <title>Labo 06 — Platine — LaboApp</title>
     <link
@@ -13,10 +13,10 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="../../shared/css/base.css?v=clean3" />
-    <link rel="stylesheet" href="../../shared/css/shell.css?v=clean3" />
-    <link rel="stylesheet" href="../../shared/css/instruments.css?v=clean3" />
-    <link rel="stylesheet" href="./style.css?v=clean3" />
+    <link rel="stylesheet" href="../../shared/css/base.css?v=clean4" />
+    <link rel="stylesheet" href="../../shared/css/shell.css?v=clean4" />
+    <link rel="stylesheet" href="../../shared/css/instruments.css?v=clean4" />
+    <link rel="stylesheet" href="./style.css?v=clean4" />
   </head>
   <body class="lab06-body">
     <div class="lab06-app">
@@ -146,7 +146,7 @@
               <div class="pal-card" role="button" tabindex="0" data-palette="scope" id="palette-scope">
                 <span class="pal-thumb" data-asset-icon="scope" aria-hidden="true"></span>
                 <span class="pal-card__info">
-                  <strong>Oscilloscope DSO</strong>
+                  <strong>Oscilloscope</strong>
                   <span class="mono">CH1 / COM — Zin 10M/1M</span>
                 </span>
                 <span class="pal-card__badge mono" data-state-for="scope">+</span>
@@ -169,7 +169,7 @@
               <path id="wire-preview" class="wire-preview" d="" hidden></path>
             </svg>
 
-            <section class="ln-panel" id="ln-panel" aria-label="Platine de montage 120 points">
+            <section class="ln-panel" id="ln-panel" aria-label="Platine de montage">
               <div class="ln-grid-surface" id="elo-grid-surface">
                 <div class="ln-bus-bar ln-bus-bar--red1" aria-hidden="true"></div>
                 <div class="ln-bus-bar ln-bus-bar--red2" aria-hidden="true"></div>
@@ -185,7 +185,7 @@
               <div class="ln-nameplate" id="ln-panel-handle" title="Glisser pour déplacer la platine">
                 <div class="ln-logo">PLATINE</div>
                 <div class="ln-spec">
-                  <span>120 POINTS — DOUILLES 2/4 mm</span>
+                  <span>PLATINE DE MONTAGE</span>
                 </div>
                 <div class="ln-code">
                   <span class="mono">1 — 120</span>
@@ -209,7 +209,7 @@
               <div class="osc-handle-bar" data-drag-handle="scope">
                 <div class="osc-handle-bar__left">
                   <span class="hw-grip hw-grip--dark" aria-hidden="true">&#8942;&#8942;</span>
-                  <span class="osc-brand mono">MP720781 — DSO-200</span>
+                  <span class="osc-brand mono">OSCILLOSCOPE</span>
                 </div>
                 <div class="osc-handle-bar__right">
                   <span class="osc-hud mono" id="osc-hud-scales">CH1: 1 V/div — TIME: 1 s/div — 10 M&Omega;</span>
@@ -347,6 +347,6 @@
 
     <div class="drag-ghost" id="drag-ghost" hidden aria-hidden="true"></div>
 
-    <script type="module" src="./app.js?v=admin5"></script>
+    <script type="module" src="./app.js?v=admin6"></script>
   </body>
 </html>

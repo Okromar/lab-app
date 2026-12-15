@@ -13,7 +13,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin5";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin6";
 
 const COLS = 12;
 const ROWS = 10;
@@ -1516,7 +1516,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initAdminMode({
     labId: "lab04",
     labTitle: "Pile 9 V & Ligne de distribution",
-    labSubtitle: "Platine DC 120 points : mesure de résistance interne R_pile sur boîte à décades et rendement η d'une ligne NiCr.",
+    labSubtitle: "Platine DC : mesure de résistance interne R_pile sur boîte à décades et rendement η d'une ligne NiCr.",
     presets: [
       {
         id: "lab04-pile-rint",

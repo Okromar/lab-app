@@ -19,7 +19,7 @@ export const EREA_CATALOG = [
   {
     key: "psu_erea",
     cat: "sup",
-    name: "Alim. EREA 24V DC",
+    name: "Alim. 24V DC",
     desc: "Bloc +1 +2 / -1 -2",
     prefix: "PSU",
     create: (id) => E(id, "psu_erea", ["+1", "+2", "-1", "-2"]),
@@ -61,7 +61,7 @@ export const EREA_CATALOG = [
   {
     key: "relay_erea",
     cat: "elec_act",
-    name: "Relais KA (4 RT)",
+    name: "Relais KA",
     desc: "Bobine + 4 contacts",
     prefix: "KA",
     create: (id, num) =>

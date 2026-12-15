@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="LaboApp — Atelier libre multi-bancs : accédez à n'importe quel moteur de simulation (EREA 24 V, Pneumatique 6 bar, Électropneumatique, Platine DC, Connectique industrielle)."
+      content="LaboApp — Atelier libre multi-bancs : logique câblée 24 V, pneumatique 6 bar, électropneumatique, électricité DC et connectique industrielle."
     />
     <title>Atelier Libre Multi-Bancs — LaboApp</title>
     <link
@@ -13,9 +13,9 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111318'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ffffff'%3ELA%3C/text%3E%3C/svg%3E"
     />
-    <link rel="stylesheet" href="../shared/css/base.css?v=clean3" />
-    <link rel="stylesheet" href="../shared/css/shell.css?v=clean3" />
-    <link rel="stylesheet" href="../shared/css/instruments.css?v=clean3" />
+    <link rel="stylesheet" href="../shared/css/base.css?v=clean4" />
+    <link rel="stylesheet" href="../shared/css/shell.css?v=clean4" />
+    <link rel="stylesheet" href="../shared/css/instruments.css?v=clean4" />
   </head>
   <body>
     <div class="app-shell">
@@ -62,8 +62,8 @@
               <div>
                 <h3 class="ffa-hub-card__title">Logique câblée électrique (24 V DC)</h3>
                 <p class="ffa-hub-card__desc">
-                  Plaque de câblage, alimentation 24 V DC, relais 4 RT, poussoirs, arrêt d'urgence,
-                  voyants et moteur avec extraction automatique des équations booléennes et schéma en direct.
+                  Plaque de câblage, alimentation 24 V DC, relais KA, poussoirs, arrêt d'urgence,
+                  voyants et moteur avec équations logiques et schéma en direct.
                 </p>
               </div>
               <div class="ffa-hub-card__foot">
@@ -76,8 +76,8 @@
               <div>
                 <h3 class="ffa-hub-card__title">Pneumatique pure (Air 6 bar)</h3>
                 <p class="ffa-hub-card__desc">
-                  Source unique 6 bar, raccords en T, nourrice 4 voies, distributeurs 3/2 et 5/2,
-                  galets fin de course a0/a1, cellules ET/OU et vérins simple/double effet.
+                  Source d'air 6 bar, raccords en T, nourrice 4 voies, distributeurs 3/2 et 5/2,
+                  fins de course a0/a1, cellules ET/OU et vérins simple/double effet.
                 </p>
               </div>
               <div class="ffa-hub-card__foot">
@@ -90,7 +90,7 @@
               <div>
                 <h3 class="ffa-hub-card__title">Électropneumatique complet (24 V + 6 bar)</h3>
                 <p class="ffa-hub-card__desc">
-                  Combine toute la bibliothèque électrique 24 V DC (relais, capteurs, boutons) et les
+                  Combine la partie électrique 24 V DC (relais, capteurs, boutons) et les
                   électrovannes 5/2 &amp; 3/2 pilotant des vérins pneumatiques sous 6 bar.
                 </p>
               </div>
@@ -102,28 +102,28 @@
 
             <a href="../labs/lab06/index.html" class="ffa-hub-card">
               <div>
-                <h3 class="ffa-hub-card__title">Électronique DC &amp; Oscilloscope</h3>
+                <h3 class="ffa-hub-card__title">Électricité DC &amp; Oscilloscope</h3>
                 <p class="ffa-hub-card__desc">
-                  Platine 120 douilles, alimentation DC réglable, composants 3D enfichables, cordons
-                  banane 4 mm et oscilloscope numérique MP720781 à curseurs T1/T2 et U1/U2.
+                  Platine de montage, alimentation DC réglable, composants enfichables, cordons
+                  et oscilloscope numérique avec curseurs de mesure.
                 </p>
               </div>
               <div class="ffa-hub-card__foot">
-                <span>Schéma en direct, DSO-200</span>
+                <span>Schéma en direct et oscilloscope</span>
                 <span>Lancer</span>
               </div>
             </a>
 
             <a href="../labs/lab09/index.html" class="ffa-hub-card">
               <div>
-                <h3 class="ffa-hub-card__title">Armoire DIN, Goulottes &amp; Moteur 3~</h3>
+                <h3 class="ffa-hub-card__title">Connectique industrielle &amp; Moteur 3~</h3>
                 <p class="ffa-hub-card__desc">
-                  Catalogue complet d'appareillage (Hager Q0/Q1, contacteurs LC1D, tempo ON-DELAY,
-                  relais thermique F1, boîtier Poste 2, Testeur &Omega;, schéma de commande et puissance 3~).
+                  Appareillage industriel complet (différentiel Q0, disjoncteur Q1, contacteurs,
+                  temporisation, relais thermique F1, boîtier Poste 2, testeur &Omega; et moteur 3~).
                 </p>
               </div>
               <div class="ffa-hub-card__foot">
-                <span>Goulottes, puissance 3~ et potences</span>
+                <span>Commande, puissance 3~ et borniers</span>
                 <span>Lancer</span>
               </div>
             </a>
@@ -140,8 +140,8 @@
     </div>
 
     <script type="module">
-      import { initTopbar } from "../shared/js/nav.js?v=admin5";
-      import { initAdminMode } from "../shared/js/admin-mode.js?v=admin5";
+      import { initTopbar } from "../shared/js/nav.js?v=admin6";
+      import { initAdminMode } from "../shared/js/admin-mode.js?v=admin6";
 
       initTopbar({ currentPage: "free-for-all" });
       initAdminMode({ labId: "home", labTitle: "Atelier libre" });
