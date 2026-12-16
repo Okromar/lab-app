@@ -48,16 +48,14 @@ export const INDUS_CATALOG = [
       }),
   },
   {
-    key: "aux_relay",
+    key: "aux_block",
     cat: "din",
-    name: "Relais Auxiliaire",
-    desc: "KA, A1-A2, 13-14, 21-22, 31-32, 43-44",
-    prefix: "KA",
+    name: "Bloc Auxiliaire",
+    desc: "Additif sur KM : 53-54, 61-62, 71-72, 83-84",
+    prefix: "AUX",
+    attachTo: "contactor",
     create: (id) =>
-      C(id, "aux_relay", ["A1", "13", "21", "31", "43", "A2", "14", "22", "32", "44"], {
-        coils: [["A1", "A2"]],
-        on: false,
-      }),
+      C(id, "aux_block", ["53", "61", "71", "83", "54", "62", "72", "84"], {}),
   },
   {
     key: "timer",
@@ -157,36 +155,44 @@ export function geo(c) {
           ["4", 60, 110, "d"],
         ],
       };
-    case "contactor":
+    case "contactor": {
+      const baseT = [
+        ["A1", 18, 12, "u"],
+        ["13", 50, 12, "u"],
+        ["21", 82, 12, "u"],
+        ["33", 114, 12, "u"],
+        ["A2", 18, 114, "d"],
+        ["14", 50, 114, "d"],
+        ["22", 82, 114, "d"],
+        ["34", 114, 114, "d"],
+      ];
+      if (c.hasAux) {
+        baseT.push(
+          ["53", 24, 44, "u"],
+          ["61", 52, 44, "u"],
+          ["71", 80, 44, "u"],
+          ["83", 108, 44, "u"],
+          ["54", 24, 82, "d"],
+          ["62", 52, 82, "d"],
+          ["72", 80, 82, "d"],
+          ["84", 108, 82, "d"]
+        );
+      }
+      return { w: 132, h: 126, t: baseT };
+    }
+    case "aux_block":
       return {
-        w: 132,
-        h: 126,
+        w: 118,
+        h: 74,
         t: [
-          ["A1", 18, 12, "u"],
-          ["13", 50, 12, "u"],
-          ["21", 82, 12, "u"],
-          ["33", 114, 12, "u"],
-          ["A2", 18, 114, "d"],
-          ["14", 50, 114, "d"],
-          ["22", 82, 114, "d"],
-          ["34", 114, 114, "d"],
-        ],
-      };
-    case "aux_relay":
-      return {
-        w: 154,
-        h: 126,
-        t: [
-          ["A1", 17, 12, "u"],
-          ["13", 47, 12, "u"],
-          ["21", 77, 12, "u"],
-          ["31", 107, 12, "u"],
-          ["43", 137, 12, "u"],
-          ["A2", 17, 114, "d"],
-          ["14", 47, 114, "d"],
-          ["22", 77, 114, "d"],
-          ["32", 107, 114, "d"],
-          ["44", 137, 114, "d"],
+          ["53", 17, 18, "u"],
+          ["61", 45, 18, "u"],
+          ["71", 73, 18, "u"],
+          ["83", 101, 18, "u"],
+          ["54", 17, 56, "d"],
+          ["62", 45, 56, "d"],
+          ["72", 73, 56, "d"],
+          ["84", 101, 56, "d"],
         ],
       };
     case "timer":
@@ -377,21 +383,27 @@ function terminalTitle(c, t) {
   return `${c.id}.${t}`;
 }
 
+const AUX_TERMS = new Set(["53", "61", "71", "83", "54", "62", "72", "84"]);
+
 export function renderTerminalsSvg(c, G) {
   const isTightTb = c.type === "tb_x22" || c.type === "p2_x22";
-  const hitR = isTightTb ? 9.2 : 10.5;
   return G.t
     .map(([t, tx, ty, dir]) => {
+      const isAux = (c.type === "contactor" && AUX_TERMS.has(t)) || c.type === "aux_block";
+      const hitR = isAux ? 8.6 : isTightTb ? 9.2 : 10.5;
+      const outerR = isAux ? 5.6 : 6.8;
+      const innerR = isAux ? 3.0 : 3.6;
       const lx = tx + (dir === "l" ? -13 : dir === "r" ? 13 : 0);
       const ly = ty + (dir === "u" ? -11 : dir === "d" ? 18 : 3);
       const anchor = dir === "l" ? "end" : dir === "r" ? "start" : "middle";
-      const hideLabel = c.type === "tb_x21" || c.type === "tb_x23" || c.type === "tb_x22" || c.type === "p2_x22";
+      const hideLabel =
+        isAux || c.type === "tb_x21" || c.type === "tb_x23" || c.type === "tb_x22" || c.type === "p2_x22";
       return `
         <g class="term-group" data-id="${c.id}.${t}">
           <title>${terminalTitle(c, t)}</title>
           <circle class="term-hit" cx="${tx}" cy="${ty}" r="${hitR}" fill="transparent"/>
-          <circle class="term-outer" cx="${tx}" cy="${ty}" r="6.8"/>
-          <circle class="term-inner" cx="${tx}" cy="${ty}" r="3.6"/>
+          <circle class="term-outer" cx="${tx}" cy="${ty}" r="${outerR}"/>
+          <circle class="term-inner" cx="${tx}" cy="${ty}" r="${innerR}"/>
           ${hideLabel ? "" : `<text class="tl" x="${lx}" y="${ly}" text-anchor="${anchor}">${t}</text>`}
         </g>
       `;

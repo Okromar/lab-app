@@ -4,7 +4,7 @@ export const LAB_IMAGE_KEYS = [
   "diff",
   "mcb",
   "contactor",
-  "aux_relay",
+  "aux_block",
   "timer",
   "thermal",
   "btn_no",

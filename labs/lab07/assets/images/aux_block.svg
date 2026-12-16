@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 138 94">
+  <defs>
+  <defs>
+    <filter id="lampGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="gHagerBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f4f7"/>
+      <stop offset="48%" stop-color="#e5e9ee"/>
+      <stop offset="100%" stop-color="#d4dae2"/>
+    </linearGradient>
+    <linearGradient id="gHagerFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafbfd"/>
+      <stop offset="100%" stop-color="#eceff4"/>
+    </linearGradient>
+    <linearGradient id="gHagerBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1ca0e6"/>
+      <stop offset="45%" stop-color="#0082c8"/>
+      <stop offset="100%" stop-color="#00649d"/>
+    </linearGradient>
+    <linearGradient id="gHagerLever" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c3cbd4"/>
+      <stop offset="35%" stop-color="#9ca5b0"/>
+      <stop offset="100%" stop-color="#6e7782"/>
+    </linearGradient>
+    <linearGradient id="gHagerGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bce7fa" stop-opacity="0.72"/>
+      <stop offset="40%" stop-color="#7ec8e8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#4ba7d1" stop-opacity="0.58"/>
+    </linearGradient>
+
+    <linearGradient id="gTesysBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#454e58"/>
+      <stop offset="45%" stop-color="#363e47"/>
+      <stop offset="100%" stop-color="#272d34"/>
+    </linearGradient>
+    <linearGradient id="gTesysDeck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#242a31"/>
+      <stop offset="100%" stop-color="#313942"/>
+    </linearGradient>
+    <linearGradient id="gTesysGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16b847"/>
+      <stop offset="45%" stop-color="#009530"/>
+      <stop offset="100%" stop-color="#007324"/>
+    </linearGradient>
+    <linearGradient id="gTesysSmoke" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2a313a"/>
+      <stop offset="40%" stop-color="#181c22"/>
+      <stop offset="100%" stop-color="#111418"/>
+    </linearGradient>
+
+    <radialGradient id="gChromeScrew" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd4de"/>
+      <stop offset="100%" stop-color="#7f8a96"/>
+    </radialGradient>
+    <radialGradient id="gBronzeScrew" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ecd19b"/>
+      <stop offset="55%" stop-color="#b48d53"/>
+      <stop offset="100%" stop-color="#6b4e24"/>
+    </radialGradient>
+    <linearGradient id="gCopperPin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8c3f1c"/>
+      <stop offset="32%" stop-color="#f4b58c"/>
+      <stop offset="65%" stop-color="#d87544"/>
+      <stop offset="100%" stop-color="#733012"/>
+    </linearGradient>
+
+    <linearGradient id="gBlueReset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4d94ff"/>
+      <stop offset="45%" stop-color="#1d6fe2"/>
+      <stop offset="100%" stop-color="#124ca3"/>
+    </linearGradient>
+    <linearGradient id="gRedStop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f25757"/>
+      <stop offset="45%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+
+    <radialGradient id="gDialBezel" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2c333c"/>
+      <stop offset="60%" stop-color="#15191f"/>
+      <stop offset="100%" stop-color="#0b0d10"/>
+    </radialGradient>
+    <radialGradient id="gDialFace" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#434d58"/>
+      <stop offset="100%" stop-color="#2a313a"/>
+    </radialGradient>
+
+    <radialGradient id="gXb5Bezel" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#5a6470"/>
+      <stop offset="55%" stop-color="#353d46"/>
+      <stop offset="100%" stop-color="#1c2127"/>
+    </radialGradient>
+    <radialGradient id="gBtnGreen" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#3de072"/>
+      <stop offset="55%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#0d6b30"/>
+    </radialGradient>
+    <radialGradient id="gBtnRed" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#f86363"/>
+      <stop offset="55%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#8f1818"/>
+    </radialGradient>
+    <radialGradient id="gBtnAmber" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </radialGradient>
+    <radialGradient id="gYellowCollar" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </radialGradient>
+
+    <linearGradient id="gDinSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce1e7"/>
+      <stop offset="16%" stop-color="#eef1f5"/>
+      <stop offset="28%" stop-color="#b4bcc6"/>
+      <stop offset="55%" stop-color="#cfd6de"/>
+      <stop offset="85%" stop-color="#a2abb6"/>
+      <stop offset="100%" stop-color="#7f8894"/>
+    </linearGradient>
+    <linearGradient id="gDuctGrey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3e7ec"/>
+      <stop offset="50%" stop-color="#cfd5dc"/>
+      <stop offset="100%" stop-color="#b9c0ca"/>
+    </linearGradient>
+    <linearGradient id="gBoxShell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaedf1"/>
+      <stop offset="100%" stop-color="#d2d7de"/>
+    </linearGradient>
+    <linearGradient id="gWagoGrey" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfd5dc"/>
+      <stop offset="50%" stop-color="#b8bfc7"/>
+      <stop offset="100%" stop-color="#9ea6b0"/>
+    </linearGradient>
+    <linearGradient id="gWagoBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22a7e8"/>
+      <stop offset="55%" stop-color="#0088cc"/>
+      <stop offset="100%" stop-color="#006aa0"/>
+    </linearGradient>
+    <linearGradient id="gWagoGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#37b84f"/>
+      <stop offset="60%" stop-color="#27943c"/>
+      <stop offset="100%" stop-color="#1b6e2b"/>
+    </linearGradient>
+    <linearGradient id="gWagoOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gMotorBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="28%" stop-color="#4b5868"/>
+      <stop offset="72%" stop-color="#36414e"/>
+      <stop offset="100%" stop-color="#1f2730"/>
+    </linearGradient>
+    <linearGradient id="gShaftSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="40%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+</defs>
+  <style>.term-outer{fill:#f8fafc;stroke:#1b1a17;stroke-width:1.4}.term-inner{fill:#475569}</style>
+  
+        <rect x="1" y="2" width="118" height="72" rx="4.5" fill="rgba(0,0,0,0.22)"/>
+        <rect x="0" y="0" width="118" height="74" rx="4.5" fill="#252c35" stroke="#0f172a" stroke-width="1.3"/>
+        <rect x="2" y="1.5" width="114" height="7.5" rx="2" fill="#1e3a5f"/>
+        <rect x="2" y="64.5" width="114" height="8" rx="2" fill="#1e293b"/>
+        <rect x="3" y="27" width="112" height="20" rx="2.5" fill="#14181d" stroke="#334155" stroke-width="0.8"/>
+        
+          <rect x="6" y="10" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+          <text x="17" y="8" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">53</text>
+          <rect x="6" y="48" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+          <text x="17" y="71" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">54</text>
+          <text x="17" y="33" text-anchor="middle" fill="#93c5fd" font-size="4.8" font-family="monospace" font-weight="800">NO</text>
+          <rect x="34" y="10" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+          <text x="45" y="8" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">61</text>
+          <rect x="34" y="48" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+          <text x="45" y="71" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">62</text>
+          <text x="45" y="33" text-anchor="middle" fill="#fcd34d" font-size="4.8" font-family="monospace" font-weight="800">NF</text>
+          <rect x="62" y="10" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+          <text x="73" y="8" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">71</text>
+          <rect x="62" y="48" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+          <text x="73" y="71" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">72</text>
+          <text x="73" y="33" text-anchor="middle" fill="#fcd34d" font-size="4.8" font-family="monospace" font-weight="800">NF</text>
+          <rect x="90" y="10" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+          <text x="101" y="8" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">83</text>
+          <rect x="90" y="48" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+          <text x="101" y="71" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">84</text>
+          <text x="101" y="33" text-anchor="middle" fill="#93c5fd" font-size="4.8" font-family="monospace" font-weight="800">NO</text>
+        <text x="59" y="42.5" text-anchor="middle" fill="#e2e8f0" font-size="6.8" font-family="monospace" font-weight="800">BLOC AUX. 2NO / 2NF</text>
+      
+  
+        <g class="term-group" data-id="AUX1.53">
+          <title>AUX1.53</title>
+          <circle class="term-hit" cx="17" cy="18" r="8.6" fill="transparent"/>
+          <circle class="term-outer" cx="17" cy="18" r="5.6"/>
+          <circle class="term-inner" cx="17" cy="18" r="3"/>
+          
+        </g>
+      
+        <g class="term-group" data-id="AUX1.61">
+          <title>AUX1.61</title>
+          <circle class="term-hit" cx="45" cy="18" r="8.6" fill="transparent"/>
+          <circle class="term-outer" cx="45" cy="18" r="5.6"/>
+          <circle class="term-inner" cx="45" cy="18" r="3"/>
+          
+        </g>
+      
+        <g class="term-group" data-id="AUX1.71">
+          <title>AUX1.71</title>
+          <circle class="term-hit" cx="73" cy="18" r="8.6" fill="transparent"/>
+          <circle class="term-outer" cx="73" cy="18" r="5.6"/>
+          <circle class="term-inner" cx="73" cy="18" r="3"/>
+          
+        </g>
+      
+        <g class="term-group" data-id="AUX1.83">
+          <title>AUX1.83</title>
+          <circle class="term-hit" cx="101" cy="18" r="8.6" fill="transparent"/>
+          <circle class="term-outer" cx="101" cy="18" r="5.6"/>
+          <circle class="term-inner" cx="101" cy="18" r="3"/>
+          
+        </g>
+      
+        <g class="term-group" data-id="AUX1.54">
+          <title>AUX1.54</title>
+          <circle class="term-hit" cx="17" cy="56" r="8.6" fill="transparent"/>
+          <circle class="term-outer" cx="17" cy="56" r="5.6"/>
+          <circle class="term-inner" cx="17" cy="56" r="3"/>
+          
+        </g>
+      
+        <g class="term-group" data-id="AUX1.62">
+          <title>AUX1.62</title>
+          <circle class="term-hit" cx="45" cy="56" r="8.6" fill="transparent"/>
+          <circle class="term-outer" cx="45" cy="56" r="5.6"/>
+          <circle class="term-inner" cx="45" cy="56" r="3"/>
+          
+        </g>
+      
+        <g class="term-group" data-id="AUX1.72">
+          <title>AUX1.72</title>
+          <circle class="term-hit" cx="73" cy="56" r="8.6" fill="transparent"/>
+          <circle class="term-outer" cx="73" cy="56" r="5.6"/>
+          <circle class="term-inner" cx="73" cy="56" r="3"/>
+          
+        </g>
+      
+        <g class="term-group" data-id="AUX1.84">
+          <title>AUX1.84</title>
+          <circle class="term-hit" cx="101" cy="56" r="8.6" fill="transparent"/>
+          <circle class="term-outer" cx="101" cy="56" r="5.6"/>
+          <circle class="term-inner" cx="101" cy="56" r="3"/>
+          
+        </g>
+      
+</svg>
