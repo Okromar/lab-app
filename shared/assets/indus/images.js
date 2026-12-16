@@ -11,145 +11,183 @@ export const INDUS_SVG_DEFS = `
     </filter>
 
     <linearGradient id="gHagerBody" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f2f4f7"/>
-      <stop offset="48%" stop-color="#e5e9ee"/>
-      <stop offset="100%" stop-color="#d4dae2"/>
+      <stop offset="0%" stop-color="#edf0f3"/>
+      <stop offset="50%" stop-color="#dfe4ea"/>
+      <stop offset="100%" stop-color="#cdd4dd"/>
     </linearGradient>
     <linearGradient id="gHagerFace" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#fafbfd"/>
-      <stop offset="100%" stop-color="#eceff4"/>
+      <stop offset="0%" stop-color="#f5f7fa"/>
+      <stop offset="100%" stop-color="#e5e9ef"/>
     </linearGradient>
     <linearGradient id="gHagerBlue" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#1ca0e6"/>
-      <stop offset="45%" stop-color="#0082c8"/>
-      <stop offset="100%" stop-color="#00649d"/>
+      <stop offset="48%" stop-color="#0083c8"/>
+      <stop offset="100%" stop-color="#0066a1"/>
     </linearGradient>
     <linearGradient id="gHagerLever" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c3cbd4"/>
-      <stop offset="35%" stop-color="#9ca5b0"/>
-      <stop offset="100%" stop-color="#6e7782"/>
+      <stop offset="0%" stop-color="#c6cdd6"/>
+      <stop offset="38%" stop-color="#a2abb6"/>
+      <stop offset="100%" stop-color="#7c8590"/>
     </linearGradient>
     <linearGradient id="gHagerGlass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#bce7fa" stop-opacity="0.72"/>
-      <stop offset="40%" stop-color="#7ec8e8" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#4ba7d1" stop-opacity="0.58"/>
+      <stop offset="0%" stop-color="#c7eaf8" stop-opacity="0.78"/>
+      <stop offset="42%" stop-color="#87cde6" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#58b0d3" stop-opacity="0.64"/>
     </linearGradient>
 
     <linearGradient id="gTesysBody" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#454e58"/>
-      <stop offset="45%" stop-color="#363e47"/>
-      <stop offset="100%" stop-color="#272d34"/>
+      <stop offset="0%" stop-color="#4a535d"/>
+      <stop offset="48%" stop-color="#3a424b"/>
+      <stop offset="100%" stop-color="#2b323a"/>
     </linearGradient>
     <linearGradient id="gTesysDeck" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#242a31"/>
-      <stop offset="100%" stop-color="#313942"/>
+      <stop offset="0%" stop-color="#293038"/>
+      <stop offset="100%" stop-color="#363f48"/>
     </linearGradient>
     <linearGradient id="gTesysGreen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#16b847"/>
-      <stop offset="45%" stop-color="#009530"/>
-      <stop offset="100%" stop-color="#007324"/>
+      <stop offset="0%" stop-color="#17b84a"/>
+      <stop offset="48%" stop-color="#00953b"/>
+      <stop offset="100%" stop-color="#00732b"/>
     </linearGradient>
     <linearGradient id="gTesysSmoke" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#2a313a"/>
-      <stop offset="40%" stop-color="#181c22"/>
-      <stop offset="100%" stop-color="#111418"/>
+      <stop offset="0%" stop-color="#2d343d"/>
+      <stop offset="42%" stop-color="#1b2026"/>
+      <stop offset="100%" stop-color="#12161b"/>
+    </linearGradient>
+    <linearGradient id="gTesysFrosted" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6b747f" stop-opacity="0.82"/>
+      <stop offset="55%" stop-color="#4e5762" stop-opacity="0.86"/>
+      <stop offset="100%" stop-color="#3b434d" stop-opacity="0.92"/>
     </linearGradient>
 
     <radialGradient id="gChromeScrew" cx="35%" cy="32%" r="68%">
       <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="50%" stop-color="#cbd4de"/>
-      <stop offset="100%" stop-color="#7f8a96"/>
+      <stop offset="52%" stop-color="#cbd4de"/>
+      <stop offset="100%" stop-color="#7c8794"/>
     </radialGradient>
     <radialGradient id="gBronzeScrew" cx="35%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#ecd19b"/>
-      <stop offset="55%" stop-color="#b48d53"/>
-      <stop offset="100%" stop-color="#6b4e24"/>
+      <stop offset="0%" stop-color="#e8c88f"/>
+      <stop offset="55%" stop-color="#a87f47"/>
+      <stop offset="100%" stop-color="#5c3f1c"/>
     </radialGradient>
     <linearGradient id="gCopperPin" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8c3f1c"/>
-      <stop offset="32%" stop-color="#f4b58c"/>
-      <stop offset="65%" stop-color="#d87544"/>
-      <stop offset="100%" stop-color="#733012"/>
+      <stop offset="0%" stop-color="#8c4221"/>
+      <stop offset="34%" stop-color="#f1b48e"/>
+      <stop offset="66%" stop-color="#d4784d"/>
+      <stop offset="100%" stop-color="#753316"/>
     </linearGradient>
 
     <linearGradient id="gBlueReset" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#4d94ff"/>
-      <stop offset="45%" stop-color="#1d6fe2"/>
-      <stop offset="100%" stop-color="#124ca3"/>
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="48%" stop-color="#1d63d8"/>
+      <stop offset="100%" stop-color="#14449c"/>
     </linearGradient>
     <linearGradient id="gRedStop" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f25757"/>
-      <stop offset="45%" stop-color="#dc2626"/>
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="48%" stop-color="#d62828"/>
       <stop offset="100%" stop-color="#991b1b"/>
     </linearGradient>
 
     <radialGradient id="gDialBezel" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#2c333c"/>
-      <stop offset="60%" stop-color="#15191f"/>
-      <stop offset="100%" stop-color="#0b0d10"/>
+      <stop offset="0%" stop-color="#2c333b"/>
+      <stop offset="58%" stop-color="#15191e"/>
+      <stop offset="100%" stop-color="#0b0e11"/>
     </radialGradient>
     <radialGradient id="gDialFace" cx="40%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#434d58"/>
-      <stop offset="100%" stop-color="#2a313a"/>
+      <stop offset="0%" stop-color="#454e58"/>
+      <stop offset="100%" stop-color="#2e363f"/>
     </radialGradient>
 
-    <radialGradient id="gXb5Bezel" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#5a6470"/>
-      <stop offset="55%" stop-color="#353d46"/>
-      <stop offset="100%" stop-color="#1c2127"/>
+    <radialGradient id="gXb5Bezel" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#59626c"/>
+      <stop offset="52%" stop-color="#3a4149"/>
+      <stop offset="100%" stop-color="#23282e"/>
     </radialGradient>
-    <radialGradient id="gBtnGreen" cx="36%" cy="30%" r="68%">
-      <stop offset="0%" stop-color="#3de072"/>
-      <stop offset="55%" stop-color="#16a34a"/>
-      <stop offset="100%" stop-color="#0d6b30"/>
+    <radialGradient id="gBtnGreen" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="55%" stop-color="#12a347"/>
+      <stop offset="100%" stop-color="#0c7a34"/>
     </radialGradient>
-    <radialGradient id="gBtnRed" cx="36%" cy="30%" r="68%">
-      <stop offset="0%" stop-color="#f86363"/>
-      <stop offset="55%" stop-color="#dc2626"/>
-      <stop offset="100%" stop-color="#8f1818"/>
+    <radialGradient id="gBtnRed" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#e85846"/>
+      <stop offset="55%" stop-color="#d13b2d"/>
+      <stop offset="100%" stop-color="#9e241a"/>
     </radialGradient>
-    <radialGradient id="gBtnAmber" cx="36%" cy="30%" r="68%">
-      <stop offset="0%" stop-color="#fbbf24"/>
-      <stop offset="55%" stop-color="#ea580c"/>
-      <stop offset="100%" stop-color="#9a3412"/>
+    <radialGradient id="gAuRed" cx="38%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#db3b35"/>
+      <stop offset="55%" stop-color="#be2621"/>
+      <stop offset="100%" stop-color="#8c1814"/>
+    </radialGradient>
+    <radialGradient id="gLensGreenOff" cx="36%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#1f7a38"/>
+      <stop offset="55%" stop-color="#125826"/>
+      <stop offset="100%" stop-color="#0a3b17"/>
+    </radialGradient>
+    <radialGradient id="gLensGreenOn" cx="42%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#86efac"/>
+      <stop offset="42%" stop-color="#22c55e"/>
+      <stop offset="85%" stop-color="#15803d"/>
+      <stop offset="100%" stop-color="#0f5c2b"/>
+    </radialGradient>
+    <radialGradient id="gLensAmberOff" cx="36%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ea6c0a"/>
+      <stop offset="58%" stop-color="#c94b04"/>
+      <stop offset="100%" stop-color="#8f3102"/>
+    </radialGradient>
+    <radialGradient id="gLensAmberOn" cx="42%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="40%" stop-color="#fb923c"/>
+      <stop offset="85%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#b43c06"/>
+    </radialGradient>
+    <radialGradient id="gLensRedOff" cx="36%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#b51f1f"/>
+      <stop offset="58%" stop-color="#8c1414"/>
+      <stop offset="100%" stop-color="#5e0c0c"/>
+    </radialGradient>
+    <radialGradient id="gLensRedOn" cx="42%" cy="38%" r="68%">
+      <stop offset="0%" stop-color="#fca5a5"/>
+      <stop offset="42%" stop-color="#ef4444"/>
+      <stop offset="85%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
     </radialGradient>
     <radialGradient id="gYellowCollar" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="55%" stop-color="#facc15"/>
-      <stop offset="100%" stop-color="#ca8a04"/>
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="55%" stop-color="#eab308"/>
+      <stop offset="100%" stop-color="#a16207"/>
     </radialGradient>
 
     <linearGradient id="gDinSteel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#dce1e7"/>
-      <stop offset="16%" stop-color="#eef1f5"/>
-      <stop offset="28%" stop-color="#b4bcc6"/>
-      <stop offset="55%" stop-color="#cfd6de"/>
-      <stop offset="85%" stop-color="#a2abb6"/>
-      <stop offset="100%" stop-color="#7f8894"/>
+      <stop offset="0%" stop-color="#aeb6c0"/>
+      <stop offset="18%" stop-color="#cfd6de"/>
+      <stop offset="32%" stop-color="#8c95a0"/>
+      <stop offset="60%" stop-color="#a3acb6"/>
+      <stop offset="86%" stop-color="#767f8a"/>
+      <stop offset="100%" stop-color="#5a636e"/>
     </linearGradient>
     <linearGradient id="gDuctGrey" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#e3e7ec"/>
-      <stop offset="50%" stop-color="#cfd5dc"/>
-      <stop offset="100%" stop-color="#b9c0ca"/>
+      <stop offset="0%" stop-color="#dfe4ea"/>
+      <stop offset="50%" stop-color="#cbd2da"/>
+      <stop offset="100%" stop-color="#b5bdc7"/>
     </linearGradient>
     <linearGradient id="gBoxShell" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#eaedf1"/>
+      <stop offset="0%" stop-color="#e8ebef"/>
       <stop offset="100%" stop-color="#d2d7de"/>
     </linearGradient>
     <linearGradient id="gWagoGrey" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#cfd5dc"/>
-      <stop offset="50%" stop-color="#b8bfc7"/>
-      <stop offset="100%" stop-color="#9ea6b0"/>
+      <stop offset="0%" stop-color="#c8cfd7"/>
+      <stop offset="50%" stop-color="#b2bac3"/>
+      <stop offset="100%" stop-color="#9aa2ac"/>
     </linearGradient>
     <linearGradient id="gWagoBlue" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#22a7e8"/>
-      <stop offset="55%" stop-color="#0088cc"/>
-      <stop offset="100%" stop-color="#006aa0"/>
+      <stop offset="0%" stop-color="#1ca7e8"/>
+      <stop offset="55%" stop-color="#0089cc"/>
+      <stop offset="100%" stop-color="#006ba1"/>
     </linearGradient>
     <linearGradient id="gWagoGreen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#37b84f"/>
-      <stop offset="60%" stop-color="#27943c"/>
-      <stop offset="100%" stop-color="#1b6e2b"/>
+      <stop offset="0%" stop-color="#35b34a"/>
+      <stop offset="60%" stop-color="#248f38"/>
+      <stop offset="100%" stop-color="#196b28"/>
     </linearGradient>
     <linearGradient id="gWagoOrange" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#fb923c"/>
@@ -173,23 +211,23 @@ export function drawStaticPanelBackdrop(showMotor) {
   const { panelX, panelY, panelW, panelH, topY, midY, botY, leftX, rightX, boxX, boxY, boxW, boxH } = DUCTS;
 
   const hComb = (x1, x2, cy) => {
-    let s = `<rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" rx="2" fill="url(#gDuctGrey)" stroke="#7c8692" stroke-width="1.1"/>
-             <rect x="${x1 + 2}" y="${cy - 8.5}" width="${x2 - x1 - 4}" height="17" fill="#b4bcc6"/>
-             <line x1="${x1 + 2}" y1="${cy - 7.5}" x2="${x2 - 2}" y2="${cy - 7.5}" stroke="#87919e" stroke-width="0.9"/>
-             <line x1="${x1 + 2}" y1="${cy + 7.5}" x2="${x2 - 2}" y2="${cy + 7.5}" stroke="#e2e7ec" stroke-width="0.7"/>`;
+    let s = `<rect x="${x1}" y="${cy - 13}" width="${x2 - x1}" height="26" rx="2" fill="url(#gDuctGrey)" stroke="#7b8591" stroke-width="1.05"/>
+             <rect x="${x1 + 2}" y="${cy - 8.2}" width="${x2 - x1 - 4}" height="16.4" fill="#c0c7d0"/>
+             <line x1="${x1 + 2}" y1="${cy - 7.4}" x2="${x2 - 2}" y2="${cy - 7.4}" stroke="#87919e" stroke-width="0.85"/>
+             <line x1="${x1 + 2}" y1="${cy + 7.4}" x2="${x2 - 2}" y2="${cy + 7.4}" stroke="#e4e8ee" stroke-width="0.7"/>`;
     for (let x = x1 + 9; x < x2 - 8; x += 13) {
-      s += `<rect x="${x}" y="${cy - 13}" width="6.5" height="5.4" rx="0.7" fill="#eef1f5" stroke="#8a94a0" stroke-width="0.65"/>
-            <rect x="${x}" y="${cy + 7.6}" width="6.5" height="5.4" rx="0.7" fill="#eef1f5" stroke="#8a94a0" stroke-width="0.65"/>`;
+      s += `<rect x="${x}" y="${cy - 13}" width="6.2" height="5.4" rx="0.7" fill="#edf0f4" stroke="#8c96a3" stroke-width="0.65"/>
+            <rect x="${x}" y="${cy + 7.6}" width="6.2" height="5.4" rx="0.7" fill="#edf0f4" stroke="#8c96a3" stroke-width="0.65"/>`;
     }
     return s;
   };
   const vComb = (cx, y1, y2) => {
-    let s = `<rect x="${cx - 13}" y="${y1}" width="26" height="${y2 - y1}" rx="2" fill="#d3d8de" stroke="#7c8692" stroke-width="1.1"/>
-             <rect x="${cx - 8.5}" y="${y1 + 2}" width="17" height="${y2 - y1 - 4}" fill="#b4bcc6"/>
-             <line x1="${cx - 7.5}" y1="${y1 + 2}" x2="${cx - 7.5}" y2="${y2 - 2}" stroke="#87919e" stroke-width="0.9"/>`;
+    let s = `<rect x="${cx - 13}" y="${y1}" width="26" height="${y2 - y1}" rx="2" fill="#d3d9e0" stroke="#7b8591" stroke-width="1.05"/>
+             <rect x="${cx - 8.2}" y="${y1 + 2}" width="16.4" height="${y2 - y1 - 4}" fill="#c0c7d0"/>
+             <line x1="${cx - 7.4}" y1="${y1 + 2}" x2="${cx - 7.4}" y2="${y2 - 2}" stroke="#87919e" stroke-width="0.85"/>`;
     for (let y = y1 + 15; y < y2 - 14; y += 13) {
-      s += `<rect x="${cx - 13}" y="${y}" width="5.4" height="6.5" rx="0.7" fill="#eef1f5" stroke="#8a94a0" stroke-width="0.65"/>
-            <rect x="${cx + 7.6}" y="${y}" width="5.4" height="6.5" rx="0.7" fill="#eef1f5" stroke="#8a94a0" stroke-width="0.65"/>`;
+      s += `<rect x="${cx - 13}" y="${y}" width="5.4" height="6.2" rx="0.7" fill="#edf0f4" stroke="#8c96a3" stroke-width="0.65"/>
+            <rect x="${cx + 7.6}" y="${y}" width="5.4" height="6.2" rx="0.7" fill="#edf0f4" stroke="#8c96a3" stroke-width="0.65"/>`;
     }
     return s;
   };
@@ -197,16 +235,16 @@ export function drawStaticPanelBackdrop(showMotor) {
   const dinRail = (y, label) => {
     let slots = "";
     for (let x = 408; x < 1072; x += 32) {
-      slots += `<rect x="${x}" y="${y - 3.6}" width="17" height="7.2" rx="3.4" fill="#5e6772" stroke="#3f4750" stroke-width="0.7"/>
-                <rect x="${x + 1}" y="${y - 2.3}" width="15" height="4.8" rx="2.3" fill="#88919c"/>`;
+      slots += `<rect x="${x}" y="${y - 3.6}" width="18" height="7.2" rx="3.4" fill="#474f58" stroke="#2f353c" stroke-width="0.7"/>
+                <rect x="${x + 1}" y="${y - 2.3}" width="16" height="4.8" rx="2.3" fill="#6f7782"/>`;
     }
     return `
       <g>
-        <rect x="394" y="${y - 13}" width="692" height="26" rx="1.8" fill="url(#gDinSteel)" stroke="#5c6570" stroke-width="1.1"/>
-        <line x1="395" y1="${y - 8.6}" x2="1085" y2="${y - 8.6}" stroke="#6c7580" stroke-width="0.85"/>
-        <line x1="395" y1="${y + 8.6}" x2="1085" y2="${y + 8.6}" stroke="#eef2f6" stroke-width="0.85"/>
+        <rect x="394" y="${y - 13}" width="692" height="26" rx="1.6" fill="url(#gDinSteel)" stroke="#4d5660" stroke-width="1.1"/>
+        <line x1="395" y1="${y - 8.5}" x2="1085" y2="${y - 8.5}" stroke="#545d67" stroke-width="0.9"/>
+        <line x1="395" y1="${y + 8.5}" x2="1085" y2="${y + 8.5}" stroke="#dfe5ec" stroke-width="0.85"/>
         ${slots}
-        <text x="1082" y="${y - 17}" text-anchor="end" fill="#6f7782" font-size="8.5" font-family="monospace" font-weight="700">${label}</text>
+        <text x="1082" y="${y - 17}" text-anchor="end" fill="#646d78" font-size="8.5" font-family="monospace" font-weight="700">${label}</text>
       </g>
     `;
   };
@@ -225,13 +263,11 @@ export function drawStaticPanelBackdrop(showMotor) {
     <path d="M 442,638 L 442,652" stroke="#92400e" stroke-width="2.5"/>
     <path d="M 511,638 L 511,652" stroke="#2563eb" stroke-width="2.5"/>
     <path d="M 534,638 L 534,652" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="3 2"/>
-    <text x="364" y="695" text-anchor="end" fill="#57534c" font-size="8" font-family="monospace" font-weight="700">ALIM (L/N/PE)</text>
+    <text x="364" y="695" text-anchor="end" fill="#525a65" font-size="8" font-family="monospace" font-weight="700">ALIM (L/N/PE)</text>
   `;
 
   return `
-
     <g>
-
       ${[
         [boxX + 18, boxY - 5],
         [boxX + boxW - 44, boxY - 5],
@@ -240,60 +276,56 @@ export function drawStaticPanelBackdrop(showMotor) {
       ]
         .map(
           ([tx, ty]) =>
-            `<rect x="${tx}" y="${ty}" width="26" height="9" rx="4.5" fill="url(#gBoxShell)" stroke="#7c8692" stroke-width="1"/>
-             <circle cx="${tx + 13}" cy="${ty + 4.5}" r="2.1" fill="#f8fafc" stroke="#7c8692" stroke-width="0.7"/>`
+            `<rect x="${tx}" y="${ty}" width="26" height="9" rx="4.5" fill="url(#gBoxShell)" stroke="#8b95a2" stroke-width="1"/>
+             <circle cx="${tx + 13}" cy="${ty + 4.5}" r="2.1" fill="#f8fafc" stroke="#8b95a2" stroke-width="0.7"/>`
         )
         .join("")}
-      <rect x="${boxX + 4}" y="${boxY + 5}" width="${boxW}" height="${boxH}" rx="13" fill="rgba(18,22,27,0.14)"/>
+      <rect x="${boxX + 4}" y="${boxY + 5}" width="${boxW}" height="${boxH}" rx="13" fill="rgba(18,22,27,0.12)"/>
+      <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="13" fill="url(#gBoxShell)" stroke="#6c7684" stroke-width="1.5"/>
+      <rect x="${boxX + 6}" y="${boxY + 6}" width="${boxW - 12}" height="${boxH - 12}" rx="9.5" fill="#e5e8ec" stroke="#9aa3af" stroke-width="1.4"/>
+      <rect x="${boxX + 11}" y="${boxY + 11}" width="${boxW - 22}" height="${boxH - 22}" rx="6.5" fill="#f4f6f8" stroke="#cfd5dd" stroke-width="0.9"/>
 
-      <rect x="${boxX}" y="${boxY}" width="${boxW}" height="${boxH}" rx="13" fill="url(#gBoxShell)" stroke="#475569" stroke-width="1.7"/>
-
-      <rect x="${boxX + 6}" y="${boxY + 6}" width="${boxW - 12}" height="${boxH - 12}" rx="9.5" fill="#ebedf0" stroke="#262c33" stroke-width="2.5"/>
-      <rect x="${boxX + 12}" y="${boxY + 12}" width="${boxW - 24}" height="${boxH - 24}" rx="6.5" fill="#f7f8fa" stroke="#cbd5e1" stroke-width="0.9"/>
-
-      ${[boxY + 12, boxY + boxH - 24]
+      ${[
+        [boxX + 13, boxY + 13],
+        [boxX + boxW - 13, boxY + 13],
+        [boxX + 13, boxY + boxH - 13],
+        [boxX + boxW - 13, boxY + boxH - 13],
+      ]
         .map(
-          (hy) =>
-            `<rect x="${boxX + 1}" y="${hy}" width="11" height="12" rx="2.5" fill="#2b323a" stroke="#14181d" stroke-width="0.9"/>
-             <line x1="${boxX + 4}" y1="${hy + 3}" x2="${boxX + 4}" y2="${hy + 9}" stroke="#64748b" stroke-width="1"/>`
-        )
-        .join("")}
-      ${[boxY + 13, boxY + boxH - 13]
-        .map(
-          (vy) =>
-            `<circle cx="${boxX + boxW - 13}" cy="${vy}" r="5.3" fill="url(#gChromeScrew)" stroke="#475569" stroke-width="1"/>
-             <line x1="${boxX + boxW - 15.8}" y1="${vy}" x2="${boxX + boxW - 10.2}" y2="${vy}" stroke="#334155" stroke-width="1.3"/>`
+          ([vx, vy]) =>
+            `<circle cx="${vx}" cy="${vy}" r="5" fill="#dde2e8" stroke="#8b95a2" stroke-width="0.9"/>
+             <line x1="${vx - 2.6}" y1="${vy}" x2="${vx + 2.6}" y2="${vy}" stroke="#64707d" stroke-width="1.2"/>`
         )
         .join("")}
 
-      <rect x="${boxX + 24}" y="${boxY + 16}" width="${boxW - 48}" height="22" rx="4" fill="#e5e8ec" stroke="#c3cad3" stroke-width="0.9"/>
+      <rect x="${boxX + 24}" y="${boxY + 16}" width="${boxW - 48}" height="22" rx="4" fill="#e5e9ee" stroke="#c5ccd5" stroke-width="0.9"/>
       <text x="${boxX + 32}" y="${boxY + 30.5}" fill="#1b1a17" font-size="9.5" font-family="monospace" font-weight="800">POSTE 2 / COMMANDE</text>
       <text x="${boxX + boxW - 32}" y="${boxY + 30.5}" text-anchor="end" fill="#0f6b5e" font-size="8.2" font-family="monospace" font-weight="700">POSTE 2</text>
 
-      <rect x="${boxX + 16}" y="${boxY + 334}" width="${boxW - 32}" height="16" rx="2" fill="url(#gDinSteel)" stroke="#6c7580" stroke-width="0.9"/>
+      <rect x="${boxX + 16}" y="${boxY + 334}" width="${boxW - 32}" height="16" rx="2" fill="url(#gDinSteel)" stroke="#5c6570" stroke-width="0.9"/>
 
-      <rect x="${boxX + boxW / 2 - 17}" y="${boxY + boxH - 5}" width="34" height="8" rx="1.8" fill="url(#gBoxShell)" stroke="#475569" stroke-width="1.1"/>
-      <rect x="${boxX + boxW / 2 - 14}" y="${boxY + boxH + 3}" width="28" height="10" rx="2.5" fill="url(#gHagerBody)" stroke="#475569" stroke-width="1.1"/>
+      <rect x="${boxX + boxW / 2 - 17}" y="${boxY + boxH - 5}" width="34" height="8" rx="1.8" fill="url(#gBoxShell)" stroke="#6c7684" stroke-width="1"/>
+      <rect x="${boxX + boxW / 2 - 14}" y="${boxY + boxH + 3}" width="28" height="10" rx="2.5" fill="url(#gHagerBody)" stroke="#6c7684" stroke-width="1"/>
       ${[-9, -6, -3, 3, 6, 9]
         .map(
           (dx) =>
-            `<line x1="${boxX + boxW / 2 + dx}" y1="${boxY + boxH + 4.5}" x2="${boxX + boxW / 2 + dx}" y2="${boxY + boxH + 11.5}" stroke="#7c8692" stroke-width="0.8"/>`
+            `<line x1="${boxX + boxW / 2 + dx}" y1="${boxY + boxH + 4.5}" x2="${boxX + boxW / 2 + dx}" y2="${boxY + boxH + 11.5}" stroke="#848e9b" stroke-width="0.8"/>`
         )
         .join("")}
-      <rect x="${boxX + boxW / 2 - 10}" y="${boxY + boxH + 12}" width="20" height="4.5" rx="2" fill="#aeb6c0" stroke="#475569" stroke-width="0.9"/>
+      <rect x="${boxX + boxW / 2 - 10}" y="${boxY + boxH + 12}" width="20" height="4.5" rx="2" fill="#b4bcc6" stroke="#6c7684" stroke-width="0.9"/>
     </g>
 
     ${showMotor ? "" : `
-      <rect x="${boxX}" y="460" width="${boxW}" height="156" rx="10" fill="rgba(252,251,248,0.65)" stroke="#d6d1c6" stroke-width="1.2" stroke-dasharray="5 4"/>
-      <text x="${boxX + boxW / 2}" y="532" text-anchor="middle" fill="#868077" font-size="10" font-family="monospace" font-weight="700">ZONE LIBRE / APPAREILLAGE</text>
-      <text x="${boxX + boxW / 2}" y="550" text-anchor="middle" fill="#a8a296" font-size="9">Glissez boutons, voyants ou accessoires</text>
+      <rect x="${boxX}" y="460" width="${boxW}" height="156" rx="10" fill="rgba(248,250,252,0.75)" stroke="#cbd5e1" stroke-width="1.2" stroke-dasharray="5 4"/>
+      <text x="${boxX + boxW / 2}" y="532" text-anchor="middle" fill="#64748b" font-size="10" font-family="monospace" font-weight="700">ZONE LIBRE / APPAREILLAGE</text>
+      <text x="${boxX + boxW / 2}" y="550" text-anchor="middle" fill="#94a3b8" font-size="9">Glissez boutons, voyants ou accessoires</text>
     `}
 
     <g>
-      <rect x="${panelX + 4}" y="${panelY + 5}" width="${panelW}" height="${panelH}" rx="12" fill="rgba(18,22,27,0.1)"/>
-      <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="12" fill="#f6f4ee" stroke="#2b2d31" stroke-width="1.8"/>
-      <text x="${panelX + 18}" y="${panelY + 17}" fill="#57534c" font-size="9.5" font-family="monospace" font-weight="700">PLATINE INDUSTRIELLE — RAILS &amp; GOULOTTES</text>
-      <text x="${panelX + panelW - 18}" y="${panelY + 17}" text-anchor="end" fill="#868077" font-size="8.5" font-family="monospace">CÂBLAGE 1 mm²</text>
+      <rect x="${panelX + 4}" y="${panelY + 5}" width="${panelW}" height="${panelH}" rx="12" fill="rgba(18,22,27,0.09)"/>
+      <rect x="${panelX}" y="${panelY}" width="${panelW}" height="${panelH}" rx="12" fill="#f3f5f7" stroke="#334155" stroke-width="1.6"/>
+      <text x="${panelX + 18}" y="${panelY + 17}" fill="#475569" font-size="9.5" font-family="monospace" font-weight="700">PLATINE INDUSTRIELLE — RAILS &amp; GOULOTTES</text>
+      <text x="${panelX + panelW - 18}" y="${panelY + 17}" text-anchor="end" fill="#64748b" font-size="8.5" font-family="monospace">CÂBLAGE 1 mm²</text>
 
       ${vComb(leftX, topY - 13, botY + 13)}
       ${vComb(rightX, topY - 13, botY + 13)}
@@ -312,151 +344,155 @@ export function drawStaticPanelBackdrop(showMotor) {
 }
 
 export function buildIndusDrawers(eng) {
-
   const screwPocket = (cx, cy, r = 4.6, variant = "chrome") => {
     const isBronze = variant === "bronze";
     const headFill = isBronze ? "url(#gBronzeScrew)" : "url(#gChromeScrew)";
-    const headRim = isBronze ? "#523a18" : "#55606c";
-    const slotCol = isBronze ? "#33220c" : "#303842";
+    const headRim = isBronze ? "#4d3516" : "#55606c";
+    const slotCol = isBronze ? "#2d1d09" : "#2f3741";
     return `
-      <circle cx="${cx}" cy="${cy}" r="${(r + 2.4).toFixed(1)}" fill="#181d23" stroke="#47525e" stroke-width="0.75"/>
-      <circle cx="${cx}" cy="${cy}" r="${(r + 1.1).toFixed(1)}" fill="#262d36"/>
-      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${headFill}" stroke="${headRim}" stroke-width="0.75"/>
-      <line x1="${(cx - r * 0.65).toFixed(1)}" y1="${cy}" x2="${(cx + r * 0.65).toFixed(1)}" y2="${cy}" stroke="${slotCol}" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="${cx}" y1="${(cy - r * 0.65).toFixed(1)}" x2="${cx}" y2="${(cy + r * 0.65).toFixed(1)}" stroke="${slotCol}" stroke-width="1.3" stroke-linecap="round"/>
-      <line x1="${(cx - r * 0.32).toFixed(1)}" y1="${(cy - r * 0.32).toFixed(1)}" x2="${(cx + r * 0.32).toFixed(1)}" y2="${(cy + r * 0.32).toFixed(1)}" stroke="${slotCol}" stroke-width="0.6" opacity="0.55"/>
-      <line x1="${(cx + r * 0.32).toFixed(1)}" y1="${(cy - r * 0.32).toFixed(1)}" x2="${(cx - r * 0.32).toFixed(1)}" y2="${(cy + r * 0.32).toFixed(1)}" stroke="${slotCol}" stroke-width="0.6" opacity="0.55"/>
+      <circle cx="${cx}" cy="${cy}" r="${(r + 2.3).toFixed(1)}" fill="#161b21" stroke="#4a5562" stroke-width="0.7"/>
+      <circle cx="${cx}" cy="${cy}" r="${(r + 1.0).toFixed(1)}" fill="#252c35"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="${headFill}" stroke="${headRim}" stroke-width="0.7"/>
+      <line x1="${(cx - r * 0.66).toFixed(1)}" y1="${cy}" x2="${(cx + r * 0.66).toFixed(1)}" y2="${cy}" stroke="${slotCol}" stroke-width="1.25" stroke-linecap="round"/>
+      <line x1="${cx}" y1="${(cy - r * 0.66).toFixed(1)}" x2="${cx}" y2="${(cy + r * 0.66).toFixed(1)}" stroke="${slotCol}" stroke-width="1.25" stroke-linecap="round"/>
+      <line x1="${(cx - r * 0.32).toFixed(1)}" y1="${(cy - r * 0.32).toFixed(1)}" x2="${(cx + r * 0.32).toFixed(1)}" y2="${(cy + r * 0.32).toFixed(1)}" stroke="${slotCol}" stroke-width="0.55" opacity="0.55"/>
+      <line x1="${(cx + r * 0.32).toFixed(1)}" y1="${(cy - r * 0.32).toFixed(1)}" x2="${(cx - r * 0.32).toFixed(1)}" y2="${(cy + r * 0.32).toFixed(1)}" stroke="${slotCol}" stroke-width="0.55" opacity="0.55"/>
     `;
   };
 
   return {
-
     diff: (c) => {
       const cl = !!c.closed;
       const testTrip = !!c._testTripped && !cl;
       return `
-        <rect x="4" y="10" width="108" height="106" rx="5" fill="rgba(18,22,27,0.16)"/>
+        <rect x="4" y="10" width="108" height="106" rx="4.5" fill="rgba(18,22,27,0.16)"/>
+        <rect x="2" y="7" width="108" height="106" rx="4" fill="url(#gHagerBody)" stroke="#5b6673" stroke-width="1.35"/>
 
-        <rect x="2" y="7" width="108" height="106" rx="4.5" fill="url(#gHagerBody)" stroke="#47525e" stroke-width="1.4"/>
+        <rect x="3" y="8" width="106" height="18" rx="3" fill="#dce1e7" stroke="#9aa3ae" stroke-width="0.75"/>
+        <rect x="52.5" y="11" width="7" height="5.5" rx="0.8" fill="#707985" stroke="#47525e" stroke-width="0.6"/>
+        <rect x="3" y="94" width="106" height="18" rx="3" fill="#d5dbe2" stroke="#9aa3ae" stroke-width="0.75"/>
+        <line x1="30" y1="94" x2="30" y2="112" stroke="#b6bfca" stroke-width="0.7"/>
+        <line x1="56" y1="94" x2="56" y2="112" stroke="#b6bfca" stroke-width="0.7"/>
+        <line x1="82" y1="94" x2="82" y2="112" stroke="#b6bfca" stroke-width="0.7"/>
+        ${screwPocket(32, 16, 4.2, "bronze")}
+        ${screwPocket(80, 16, 4.2, "bronze")}
+        ${screwPocket(32, 104, 4.2, "bronze")}
+        ${screwPocket(80, 104, 4.2, "bronze")}
 
-        <line x1="30" y1="7" x2="30" y2="113" stroke="#c8cfd8" stroke-width="0.75"/>
-        <line x1="56" y1="7" x2="56" y2="113" stroke="#c8cfd8" stroke-width="0.75"/>
-        <line x1="82" y1="7" x2="82" y2="113" stroke="#c8cfd8" stroke-width="0.75"/>
+        <rect x="4" y="26.5" width="104" height="67" rx="2" fill="url(#gHagerFace)" stroke="#a3adb8" stroke-width="0.9"/>
+        <line x1="5" y1="27.6" x2="107" y2="27.6" stroke="#ffffff" stroke-width="1"/>
 
-        <rect x="2" y="7" width="108" height="20" rx="3.5" fill="#d7dce3" stroke="#9aa3ae" stroke-width="0.8"/>
-        <rect x="2" y="93" width="108" height="20" rx="3.5" fill="#d7dce3" stroke="#9aa3ae" stroke-width="0.8"/>
-        ${screwPocket(32, 16, 4.3, "bronze")}
-        ${screwPocket(80, 16, 4.3, "bronze")}
-        ${screwPocket(32, 104, 4.3, "bronze")}
-        ${screwPocket(80, 104, 4.3, "bronze")}
+        <rect x="8" y="31" width="96" height="3.8" rx="0.7" fill="url(#gHagerBlue)"/>
+        <text x="8" y="42.5" fill="#525d69" font-size="6.1" font-family="monospace" font-weight="700">40 A / IΔn 0,03 A</text>
+        <rect x="86" y="36" width="18" height="9" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
+        <text x="95" y="42.8" text-anchor="middle" fill="#1b1a17" font-size="6.8" font-family="monospace" font-weight="900">${c.id}</text>
 
-        <rect x="4" y="27" width="104" height="66" rx="2.5" fill="url(#gHagerFace)" stroke="#a3adb8" stroke-width="0.95"/>
-        <line x1="5" y1="28" x2="107" y2="28" stroke="#ffffff" stroke-width="1"/>
-
-        <text x="8" y="36.5" fill="#0077be" font-size="7.8" font-weight="900" letter-spacing="-0.2">DIFF</text>
-        <rect x="35" y="31.5" width="69" height="4.2" rx="0.9" fill="url(#gHagerBlue)"/>
-
-        <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="700">40A</text>
-        <text x="45" y="45" fill="#64707d" font-size="5.8" font-family="monospace">40A / 30mA</text>
-        <rect x="85" y="37.5" width="19" height="9.5" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
-        <text x="94.5" y="44.5" text-anchor="middle" fill="#1b1a17" font-size="7" font-family="monospace" font-weight="900">${c.id}</text>
-
-        <rect x="8" y="48.5" width="22" height="4.8" rx="1" fill="#262d36" stroke="#94a3b8" stroke-width="0.6"/>
-        <rect x="9.5" y="49.7" width="19" height="2.4" rx="0.6" fill="${testTrip ? "#facc15" : cl ? "#16a34a" : "#dc2626"}"/>
+        <rect x="8" y="46.5" width="23" height="4.8" rx="0.8" fill="#2c333c" stroke="#94a3b8" stroke-width="0.6"/>
+        <rect x="9.5" y="47.7" width="20" height="2.4" rx="0.4" fill="${testTrip ? "#facc15" : cl ? "#16a34a" : "#94a3b8"}"/>
 
         <g class="comp-action-btn" data-action="diff-test" data-comp="${c.id}">
           <title>Bouton TEST différentiel 30 mA — Cliquer pour tester le déclenchement</title>
-          <rect x="46.5" y="47.5" width="25" height="11.5" rx="2.2" fill="rgba(0,0,0,0.22)"/>
-          <rect x="47" y="46.5" width="24" height="11" rx="2" fill="url(#gHagerBlue)" stroke="#004a7a" stroke-width="0.9"/>
-          <line x1="49" y1="48" x2="69" y2="48" stroke="#7dd3fc" stroke-width="1" opacity="0.75"/>
-          <text x="59" y="54.8" text-anchor="middle" fill="#062842" font-size="7.4" font-weight="900">T</text>
+          <rect x="45.5" y="47.2" width="25" height="11.2" rx="1.8" fill="rgba(0,0,0,0.22)"/>
+          <rect x="46" y="46" width="24" height="10.8" rx="1.6" fill="url(#gHagerBlue)" stroke="#004d80" stroke-width="0.85"/>
+          <line x1="48" y1="47.4" x2="68" y2="47.4" stroke="#7dd3fc" stroke-width="0.9" opacity="0.75"/>
+          <text x="58" y="54.2" text-anchor="middle" fill="#062842" font-size="7.2" font-weight="900">T</text>
         </g>
 
-        <rect x="4" y="60" width="104" height="21" fill="#e6eaef" stroke="#c3cad3" stroke-width="0.7"/>
+        <rect x="4" y="59.5" width="104" height="21.5" fill="#e2e7ed" stroke="#bec6d0" stroke-width="0.7"/>
+        <line x1="5" y1="60.5" x2="107" y2="60.5" stroke="#f8fafc" stroke-width="0.9"/>
         <g class="comp-action-btn" data-action="breaker-toggle" data-comp="${c.id}">
           <title>Manette ${c.id} (${cl ? "Fermé / ON" : "Ouvert / OFF"}) — Cliquer pour basculer</title>
-          <rect x="10.5" y="61.2" width="25" height="18.6" rx="2.6" fill="#c5cdd6" stroke="#76818e" stroke-width="0.85"/>
+          <rect x="10.5" y="60.8" width="24" height="18.8" rx="2.4" fill="#c7cfd8" stroke="#7c8794" stroke-width="0.8"/>
           ${
             cl
-              ? `<rect x="13" y="62.2" width="20" height="8.5" rx="2" fill="url(#gHagerLever)" stroke="#47525e" stroke-width="0.95"/>
-                 <line x1="14.5" y1="63.6" x2="31.5" y2="63.6" stroke="#eef2f6" stroke-width="1" opacity="0.75"/>
-                 <rect x="14" y="72.4" width="18" height="5.6" rx="1.2" fill="#16a34a"/>
-                 <text x="23" y="77.2" text-anchor="middle" fill="#ffffff" font-size="6" font-weight="900">I</text>`
-              : `<rect x="14" y="62.4" width="18" height="5.6" rx="1.2" fill="#dc2626"/>
-                 <text x="23" y="67.2" text-anchor="middle" fill="#ffffff" font-size="6" font-weight="900">O</text>
-                 <rect x="13" y="70" width="20" height="8.5" rx="2" fill="url(#gHagerLever)" stroke="#47525e" stroke-width="0.95"/>
-                 <line x1="14.5" y1="76.8" x2="31.5" y2="76.8" stroke="#eef2f6" stroke-width="1" opacity="0.75"/>`
+              ? `<rect x="12.5" y="61.8" width="20" height="8.6" rx="1.8" fill="url(#gHagerLever)" stroke="#525d69" stroke-width="0.9"/>
+                 <line x1="14" y1="63.1" x2="31" y2="63.1" stroke="#eef2f6" stroke-width="1" opacity="0.75"/>
+                 <rect x="13.8" y="71.8" width="17.4" height="6.2" rx="1.2" fill="#16a34a"/>
+                 <line x1="22.5" y1="72.9" x2="22.5" y2="76.9" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>`
+              : `<rect x="13.8" y="61.8" width="17.4" height="6.2" rx="1.2" fill="#d3d9e1" stroke="#9aa3ae" stroke-width="0.6"/>
+                 <circle cx="22.5" cy="64.9" r="2.1" fill="none" stroke="#1e242b" stroke-width="1.3"/>
+                 <rect x="12.5" y="69.8" width="20" height="8.6" rx="1.8" fill="url(#gHagerLever)" stroke="#525d69" stroke-width="0.9"/>
+                 <line x1="14" y1="76.8" x2="31" y2="76.8" stroke="#eef2f6" stroke-width="1" opacity="0.75"/>`
           }
         </g>
 
-        <g stroke="#75808d" stroke-width="0.8" fill="none">
-          <line x1="48" y1="63" x2="48" y2="77"/>
-          <line x1="56" y1="63" x2="56" y2="77"/>
-          <line x1="64" y1="63" x2="64" y2="77"/>
-          <line x1="45" y1="70" x2="72" y2="70" stroke-dasharray="2 1.5"/>
-          <rect x="72" y="66.5" width="7" height="7" rx="0.8"/>
-          <rect x="86" y="69" width="13" height="8" rx="1"/>
-          <path d="M 88,74 Q 90,71 92.5,74 Q 95,77 97,74" stroke-width="0.9"/>
+        <g stroke="#707b88" stroke-width="0.75" fill="none">
+          <line x1="47" y1="62.5" x2="47" y2="75.5"/>
+          <line x1="53.5" y1="62.5" x2="53.5" y2="75.5"/>
+          <line x1="60" y1="62.5" x2="60" y2="75.5"/>
+          <line x1="66.5" y1="62.5" x2="66.5" y2="75.5"/>
+          <line x1="44" y1="69" x2="73" y2="69" stroke-dasharray="1.8 1.3"/>
+          <rect x="73" y="65.8" width="6.5" height="6.5" rx="0.6"/>
+          <rect x="86" y="69.2" width="13.5" height="7.5" rx="0.8"/>
+          <path d="M 88,74 Q 90.2,71.2 92.6,74 Q 95,76.8 97.4,74" stroke-width="0.9"/>
         </g>
-        <text x="92.5" y="67.2" text-anchor="middle" fill="#5e6875" font-size="6.8" font-weight="800">A</text>
+        <text x="92.8" y="67.5" text-anchor="middle" fill="#5e6875" font-size="6.8" font-weight="800">A</text>
+        <rect x="46" y="76.8" width="21" height="3.2" rx="0.6" fill="#2c333c" stroke="#9aa3ae" stroke-width="0.5"/>
+        <rect x="47.2" y="77.6" width="18.6" height="1.6" fill="${testTrip ? "#facc15" : cl ? "#16a34a" : "#dc2626"}"/>
 
-        <rect x="6" y="81.5" width="100" height="10.5" rx="1.8" fill="url(#gHagerGlass)" stroke="#58a8cc" stroke-width="0.9"/>
-        <line x1="8" y1="83.2" x2="104" y2="83.2" stroke="#ffffff" stroke-width="1.3" opacity="0.8"/>
-        <text x="56" y="89.2" text-anchor="middle" fill="#13425a" font-size="5.8" font-family="monospace" font-weight="800">${testTrip ? "TEST T / DÉCLENCHÉ" : "DIFFÉRENTIEL 30 mA"}</text>
+        <rect x="6" y="81.6" width="100" height="10.8" rx="1.6" fill="url(#gHagerGlass)" stroke="#5aa9cc" stroke-width="0.85"/>
+        <line x1="8" y1="83.1" x2="104" y2="83.1" stroke="#ffffff" stroke-width="1.2" opacity="0.82"/>
+        <text x="56" y="89.4" text-anchor="middle" fill="#13425a" font-size="5.6" font-family="monospace" font-weight="800">${testTrip ? "TEST T / DÉCLENCHÉ" : "DIFFÉRENTIEL 30 mA"}</text>
       `;
     },
 
     mcb: (c) => {
       const cl = !!c.closed;
       return `
-        <rect x="4" y="10" width="80" height="106" rx="5" fill="rgba(18,22,27,0.16)"/>
+        <rect x="4" y="10" width="80" height="106" rx="4.5" fill="rgba(18,22,27,0.16)"/>
+        <rect x="2" y="7" width="80" height="106" rx="4" fill="url(#gHagerBody)" stroke="#5b6673" stroke-width="1.35"/>
+        <line x1="42" y1="7" x2="42" y2="113" stroke="#b6bfca" stroke-width="0.95"/>
 
-        <rect x="2" y="7" width="80" height="106" rx="4.5" fill="url(#gHagerBody)" stroke="#47525e" stroke-width="1.4"/>
-        <line x1="42" y1="7" x2="42" y2="113" stroke="#b6bfca" stroke-width="1"/>
+        <rect x="3" y="8" width="78" height="18.5" rx="3" fill="#dce1e7" stroke="#9aa3ae" stroke-width="0.75"/>
+        <path d="M 14,26.5 L 14,22 L 26,22" fill="none" stroke="#9aa3ae" stroke-width="0.8"/>
+        <path d="M 50,26.5 L 50,22 L 62,22" fill="none" stroke="#9aa3ae" stroke-width="0.8"/>
+        <rect x="3" y="94" width="78" height="18" rx="3" fill="#d5dbe2" stroke="#9aa3ae" stroke-width="0.75"/>
+        ${screwPocket(24, 16, 4.2, "chrome")}
+        ${screwPocket(60, 16, 4.2, "chrome")}
+        ${screwPocket(24, 104, 4.2, "chrome")}
+        ${screwPocket(60, 104, 4.2, "chrome")}
 
-        <rect x="2" y="7" width="80" height="20" rx="3.5" fill="#d7dce3" stroke="#9aa3ae" stroke-width="0.8"/>
-        <rect x="2" y="93" width="80" height="20" rx="3.5" fill="#d7dce3" stroke="#9aa3ae" stroke-width="0.8"/>
-        ${screwPocket(24, 16, 4.3, "chrome")}
-        ${screwPocket(60, 16, 4.3, "chrome")}
-        ${screwPocket(24, 104, 4.3, "chrome")}
-        ${screwPocket(60, 104, 4.3, "chrome")}
+        <rect x="4" y="26.5" width="76" height="67" rx="2" fill="url(#gHagerFace)" stroke="#a3adb8" stroke-width="0.9"/>
+        <line x1="42" y1="26.5" x2="42" y2="93.5" stroke="#ced5de" stroke-width="0.85"/>
 
-        <rect x="4" y="27" width="76" height="66" rx="2.5" fill="url(#gHagerFace)" stroke="#a3adb8" stroke-width="0.95"/>
-        <line x1="42" y1="27" x2="42" y2="93" stroke="#d5dbe2" stroke-width="0.85"/>
-        <rect x="7" y="31.5" width="42" height="4.2" rx="0.9" fill="url(#gHagerBlue)"/>
-        <text x="77" y="36.3" text-anchor="end" fill="#0077be" font-size="7.4" font-weight="900" letter-spacing="-0.2">DISJ</text>
+        <rect x="7" y="31" width="70" height="3.8" rx="0.7" fill="url(#gHagerBlue)"/>
+        <text x="8" y="44" fill="#3a444f" font-size="7.4" font-family="monospace" font-weight="900">C6</text>
+        <text x="8" y="51.5" fill="#64707d" font-size="5.6" font-family="monospace" font-weight="700">2P 230V</text>
 
-        <text x="8" y="45" fill="#47525e" font-size="6.4" font-family="monospace" font-weight="800">C6 230V</text>
-        <text x="8" y="53" fill="#27313c" font-size="7.2" font-family="monospace" font-weight="900">C6</text>
-        <rect x="57" y="40" width="20" height="10" rx="2" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
-        <text x="67" y="47.3" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">${c.id}</text>
+        <g stroke="#7c8794" stroke-width="0.75" fill="none">
+          <line x1="47" y1="39.5" x2="47" y2="50.5"/>
+          <line x1="54" y1="39.5" x2="54" y2="50.5"/>
+          <line x1="45" y1="45" x2="56" y2="45" stroke-dasharray="1.5 1.2"/>
+        </g>
+        <rect x="59" y="38.5" width="18" height="9.5" rx="1.8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="0.7"/>
+        <text x="68" y="45.6" text-anchor="middle" fill="#1b1a17" font-size="7" font-family="monospace" font-weight="900">${c.id}</text>
 
         <g class="comp-action-btn" data-action="breaker-toggle" data-comp="${c.id}">
           <title>Disjoncteur ${c.id} (${cl ? "Fermé / ON" : "Ouvert / OFF"}) — Cliquer pour basculer</title>
-          <rect x="9" y="57" width="66" height="23" rx="3" fill="#d9dfe6" stroke="#8e98a4" stroke-width="0.85"/>
-          <rect x="14" y="59" width="22" height="19" rx="2" fill="#c3ccd6" stroke="#7d8895" stroke-width="0.7"/>
-          <rect x="48" y="59" width="22" height="19" rx="2" fill="#c3ccd6" stroke="#7d8895" stroke-width="0.7"/>
+          <rect x="8.5" y="56.5" width="67" height="23.5" rx="2.6" fill="#d9dfe6" stroke="#8e98a4" stroke-width="0.8"/>
+          <rect x="13" y="58.5" width="23" height="19.5" rx="2" fill="#c6cfd9" stroke="#7d8895" stroke-width="0.7"/>
+          <rect x="48" y="58.5" width="23" height="19.5" rx="2" fill="#c6cfd9" stroke="#7d8895" stroke-width="0.7"/>
           ${
             cl
-              ? `<rect x="11" y="58.5" width="62" height="9.5" rx="2.2" fill="url(#gHagerLever)" stroke="#47525e" stroke-width="1"/>
-                 <line x1="13" y1="60.1" x2="71" y2="60.1" stroke="#eef2f6" stroke-width="1.1" opacity="0.75"/>
-                 ${[20, 31, 42, 53, 64].map((x) => `<line x1="${x}" y1="60" x2="${x}" y2="67" stroke="#5b6571" stroke-width="0.75"/>`).join("")}
-                 <rect x="16" y="70.5" width="18" height="6" rx="1.2" fill="#16a34a"/>
-                 <rect x="50" y="70.5" width="18" height="6" rx="1.2" fill="#16a34a"/>
-                 <text x="25" y="75.3" text-anchor="middle" fill="#ffffff" font-size="5.8" font-weight="900">I</text>
-                 <text x="59" y="75.3" text-anchor="middle" fill="#ffffff" font-size="5.8" font-weight="900">I</text>`
-              : `<rect x="16" y="60" width="18" height="6" rx="1.2" fill="#dc2626"/>
-                 <rect x="50" y="60" width="18" height="6" rx="1.2" fill="#dc2626"/>
-                 <text x="25" y="64.8" text-anchor="middle" fill="#ffffff" font-size="5.8" font-weight="900">O</text>
-                 <text x="59" y="64.8" text-anchor="middle" fill="#ffffff" font-size="5.8" font-weight="900">O</text>
-                 <rect x="11" y="68.5" width="62" height="9.5" rx="2.2" fill="url(#gHagerLever)" stroke="#47525e" stroke-width="1"/>
-                 <line x1="13" y1="76.3" x2="71" y2="76.3" stroke="#eef2f6" stroke-width="1.1" opacity="0.75"/>
-                 ${[20, 31, 42, 53, 64].map((x) => `<line x1="${x}" y1="69.5" x2="${x}" y2="76.5" stroke="#5b6571" stroke-width="0.75"/>`).join("")}`
+              ? `<rect x="10.5" y="58" width="63" height="9.8" rx="2" fill="url(#gHagerLever)" stroke="#525d69" stroke-width="0.95"/>
+                 <line x1="12.5" y1="59.5" x2="71.5" y2="59.5" stroke="#eef2f6" stroke-width="1" opacity="0.75"/>
+                 ${[19, 30.5, 42, 53.5, 65].map((x) => `<line x1="${x}" y1="59.4" x2="${x}" y2="66.4" stroke="#5b6571" stroke-width="0.75"/>`).join("")}
+                 <rect x="15.5" y="70.2" width="18" height="6.2" rx="1.1" fill="#16a34a"/>
+                 <rect x="50.5" y="70.2" width="18" height="6.2" rx="1.1" fill="#16a34a"/>
+                 <line x1="24.5" y1="71.5" x2="24.5" y2="75.1" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>
+                 <line x1="59.5" y1="71.5" x2="59.5" y2="75.1" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round"/>`
+              : `<rect x="15.5" y="59.8" width="18" height="6.2" rx="1.1" fill="#d3d9e1" stroke="#9aa3ae" stroke-width="0.6"/>
+                 <rect x="50.5" y="59.8" width="18" height="6.2" rx="1.1" fill="#d3d9e1" stroke="#9aa3ae" stroke-width="0.6"/>
+                 <circle cx="24.5" cy="62.9" r="2" fill="none" stroke="#1e242b" stroke-width="1.2"/>
+                 <circle cx="59.5" cy="62.9" r="2" fill="none" stroke="#1e242b" stroke-width="1.2"/>
+                 <rect x="10.5" y="68.2" width="63" height="9.8" rx="2" fill="url(#gHagerLever)" stroke="#525d69" stroke-width="0.95"/>
+                 <line x1="12.5" y1="76.4" x2="71.5" y2="76.4" stroke="#eef2f6" stroke-width="1" opacity="0.75"/>
+                 ${[19, 30.5, 42, 53.5, 65].map((x) => `<line x1="${x}" y1="69.5" x2="${x}" y2="76.5" stroke="#5b6571" stroke-width="0.75"/>`).join("")}`
           }
         </g>
 
-        <rect x="6" y="81.5" width="72" height="10.5" rx="1.8" fill="url(#gHagerGlass)" stroke="#58a8cc" stroke-width="0.9"/>
-        <line x1="8" y1="83.2" x2="76" y2="83.2" stroke="#ffffff" stroke-width="1.3" opacity="0.8"/>
+        <rect x="6" y="81.6" width="72" height="10.8" rx="1.6" fill="url(#gHagerGlass)" stroke="#5aa9cc" stroke-width="0.85"/>
+        <line x1="8" y1="83.1" x2="76" y2="83.1" stroke="#ffffff" stroke-width="1.2" opacity="0.82"/>
       `;
     },
 
@@ -470,17 +506,16 @@ export function buildIndusDrawers(eng) {
       const fins = [34, 66, 98]
         .map(
           (x) =>
-            `<rect x="${x - 1.7}" y="7" width="3.4" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>
-             <rect x="${x - 1.7}" y="99" width="3.4" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>`
+            `<rect x="${x - 1.8}" y="7" width="3.6" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>
+             <rect x="${x - 1.8}" y="99" width="3.6" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>`
         )
         .join("");
       return `
         <rect x="4" y="10" width="128" height="112" rx="6" fill="rgba(12,16,20,0.24)"/>
+        <rect x="2" y="7" width="128" height="112" rx="5" fill="url(#gTesysBody)" stroke="#181d23" stroke-width="1.4"/>
 
-        <rect x="2" y="7" width="128" height="112" rx="5" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.5"/>
-
-        <rect x="2" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
-        <rect x="124" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
+        <rect x="2" y="28" width="6" height="70" fill="#2a3139" stroke="#181c20" stroke-width="0.7"/>
+        <rect x="124" y="28" width="6" height="70" fill="#2a3139" stroke="#181c20" stroke-width="0.7"/>
 
         <rect x="4" y="8" width="124" height="20" rx="3" fill="url(#gTesysDeck)"/>
         <rect x="4" y="98" width="124" height="20" rx="3" fill="url(#gTesysDeck)"/>
@@ -488,77 +523,89 @@ export function buildIndusDrawers(eng) {
         ${botScrews}
         ${fins}
 
-        <text x="12" y="36" fill="#e8edf2" font-size="7.2" font-family="monospace" font-weight="800">KM</text>
-        <text x="119" y="36" text-anchor="end" fill="#9aa4b0" font-size="5.8" font-family="monospace" font-weight="700">13 NO / 21 NC</text>
+        <text x="12" y="35.8" fill="#e2e8f0" font-size="6.8" font-family="monospace" font-weight="800">230V / 24V</text>
+        <text x="119" y="35.8" text-anchor="end" fill="#cbd5e1" font-size="5.6" font-family="monospace" font-weight="700">13 NO / 21 NC</text>
 
-        <rect x="9" y="39" width="114" height="46" rx="4.5" fill="url(#gTesysSmoke)" stroke="#0d1014" stroke-width="1.4"/>
-        <path d="M 10,43.5 Q 10,40 13.5,40 L 118.5,40 Q 122,40 122,43.5 L 122,52 L 10,52 Z" fill="url(#gTesysGreen)"/>
-        <line x1="12" y1="41.4" x2="120" y2="41.4" stroke="#6ee787" stroke-width="0.9" opacity="0.65"/>
-        <text x="15" y="48.8" fill="#ffffff" font-size="8" font-weight="800" letter-spacing="0.1">CONT.</text>
-        <text x="86" y="47.2" text-anchor="end" fill="#ecfdf5" font-size="5.6" font-weight="700"></text>
-        <text x="86" y="51.2" text-anchor="end" fill="#bbf7d0" font-size="4.4" font-weight="600">Electric</text>
-        <rect x="90" y="41.5" width="29" height="9" rx="2" fill="#ffffff"/>
-        <text x="104.5" y="48.3" text-anchor="middle" fill="#1b1a17" font-size="7.4" font-family="monospace" font-weight="900">${c.id}</text>
+        <rect x="9" y="38.5" width="114" height="47" rx="4.5" fill="url(#gTesysSmoke)" stroke="#0d1014" stroke-width="1.35"/>
+        <path d="M 10,43 Q 10,39.5 13.5,39.5 L 118.5,39.5 Q 122,39.5 122,43 L 122,52 L 10,52 Z" fill="url(#gTesysGreen)"/>
+        <line x1="12" y1="40.9" x2="120" y2="40.9" stroke="#6ee787" stroke-width="0.85" opacity="0.6"/>
+        <text x="15" y="48.5" fill="#ffffff" font-size="7.6" font-weight="800" letter-spacing="0.2">CONTACTEUR</text>
+        <rect x="90" y="41.2" width="29" height="9" rx="1.8" fill="#ffffff"/>
+        <text x="104.5" y="48" text-anchor="middle" fill="#1b1a17" font-size="7.4" font-family="monospace" font-weight="900">${c.id}</text>
 
-        <rect x="12" y="53" width="108" height="30" rx="2.5" fill="#14181d" stroke="#2c353f" stroke-width="0.8"/>
-        <path d="M 14,54 L 46,54 L 28,82 L 14,82 Z" fill="#ffffff" opacity="0.06"/>
-        <text x="16" y="62.5" fill="#d2dae2" font-size="6.4" font-weight="700">Control</text>
-        <text x="16" y="71.5" fill="${on ? "#34d399" : man ? "#fbbf24" : "#64748b"}" font-size="5.6" font-family="monospace" font-weight="800">${on ? "● BOBINE" : man ? "● MANUEL" : "○ REPOS"}</text>
+        <rect x="12" y="53" width="108" height="30.5" rx="2.5" fill="#14181d" stroke="#2c353f" stroke-width="0.8"/>
+        <rect x="38" y="56" width="14" height="24" rx="1.5" fill="#20262e" opacity="0.65"/>
+        <rect x="55" y="64" width="12" height="8" rx="1" fill="#252c35" opacity="0.65"/>
+        <path d="M 14,54 L 44,54 L 26,82.5 L 14,82.5 Z" fill="#ffffff" opacity="0.06"/>
+        <text x="16" y="62.2" fill="#d2dae2" font-size="6.1" font-weight="700">Commande</text>
+        <text x="16" y="71.2" fill="${on ? "#34d399" : man ? "#fbbf24" : "#94a3b8"}" font-size="5.6" font-family="monospace" font-weight="800">${on ? "BOBINE ON" : man ? "MANUEL" : "REPOS"}</text>
         <text x="16" y="79" fill="#64748b" font-size="5.3" font-family="monospace">A1–A2</text>
 
         <g class="comp-action-btn" data-action="contactor-test" data-comp="${c.id}">
           <title>Plongeur ${c.id} — Maintenir (ou Maj+clic) pour actionner mécaniquement les contacts hors tension</title>
-          <rect x="56" y="56" width="60" height="24" rx="2.8" fill="#0a0d10" stroke="${active ? (on ? "#10b981" : "#f59e0b") : "#3b4550"}" stroke-width="1"/>
-          <rect x="${active ? 62 : 59}" y="${active ? 60 : 58.2}" width="${active ? 48 : 54}" height="${active ? 16 : 19.5}" rx="2.2"
-            fill="${on ? "url(#gTesysGreen)" : man ? "url(#gWagoOrange)" : "#3c4652"}"
-            stroke="${active ? "#064e3b" : "#1c2228"}" stroke-width="1"/>
-          <line x1="65" y1="${active ? 68 : 67.5}" x2="107" y2="${active ? 68 : 67.5}" stroke="${active ? "rgba(0,0,0,0.35)" : "#1f252c"}" stroke-width="1.3"/>
-          <text x="86" y="${active ? 66.4 : 65.8}" text-anchor="middle" fill="${active ? "#ffffff" : "#d4dce4"}" font-size="6.1" font-family="monospace" font-weight="900">${on ? "COLLÉ" : man ? "TEST" : "OUVERT"}</text>
+          <rect x="57" y="56" width="59" height="24.5" rx="2.6" fill="#0b0e12" stroke="${active ? (on ? "#10b981" : "#f59e0b") : "#3b4550"}" stroke-width="1"/>
+          <rect x="${active ? 63 : 60}" y="${active ? 60 : 58.2}" width="${active ? 47 : 53}" height="${active ? 16.5 : 20}" rx="2"
+            fill="${on ? "url(#gTesysGreen)" : man ? "url(#gWagoOrange)" : "#3a434e"}"
+            stroke="${active ? "#064e3b" : "#1c2228"}" stroke-width="0.95"/>
+          <line x1="65" y1="${active ? 68.2 : 67.8}" x2="107" y2="${active ? 68.2 : 67.8}" stroke="${active ? "rgba(0,0,0,0.32)" : "#1f252c"}" stroke-width="1.2"/>
+          <text x="86.5" y="${active ? 66.8 : 66.2}" text-anchor="middle" fill="${active ? "#ffffff" : "#d4dce4"}" font-size="6" font-family="monospace" font-weight="900">${on ? "COLLÉ" : man ? "TEST" : "OUVERT"}</text>
         </g>
 
-        <rect x="11" y="86.5" width="10" height="10" rx="1" fill="#e2e8f0"/>
-        <rect x="12.2" y="87.7" width="2.8" height="2.8" fill="#1b2026"/>
-        <rect x="17" y="87.7" width="2.8" height="2.8" fill="#1b2026"/>
-        <rect x="12.2" y="92.5" width="2.8" height="2.8" fill="#1b2026"/>
-        <rect x="16.2" y="91.8" width="1.6" height="1.6" fill="#1b2026"/>
-        <rect x="18.3" y="93.5" width="1.5" height="1.8" fill="#1b2026"/>
-        <text x="76" y="94" text-anchor="middle" fill="#cbd5e1" font-size="5.4" font-family="monospace" font-weight="700">13-14 NO / 21-22 NC / 33-34 NO</text>
+        <rect x="11" y="87" width="9.5" height="9.5" rx="1" fill="#e2e8f0"/>
+        <rect x="12.2" y="88.2" width="2.6" height="2.6" fill="#1b2026"/>
+        <rect x="16.8" y="88.2" width="2.6" height="2.6" fill="#1b2026"/>
+        <rect x="12.2" y="92.8" width="2.6" height="2.6" fill="#1b2026"/>
+        <rect x="16" y="92" width="1.5" height="1.5" fill="#1b2026"/>
+        <rect x="18" y="93.7" width="1.4" height="1.7" fill="#1b2026"/>
+        <text x="76" y="94.2" text-anchor="middle" fill="#cbd5e1" font-size="5.4" font-family="monospace" font-weight="700">13-14 NO / 21-22 NC / 33-34 NO</text>
         ${
           c.hasAux
             ? (() => {
                 const axs = [
-                  ["53", "54", "NO", 24],
-                  ["61", "62", "NF", 52],
-                  ["71", "72", "NF", 80],
-                  ["83", "84", "NO", 108],
+                  ["53NO", "54NO", 24],
+                  ["61NC", "62NC", 52],
+                  ["71NC", "72NC", 80],
+                  ["83NO", "84NO", 108],
                 ];
+                const auxFins = [38, 66, 94]
+                  .map(
+                    (fx) => `
+                    <rect x="${fx - 1.3}" y="27" width="2.6" height="24" rx="0.5" fill="#4f5964" stroke="#1e242a" stroke-width="0.55"/>
+                    <rect x="${fx - 1.3}" y="75" width="2.6" height="24" rx="0.5" fill="#4f5964" stroke="#1e242a" stroke-width="0.55"/>`
+                  )
+                  .join("");
                 const auxCols = axs
                   .map(
-                    ([tTop, tBot, kind, ax]) => `
-                    <rect x="${ax - 11}" y="36" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
-                    <text x="${ax}" y="34" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">${tTop}</text>
-                    <rect x="${ax - 11}" y="74" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
-                    <text x="${ax}" y="97" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">${tBot}</text>
-                    <text x="${ax}" y="58.6" text-anchor="middle" fill="${kind === "NO" ? "#93c5fd" : "#fcd34d"}" font-size="4.7" font-family="monospace" font-weight="800">${kind}</text>`
+                    ([tTop, tBot, ax]) => `
+                    <text x="${ax}" y="34.2" text-anchor="middle" fill="#f1f5f9" font-size="5.5" font-family="sans-serif" font-weight="700">${tTop}</text>
+                    ${screwPocket(ax, 44, 3.6, "chrome")}
+                    ${screwPocket(ax, 82, 3.6, "chrome")}
+                    <text x="${ax}" y="96.6" text-anchor="middle" fill="#f1f5f9" font-size="5.5" font-family="sans-serif" font-weight="700">${tBot}</text>`
                   )
                   .join("");
                 return `
-                  <rect x="8" y="28" width="118" height="74" rx="5" fill="rgba(0,0,0,0.34)"/>
-                  <rect x="7" y="26" width="118" height="74" rx="4.5" fill="#252c35" stroke="#0f172a" stroke-width="1.3"/>
-                  <rect x="9" y="27.5" width="114" height="7.5" rx="2" fill="#1e3a5f"/>
-                  <rect x="9" y="90.5" width="114" height="8" rx="2" fill="#1e293b"/>
-                  <rect x="10" y="53" width="112" height="20" rx="2.5" fill="#14181d" stroke="#334155" stroke-width="0.8"/>
+                  <rect x="8.5" y="28.5" width="117" height="73" rx="4.5" fill="rgba(0,0,0,0.4)"/>
+                  <rect x="7" y="26" width="118" height="74" rx="4" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.35"/>
+                  <rect x="4" y="54" width="3.2" height="18" rx="1" fill="#2b323a" stroke="#14181d" stroke-width="0.7"/>
+                  <rect x="124.8" y="54" width="3.2" height="18" rx="1" fill="#2b323a" stroke="#14181d" stroke-width="0.7"/>
+                  ${auxFins}
                   ${auxCols}
-                  <text x="15" y="69" fill="#e2e8f0" font-size="6.3" font-family="monospace" font-weight="800">AUX ${c.id}</text>
-                  <g class="comp-action-btn" data-action="contactor-test" data-comp="${c.id}">
-                    <title>Plongeur ${c.id} + Auxiliaire — Maintenir (ou Maj+clic) pour tester les contacts</title>
-                    <rect x="57" y="59.8" width="44" height="11.4" rx="2" fill="${on ? "url(#gTesysGreen)" : man ? "url(#gWagoOrange)" : "#3c4652"}" stroke="${active ? "#064e3b" : "#1c2228"}" stroke-width="0.8"/>
-                    <text x="79" y="67.5" text-anchor="middle" fill="${active ? "#ffffff" : "#e2e8f0"}" font-size="5.6" font-family="monospace" font-weight="900">${on ? "COLLÉ" : man ? "TEST" : "OUVERT"}</text>
-                  </g>
+                  <rect x="10" y="52.5" width="112" height="8.5" rx="1.2" fill="url(#gTesysGreen)"/>
+                  <line x1="11.5" y1="53.6" x2="120.5" y2="53.6" stroke="#6ee787" stroke-width="0.7" opacity="0.6"/>
+                  <text x="14" y="58.8" fill="#ffffff" font-size="6.1" font-family="sans-serif" font-weight="800">AUX ${c.id}</text>
                   <g class="comp-action-btn" data-action="aux-remove" data-comp="${c.id}">
                     <title>Retirer le bloc auxiliaire de ${c.id}</title>
-                    <rect x="105" y="59.8" width="14" height="11.4" rx="2" fill="#334155" stroke="#475569" stroke-width="0.7"/>
-                    <text x="112" y="67.7" text-anchor="middle" fill="#f8fafc" font-size="8" font-family="sans-serif" font-weight="700">&times;</text>
+                    <rect x="108" y="53.4" width="12.5" height="6.8" rx="1.2" fill="#064e24" stroke="#6ee787" stroke-width="0.5"/>
+                    <text x="114.2" y="58.7" text-anchor="middle" fill="#ffffff" font-size="6.8" font-family="sans-serif" font-weight="800">&times;</text>
+                  </g>
+                  <rect x="12" y="62.2" width="54" height="10.8" rx="1.6" fill="#3a434d" stroke="#1e242a" stroke-width="0.9"/>
+                  <line x1="13.5" y1="63.4" x2="64.5" y2="63.4" stroke="#5c6672" stroke-width="0.75" opacity="0.7"/>
+                  <text x="39" y="69.5" text-anchor="middle" fill="#d4dce4" font-size="5.3" font-family="monospace" font-weight="700">2NO / 2NF</text>
+                  <g class="comp-action-btn" data-action="contactor-test" data-comp="${c.id}">
+                    <title>Plongeur ${c.id} + Auxiliaire — Maintenir (ou Maj+clic) pour tester les contacts</title>
+                    <rect x="70" y="62.2" width="49" height="10.8" rx="1.6" fill="#12161b" stroke="${active ? (on ? "#10b981" : "#f59e0b") : "#283038"}" stroke-width="0.85"/>
+                    <rect x="${active ? 73 : 72}" y="63.6" width="11" height="8" rx="1" fill="${on ? "#16b847" : man ? "#f59e0b" : "#242b33"}" stroke="#0b0e12" stroke-width="0.6"/>
+                    <text x="101" y="69.4" text-anchor="middle" fill="${active ? "#ffffff" : "#cbd5e1"}" font-size="5.3" font-family="monospace" font-weight="900">${on ? "COLLÉ" : man ? "TEST" : "OUVERT"}</text>
                   </g>
                 `;
               })()
@@ -569,29 +616,40 @@ export function buildIndusDrawers(eng) {
 
     aux_block: () => {
       const axs = [
-        ["53", "54", "NO", 17],
-        ["61", "62", "NF", 45],
-        ["71", "72", "NF", 73],
-        ["83", "84", "NO", 101],
+        ["53NO", "54NO", 17],
+        ["61NC", "62NC", 45],
+        ["71NC", "72NC", 73],
+        ["83NO", "84NO", 101],
       ];
+      const auxFins = [31, 59, 87]
+        .map(
+          (fx) => `
+          <rect x="${fx - 1.3}" y="1" width="2.6" height="24" rx="0.5" fill="#4f5964" stroke="#1e242a" stroke-width="0.55"/>
+          <rect x="${fx - 1.3}" y="49" width="2.6" height="24" rx="0.5" fill="#4f5964" stroke="#1e242a" stroke-width="0.55"/>`
+        )
+        .join("");
       const cols = axs
         .map(
-          ([tTop, tBot, kind, ax]) => `
-          <rect x="${ax - 11}" y="10" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
-          <text x="${ax}" y="8" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">${tTop}</text>
-          <rect x="${ax - 11}" y="48" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
-          <text x="${ax}" y="71" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">${tBot}</text>
-          <text x="${ax}" y="33" text-anchor="middle" fill="${kind === "NO" ? "#93c5fd" : "#fcd34d"}" font-size="4.8" font-family="monospace" font-weight="800">${kind}</text>`
+          ([tTop, tBot, ax]) => `
+          <text x="${ax}" y="8.2" text-anchor="middle" fill="#f1f5f9" font-size="5.5" font-family="sans-serif" font-weight="700">${tTop}</text>
+          ${screwPocket(ax, 18, 3.8, "chrome")}
+          ${screwPocket(ax, 56, 3.8, "chrome")}
+          <text x="${ax}" y="70.6" text-anchor="middle" fill="#f1f5f9" font-size="5.5" font-family="sans-serif" font-weight="700">${tBot}</text>`
         )
         .join("");
       return `
-        <rect x="1" y="2" width="118" height="72" rx="4.5" fill="rgba(0,0,0,0.22)"/>
-        <rect x="0" y="0" width="118" height="74" rx="4.5" fill="#252c35" stroke="#0f172a" stroke-width="1.3"/>
-        <rect x="2" y="1.5" width="114" height="7.5" rx="2" fill="#1e3a5f"/>
-        <rect x="2" y="64.5" width="114" height="8" rx="2" fill="#1e293b"/>
-        <rect x="3" y="27" width="112" height="20" rx="2.5" fill="#14181d" stroke="#334155" stroke-width="0.8"/>
+        <rect x="1.5" y="2" width="118" height="72" rx="4" fill="rgba(0,0,0,0.22)"/>
+        <rect x="0" y="0" width="118" height="74" rx="4" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.35"/>
+        ${auxFins}
         ${cols}
-        <text x="59" y="42.5" text-anchor="middle" fill="#e2e8f0" font-size="6.8" font-family="monospace" font-weight="800">BLOC AUX. 2NO / 2NF</text>
+        <rect x="3" y="26.5" width="112" height="8.5" rx="1.2" fill="url(#gTesysGreen)"/>
+        <line x1="4.5" y1="27.6" x2="113.5" y2="27.6" stroke="#6ee787" stroke-width="0.7" opacity="0.6"/>
+        <text x="59" y="32.8" text-anchor="middle" fill="#ffffff" font-size="6.1" font-family="sans-serif" font-weight="800">BLOC AUXILIAIRE</text>
+        <rect x="8" y="36.6" width="66" height="10.4" rx="1.6" fill="#3a434d" stroke="#1e242a" stroke-width="0.9"/>
+        <line x1="9.5" y1="37.8" x2="72.5" y2="37.8" stroke="#5c6672" stroke-width="0.75" opacity="0.7"/>
+        <text x="41" y="43.6" text-anchor="middle" fill="#d4dce4" font-size="5.5" font-family="monospace" font-weight="700">2NO / 2NF</text>
+        <rect x="80" y="36.6" width="30" height="10.4" rx="1.6" fill="#12161b" stroke="#283038" stroke-width="0.85"/>
+        <rect x="88" y="38" width="14" height="7.6" rx="1" fill="#232a32" stroke="#0a0d10" stroke-width="0.6"/>
       `;
     },
 
@@ -602,81 +660,77 @@ export function buildIndusDrawers(eng) {
       const dialDeg = -135 + ((c.delay - 0.3) / 9.7) * 270;
       const cx = 58;
       const cy = 63;
-      const rOuter = 24.2;
-      const rArc = 19.6;
-      const circ = 2 * Math.PI * (rOuter + 2.4);
+      const rOuter = 25;
+      const rArc = 20.2;
+      const circ = 2 * Math.PI * (rOuter + 2.3);
       const dashOff = circ * (1 - pct);
 
-      const bezelRidges = Array.from({ length: 16 }, (_, i) => {
-        const ang = (i * 22.5 * Math.PI) / 180;
-        const x1 = cx + Math.cos(ang) * (rOuter - 1.8);
-        const y1 = cy + Math.sin(ang) * (rOuter - 1.8);
-        const x2 = cx + Math.cos(ang) * rOuter;
-        const y2 = cy + Math.sin(ang) * rOuter;
-        return `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#47525e" stroke-width="0.9" opacity="0.5"/>`;
-      }).join("");
-
       return `
-        <rect x="4" y="10" width="112" height="112" rx="6" fill="rgba(12,16,20,0.24)"/>
-
-        <rect x="2" y="7" width="112" height="112" rx="5" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.5"/>
-        <rect x="4" y="8" width="108" height="20" rx="3" fill="url(#gTesysDeck)"/>
-        <rect x="4" y="98" width="108" height="20" rx="3" fill="url(#gTesysDeck)"/>
+        <rect x="4" y="10" width="112" height="112" rx="5.5" fill="rgba(12,16,20,0.24)"/>
+        <rect x="2" y="7" width="112" height="112" rx="4.5" fill="url(#gTesysBody)" stroke="#181d23" stroke-width="1.4"/>
+        <rect x="4" y="8" width="108" height="19.5" rx="3" fill="url(#gTesysDeck)"/>
+        <rect x="4" y="98.5" width="108" height="19.5" rx="3" fill="url(#gTesysDeck)"/>
         ${[22, 58, 94].map((x) => screwPocket(x, 16, 4.2, "chrome") + screwPocket(x, 110, 4.2, "chrome")).join("")}
-        <rect x="39" y="7" width="3" height="19" fill="#4f5a66"/>
-        <rect x="74" y="7" width="3" height="19" fill="#4f5a66"/>
-        <rect x="39" y="100" width="3" height="19" fill="#4f5a66"/>
-        <rect x="74" y="100" width="3" height="19" fill="#4f5a66"/>
+        <rect x="38.5" y="7" width="3.2" height="19" fill="#4f5a66" stroke="#1e242a" stroke-width="0.5"/>
+        <rect x="74.3" y="7" width="3.2" height="19" fill="#4f5a66" stroke="#1e242a" stroke-width="0.5"/>
+        <rect x="38.5" y="100" width="3.2" height="19" fill="#4f5a66" stroke="#1e242a" stroke-width="0.5"/>
+        <rect x="74.3" y="100" width="3.2" height="19" fill="#4f5a66" stroke="#1e242a" stroke-width="0.5"/>
 
-        <text x="27" y="36" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="900">−</text>
-        <path d="M 48,32.5 L 36,34.5 L 44,30.5 Z" fill="#e2e8f0"/>
-        <polygon points="58,36.5 55.2,31 60.8,31" fill="#ffffff"/>
-        <path d="M 68,32.5 L 80,34.5 L 72,30.5 Z" fill="#e2e8f0"/>
-        <text x="89" y="36" text-anchor="middle" fill="#e2e8f0" font-size="9" font-weight="900">+</text>
+        <rect x="53" y="25.5" width="10" height="5.5" rx="1.2" fill="#323a43" stroke="#1c2228" stroke-width="0.6"/>
+        <circle cx="58" cy="28.2" r="1.8" fill="#14181d"/>
 
-        <rect x="7" y="29" width="18" height="9" rx="2" fill="#ffffff"/>
-        <text x="16" y="36" text-anchor="middle" fill="#1b1a17" font-size="6.6" font-family="monospace" font-weight="900">${c.id}</text>
-        <text x="12" y="47" fill="#cbd5e1" font-size="5.6" font-family="monospace" font-weight="700">NC</text>
-        <text x="104" y="47" text-anchor="end" fill="#cbd5e1" font-size="5.6" font-family="monospace" font-weight="700">NO</text>
+        <text x="29.5" y="36" text-anchor="middle" fill="#f1f5f9" font-size="9" font-weight="900">−</text>
+        <path d="M 48,32.5 L 36.5,34.5 L 44.5,30.2 Z" fill="#f1f5f9"/>
+        <polygon points="58,36.8 55.2,31.2 60.8,31.2" fill="#ffffff"/>
+        <path d="M 68,32.5 L 79.5,34.5 L 71.5,30.2 Z" fill="#f1f5f9"/>
+        <text x="86.5" y="36" text-anchor="middle" fill="#f1f5f9" font-size="9" font-weight="900">+</text>
 
-        <circle cx="${cx}" cy="${cy}" r="${rOuter + 2.4}" fill="none" stroke="#1e242b" stroke-width="2.7"/>
-        <circle cx="${cx}" cy="${cy}" r="${rOuter + 2.4}" fill="none" stroke="${done ? "#10b981" : on ? "#f59e0b" : "transparent"}" stroke-width="2.7"
+        <rect x="5.5" y="29" width="16" height="8.8" rx="1.8" fill="#ffffff"/>
+        <text x="13.5" y="35.6" text-anchor="middle" fill="#1b1a17" font-size="6.1" font-family="monospace" font-weight="900">${c.id}</text>
+        <text x="11" y="47" fill="#e2e8f0" font-size="5.6" font-family="sans-serif" font-weight="700">NC</text>
+        <text x="105" y="47" text-anchor="end" fill="#e2e8f0" font-size="5.6" font-family="sans-serif" font-weight="700">NO</text>
+        <text x="11" y="83" fill="#e2e8f0" font-size="5.6" font-family="sans-serif" font-weight="700">NC</text>
+        <text x="105" y="83" text-anchor="end" fill="#e2e8f0" font-size="5.6" font-family="sans-serif" font-weight="700">NO</text>
+
+        <circle cx="${cx}" cy="${cy}" r="${rOuter + 2.3}" fill="none" stroke="#1e242b" stroke-width="2.4"/>
+        <circle cx="${cx}" cy="${cy}" r="${rOuter + 2.3}" fill="none" stroke="${done ? "#10b981" : on ? "#f59e0b" : "transparent"}" stroke-width="2.4"
           stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${dashOff.toFixed(1)}" transform="rotate(-90 ${cx} ${cy})" stroke-linecap="round"/>
 
         <g class="comp-action-btn comp-dial-btn" data-action="timer-dial" data-comp="${c.id}">
-          <title>Molette KT1 (${c.delay.toFixed(1)} s) — Glisser ou utiliser la molette souris pour régler</title>
-          <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="url(#gDialBezel)" stroke="#0a0d10" stroke-width="1.4"/>
-          ${bezelRidges}
-          <circle cx="${cx}" cy="${cy}" r="${rOuter - 2.6}" fill="url(#gDialFace)" stroke="#4d5865" stroke-width="0.8"/>
+          <title>Molette ${c.id} (${c.delay.toFixed(1)} s) — Glisser ou utiliser la molette souris pour régler</title>
+          <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="url(#gDialBezel)" stroke="#0a0d10" stroke-width="1.35"/>
+          <circle cx="${cx}" cy="${cy}" r="${rOuter - 2.6}" fill="url(#gDialFace)" stroke="#4c5763" stroke-width="0.75"/>
 
           <g transform="rotate(${dialDeg.toFixed(1)} ${cx} ${cy})">
-            <circle cx="${cx}" cy="${cy}" r="${rArc}" fill="none" stroke="#f1f5f9" stroke-width="2.1"
-              stroke-dasharray="84 40" stroke-dashoffset="-12" stroke-linecap="butt"/>
-            <line x1="${cx}" y1="${cy - rArc - 1.8}" x2="${cx}" y2="${cy - rArc + 2.8}" stroke="#ffffff" stroke-width="2.1"/>
-            <line x1="${cx + rArc - 2.4}" y1="${cy - 3.5}" x2="${cx + rArc + 1.2}" y2="${cy - 3.5}" stroke="#f1f5f9" stroke-width="1"/>
-            <line x1="${cx + rArc - 2.4}" y1="${cy}" x2="${cx + rArc + 1.2}" y2="${cy}" stroke="#f1f5f9" stroke-width="1"/>
-            <line x1="${cx + rArc - 2.4}" y1="${cy + 3.5}" x2="${cx + rArc + 1.2}" y2="${cy + 3.5}" stroke="#f1f5f9" stroke-width="1"/>
+            <path d="M ${cx},${cy - rArc} A ${rArc},${rArc} 0 1,0 ${cx + rArc * 0.94},${cy - rArc * 0.34}" fill="none" stroke="#f1f5f9" stroke-width="2.6" stroke-linecap="butt"/>
+            <line x1="${cx}" y1="${cy - rArc - 1.5}" x2="${cx}" y2="${cy - rArc + 3.2}" stroke="#ffffff" stroke-width="2.2"/>
+            <line x1="${cx + rArc - 3.6}" y1="${cy - 8.5}" x2="${cx + rArc + 0.6}" y2="${cy - 10}" stroke="#f1f5f9" stroke-width="1.2"/>
+            <line x1="${cx + rArc - 2.8}" y1="${cy - 5.5}" x2="${cx + rArc + 1.4}" y2="${cy - 6.8}" stroke="#f1f5f9" stroke-width="1.2"/>
+            <line x1="${cx + rArc - 2.2}" y1="${cy - 2.5}" x2="${cx + rArc + 1.8}" y2="${cy - 3.6}" stroke="#f1f5f9" stroke-width="1.2"/>
+            <line x1="${cx + rArc - 1.9}" y1="${cy + 0.5}" x2="${cx + rArc + 2.0}" y2="${cy - 0.3}" stroke="#f1f5f9" stroke-width="1.2"/>
+            <text x="${cx - 10}" y="${cy - 8.5}" text-anchor="middle" fill="#e2e8f0" font-size="4.8" font-family="sans-serif" font-weight="700" transform="rotate(-42 ${cx - 10} ${cy - 8.5})">0,3</text>
+            <text x="${cx - 12.5}" y="${cy + 11}" text-anchor="middle" fill="#e2e8f0" font-size="4.8" font-family="sans-serif" font-weight="700" transform="rotate(-128 ${cx - 12.5} ${cy + 11})">1</text>
+            <text x="${cx + 13.5}" y="${cy + 6}" text-anchor="middle" fill="#e2e8f0" font-size="4.8" font-family="sans-serif" font-weight="700" transform="rotate(95 ${cx + 13.5} ${cy + 6})">3</text>
           </g>
 
-          <text x="${cx}" y="${cy - 6.2}" text-anchor="middle" fill="#ffffff" font-size="5.2" font-weight="800"></text>
-          <text x="${cx}" y="${cy + 1.2}" text-anchor="middle" fill="#e2e8f0" font-size="6.1" font-family="monospace" font-weight="800">TEMPO</text>
-          <text x="${cx}" y="${cy + 7.8}" text-anchor="middle" fill="#cbd5e1" font-size="4.8" font-weight="600">On delay</text>
-          <text x="${cx}" y="${cy + 13.6}" text-anchor="middle" fill="${done ? "#34d399" : on ? "#fbbf24" : "#94a3b8"}" font-size="4.8" font-family="monospace" font-weight="800">${(c.elapsed || 0).toFixed(1)}s/${c.delay.toFixed(1)}s</text>
+          <text x="${cx}" y="${cy - 2.2}" text-anchor="middle" fill="#f1f5f9" font-size="5.6" font-family="sans-serif" font-weight="800">TEMPO</text>
+          <text x="${cx}" y="${cy + 4.8}" text-anchor="middle" fill="#e2e8f0" font-size="4.5" font-family="sans-serif" font-weight="600">Travail / On delay</text>
+          <text x="${cx}" y="${cy + 11.4}" text-anchor="middle" fill="${done ? "#34d399" : on ? "#fbbf24" : "#cbd5e1"}" font-size="4.9" font-family="monospace" font-weight="800">${on || done ? `${(c.elapsed || 0).toFixed(1)}s/${c.delay.toFixed(1)}s` : `${c.delay.toFixed(1)} s`}</text>
         </g>
 
         <g class="comp-action-btn" data-action="timer-minus" data-comp="${c.id}">
           <title>Diminuer temporisation (−0.5 s)</title>
-          <rect x="6" y="54" width="19" height="18" rx="4" fill="#232a32" stroke="#64748b" stroke-width="1"/>
-          <text x="15.5" y="66.5" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">−</text>
+          <rect x="5" y="54.5" width="16" height="17" rx="3.5" fill="#232a32" stroke="#5c6672" stroke-width="0.9"/>
+          <text x="13" y="66.5" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="800">−</text>
         </g>
         <g class="comp-action-btn" data-action="timer-plus" data-comp="${c.id}">
           <title>Augmenter temporisation (+0.5 s)</title>
-          <rect x="91" y="54" width="19" height="18" rx="4" fill="#232a32" stroke="#64748b" stroke-width="1"/>
-          <text x="100.5" y="66.5" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="800">+</text>
+          <rect x="95" y="54.5" width="16" height="17" rx="3.5" fill="#232a32" stroke="#5c6672" stroke-width="0.9"/>
+          <text x="103" y="66.5" text-anchor="middle" fill="#f8fafc" font-size="10.5" font-weight="800">+</text>
         </g>
 
-        <rect x="16" y="88.5" width="84" height="9" rx="2" fill="#1b2026" stroke="#47525e" stroke-width="0.6"/>
-        <text x="58" y="95" text-anchor="middle" fill="${done ? "#34d399" : on ? "#fbbf24" : "#cbd5e1"}" font-size="5.8" font-family="monospace" font-weight="800">${done ? "● TEMPO ÉCOULÉE" : on ? "◷ COMPTAGE…" : "55-56 NC / 67-68 NO"}</text>
+        <rect x="16" y="89.2" width="84" height="8.6" rx="1.8" fill="#1b2026" stroke="#47525e" stroke-width="0.6"/>
+        <text x="58" y="95.4" text-anchor="middle" fill="${done ? "#34d399" : on ? "#fbbf24" : "#cbd5e1"}" font-size="5.5" font-family="monospace" font-weight="800">${done ? "TEMPO ÉCOULÉE" : on ? "COMPTAGE…" : "55-56 NC / 67-68 NO"}</text>
       `;
     },
 
@@ -684,73 +738,69 @@ export function buildIndusDrawers(eng) {
       const tr = !!c.tripped;
       const ir = Number(c.irSetting || 3.25);
       const mode = c.resetMode === "A" ? "A" : "H";
-
       const dialAngle = ((ir - 3.25) / 0.75) * 90;
 
       return `
-        <rect x="4" y="9" width="112" height="98" rx="5" fill="rgba(12,16,20,0.24)"/>
-
-        <rect x="15" y="3" width="6" height="6" rx="1" fill="#2b323a" stroke="#14181d" stroke-width="0.7"/>
-        <rect x="95" y="3" width="6" height="6" rx="1" fill="#2b323a" stroke="#14181d" stroke-width="0.7"/>
+        <rect x="4" y="9" width="112" height="98" rx="4.5" fill="rgba(12,16,20,0.24)"/>
+        <path d="M 14,9 L 16,2 L 21,2 L 22,9 Z" fill="#313942" stroke="#181c20" stroke-width="0.7"/>
+        <path d="M 94,9 L 95,2 L 100,2 L 102,9 Z" fill="#313942" stroke="#181c20" stroke-width="0.7"/>
         ${[28, 58, 88]
           .map(
             (x) =>
-              `<rect x="${x - 3.2}" y="-3" width="6.4" height="12" rx="1.2" fill="url(#gCopperPin)" stroke="#703012" stroke-width="0.85"/>`
+              `<rect x="${x - 3.1}" y="-4" width="6.2" height="13" rx="1.4" fill="url(#gCopperPin)" stroke="#703012" stroke-width="0.8"/>`
           )
           .join("")}
 
-        <rect x="2" y="7" width="112" height="98" rx="4.5" fill="url(#gTesysBody)" stroke="${tr ? "#ef4444" : "#14181d"}" stroke-width="1.5"/>
+        <rect x="2" y="7" width="112" height="98" rx="4" fill="url(#gTesysBody)" stroke="${tr ? "#ef4444" : "#181d23"}" stroke-width="1.45"/>
 
-        <path d="M 4,11 Q 4,8.5 6.5,8.5 L 109.5,8.5 Q 112,8.5 112,11 L 112,21.5 L 4,21.5 Z" fill="url(#gTesysGreen)"/>
-        <line x1="6" y1="9.8" x2="110" y2="9.8" stroke="#6ee787" stroke-width="0.8" opacity="0.6"/>
-        <text x="9" y="17.8" fill="#ffffff" font-size="7.6" font-weight="800">CONT.</text>
-        <text x="82" y="16.5" text-anchor="end" fill="#ecfdf5" font-size="5.4" font-weight="700"></text>
-        <rect x="85" y="10.2" width="23" height="9.2" rx="2" fill="#ffffff"/>
-        <text x="96.5" y="17.1" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">${c.id}</text>
+        <path d="M 4,10.8 Q 4,8.5 6.3,8.5 L 109.7,8.5 Q 112,8.5 112,10.8 L 112,21 L 4,21 Z" fill="url(#gTesysGreen)"/>
+        <line x1="6" y1="9.8" x2="110" y2="9.8" stroke="#6ee787" stroke-width="0.75" opacity="0.6"/>
+        <text x="9" y="17.5" fill="#ffffff" font-size="7.2" font-weight="800" letter-spacing="0.2">THERMIQUE</text>
+        <rect x="86" y="10.2" width="22" height="9" rx="1.8" fill="#ffffff"/>
+        <text x="97" y="17" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="900">${c.id}</text>
 
-        <rect x="7" y="25" width="54" height="54" rx="3" fill="#444e5a" stroke="#1e242b" stroke-width="1"/>
-        <path d="M 8,26 L 35,26 L 20,78 L 8,78 Z" fill="#ffffff" opacity="0.07"/>
-        <text x="11" y="34.2" fill="#f1f5f9" font-size="6.8" font-family="monospace" font-weight="800">LRD 08</text>
-        <text x="28.5" y="75.5" text-anchor="middle" fill="#93c5fd" font-size="5.2" font-family="monospace" font-weight="800">Ir ${ir.toFixed(2)}A</text>
+        <rect x="7" y="24.5" width="54" height="55" rx="2.5" fill="url(#gTesysFrosted)" stroke="#232a32" stroke-width="1"/>
+        <path d="M 8,25.5 L 33,25.5 L 18,78.5 L 8,78.5 Z" fill="#ffffff" opacity="0.08"/>
+        <text x="9.8" y="33.5" fill="#f8fafc" font-size="5.6" font-family="monospace" font-weight="800">2.5-4A</text>
+        <rect x="35.5" y="28.5" width="8" height="4" rx="1.6" fill="#1c2228" stroke="#64748b" stroke-width="0.6"/>
+        <text x="27" y="76" text-anchor="middle" fill="#e2e8f0" font-size="5.2" font-family="monospace" font-weight="800">Ir ${ir.toFixed(2)}A</text>
 
         <g class="comp-action-btn comp-dial-btn" data-action="thermal-dial" data-comp="${c.id}">
           <title>Réglage thermique Ir (${ir.toFixed(2)} A) — Cliquer ou molette souris pour ajuster (2.5–4.0 A)</title>
-          <text x="28.5" y="45" text-anchor="middle" fill="#e2e8f0" font-size="4.8" font-family="monospace">3.2</text>
-          <text x="14.2" y="58.5" text-anchor="middle" fill="#e2e8f0" font-size="4.5" font-family="monospace">2.5</text>
-          <text x="41.8" y="58.5" text-anchor="middle" fill="#e2e8f0" font-size="4.6" font-family="monospace">4</text>
-          <circle cx="28.5" cy="56.5" r="8.4" fill="url(#gDialFace)" stroke="#cbd5e1" stroke-width="0.95"/>
-          <g transform="rotate(${dialAngle.toFixed(1)} 28.5 56.5)">
-            <line x1="25.2" y1="56.5" x2="31.8" y2="56.5" stroke="#14181d" stroke-width="1.8" stroke-linecap="round"/>
-            <line x1="28.5" y1="53.2" x2="28.5" y2="59.8" stroke="#14181d" stroke-width="1.8" stroke-linecap="round"/>
-            <polygon points="28.5,48.6 26.8,52.2 30.2,52.2" fill="#ffffff"/>
+          <text x="27" y="45" text-anchor="middle" fill="#f1f5f9" font-size="4.8" font-family="sans-serif" font-weight="700">3</text>
+          <text x="13.5" y="58.5" text-anchor="middle" fill="#f1f5f9" font-size="4.5" font-family="sans-serif" font-weight="700">2.5</text>
+          <text x="40.5" y="58.5" text-anchor="middle" fill="#f1f5f9" font-size="4.6" font-family="sans-serif" font-weight="700">4</text>
+          <circle cx="27" cy="56.5" r="8.4" fill="#464f5a" stroke="#e2e8f0" stroke-width="0.9"/>
+          <g transform="rotate(${dialAngle.toFixed(1)} 27 56.5)">
+            <line x1="23.8" y1="56.5" x2="30.2" y2="56.5" stroke="#181c20" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="27" y1="53.3" x2="27" y2="59.7" stroke="#181c20" stroke-width="1.8" stroke-linecap="round"/>
+            <polygon points="27,48.6 25.3,52.2 28.7,52.2" fill="#ffffff"/>
           </g>
         </g>
 
         <g class="comp-action-btn" data-action="thermal-mode" data-comp="${c.id}">
           <title>Mode réarmement : ${mode === "H" ? "H (Manuel — appuyer sur RESET)" : "A (Automatique — réarmement auto 3s)"} — Cliquer pour basculer</title>
-          <rect x="46" y="33" width="11.5" height="41" rx="2" fill="#2a313a" stroke="#181c20" stroke-width="0.75"/>
-          <text x="51.8" y="42.5" text-anchor="middle" fill="${mode === "H" ? "#ffffff" : "#94a3b8"}" font-size="6.4" font-weight="900">H</text>
-          <rect x="48" y="${mode === "H" ? 45.5 : 53}" width="7.5" height="9" rx="1.4" fill="${tr ? "#ef4444" : mode === "A" ? "#38bdf8" : "#10b981"}" stroke="#14181d" stroke-width="0.65"/>
-          <text x="51.8" y="70.5" text-anchor="middle" fill="${mode === "A" ? "#ffffff" : "#94a3b8"}" font-size="6.4" font-weight="900">A</text>
+          <rect x="46.5" y="33.5" width="11" height="41" rx="1.6" fill="#2c333b" stroke="#181c20" stroke-width="0.75"/>
+          <text x="52" y="43.5" text-anchor="middle" fill="${mode === "H" ? "#ffffff" : "#94a3b8"}" font-size="6.2" font-weight="800">H</text>
+          <rect x="48.2" y="${mode === "H" ? 46.5 : 53.5}" width="7.6" height="8.5" rx="1.2" fill="${tr ? "#ef4444" : mode === "A" ? "#38bdf8" : "#5c6672"}" stroke="#14181d" stroke-width="0.65"/>
+          <text x="52" y="71" text-anchor="middle" fill="${mode === "A" ? "#ffffff" : "#94a3b8"}" font-size="6.2" font-weight="800">A</text>
         </g>
 
         <g class="comp-action-btn" data-action="thermal-reset" data-comp="${c.id}">
-          <title>Bouton RESET bleu — Cliquer pour réarmer le relais thermique F1</title>
-          <text x="77" y="34" text-anchor="end" fill="#e2e8f0" font-size="5.8" font-weight="800">RESET</text>
-          <rect x="81" y="25.5" width="23" height="12.5" rx="2.5" fill="url(#gBlueReset)" stroke="${tr ? "#93c5fd" : "#0e2d5e"}" stroke-width="${tr ? "1.5" : "1"}"/>
-          <line x1="83" y1="27.2" x2="102" y2="27.2" stroke="#93c5fd" stroke-width="1" opacity="0.7"/>
-          <text x="92.5" y="34.2" text-anchor="middle" fill="#ffffff" font-size="5.3" font-weight="900">R</text>
+          <title>Bouton RESET bleu — Cliquer pour réarmer le relais thermique ${c.id}</title>
+          <text x="84" y="34" text-anchor="end" fill="#e2e8f0" font-size="5.6" font-weight="800">RESET</text>
+          <rect x="88" y="25.5" width="18" height="12.5" rx="2.2" fill="url(#gBlueReset)" stroke="${tr ? "#93c5fd" : "#0e2d5e"}" stroke-width="${tr ? "1.4" : "0.95"}"/>
+          <line x1="90" y1="27.2" x2="104" y2="27.2" stroke="#93c5fd" stroke-width="1" opacity="0.75"/>
         </g>
 
-        <rect x="65" y="42" width="43" height="12" rx="2" fill="${tr ? "#7f1d1d" : "#14532d"}" stroke="${tr ? "#f87171" : "#4ade80"}" stroke-width="0.8"/>
-        <text x="86.5" y="50.2" text-anchor="middle" fill="#ffffff" font-size="5.6" font-family="monospace" font-weight="800">${tr ? "DÉFAUT 97-98" : "OK / 95-96"}</text>
+        <rect x="65" y="42.5" width="43" height="12" rx="1.8" fill="${tr ? "#7f1d1d" : "#2f3740"}" stroke="${tr ? "#f87171" : "#1c2228"}" stroke-width="0.8"/>
+        <text x="86.5" y="50.5" text-anchor="middle" fill="${tr ? "#ffffff" : "#cbd5e1"}" font-size="5.4" font-family="monospace" font-weight="800">${tr ? "DÉFAUT 97-98" : "OK / 95-96"}</text>
 
         <g class="comp-action-btn" data-action="thermal-stop" data-comp="${c.id}">
-          <title>Bouton STOP / TEST rouge — Cliquer pour simuler une surcharge thermique</title>
-          <text x="79" y="68" text-anchor="end" fill="#e2e8f0" font-size="5.8" font-weight="800">STOP</text>
-          <rect x="82" y="58" width="22" height="16" rx="2.5" fill="url(#gRedStop)" stroke="#7f1d1d" stroke-width="1"/>
-          <line x1="84" y1="59.8" x2="102" y2="59.8" stroke="#fca5a5" stroke-width="1" opacity="0.7"/>
-          <text x="93" y="68.8" text-anchor="middle" fill="#ffffff" font-size="5.4" font-weight="900">STOP</text>
+          <title>Bouton STOP rouge — Cliquer pour simuler une surcharge thermique</title>
+          <text x="84" y="68" text-anchor="end" fill="#e2e8f0" font-size="5.6" font-weight="800">STOP</text>
+          <rect x="88" y="58.5" width="18" height="15.5" rx="2.2" fill="url(#gRedStop)" stroke="#7f1d1d" stroke-width="0.95"/>
+          <line x1="90" y1="60.2" x2="104" y2="60.2" stroke="#fca5a5" stroke-width="1" opacity="0.7"/>
         </g>
 
         <rect x="4" y="84" width="108" height="20" rx="3" fill="url(#gTesysDeck)"/>
@@ -762,9 +812,9 @@ export function buildIndusDrawers(eng) {
       const liveMap = c.liveMap || {};
       const bridges = c.bridges || {};
       const liveDot = (cx, cy, st) => {
-        if (!st) return `<circle cx="${cx}" cy="${cy}" r="1.9" fill="#334155" opacity="0.28"/>`;
+        if (!st) return `<circle cx="${cx}" cy="${cy}" r="1.8" fill="#334155" opacity="0.26"/>`;
         const col = st === 1 ? "#ef4444" : st === 2 ? "#38bdf8" : "#4ade80";
-        return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="${col}" opacity="0.32"/><circle cx="${cx}" cy="${cy}" r="2.1" fill="${col}" stroke="#ffffff" stroke-width="0.5"/>`;
+        return `<circle cx="${cx}" cy="${cy}" r="3.2" fill="${col}" opacity="0.32"/><circle cx="${cx}" cy="${cy}" r="2" fill="${col}" stroke="#ffffff" stroke-width="0.45"/>`;
       };
       const slices = [
         { fill: "url(#gWagoGrey)", dark: "#6c7480", earth: false },
@@ -776,17 +826,18 @@ export function buildIndusDrawers(eng) {
         .map(
           ({ fill, dark, earth }, i) => `
           <g>
-            <rect x="${9 + i * 23}" y="8" width="20" height="58" rx="2" fill="${fill}" stroke="#334155" stroke-width="1"/>
+            <rect x="${9 + i * 23}" y="8" width="20" height="58" rx="1.8" fill="${fill}" stroke="#3a434e" stroke-width="0.95"/>
             ${
               earth
-                ? `<rect x="${10 + i * 23}" y="9" width="7" height="56" rx="1" fill="#facc15" opacity="0.9"/>
-                   <line x1="${10 + i * 23}" y1="52" x2="${28 + i * 23}" y2="61" stroke="#facc15" stroke-width="3"/>`
+                ? `<rect x="${10 + i * 23}" y="9" width="7.5" height="56" rx="1" fill="#eab308" opacity="0.88"/>
+                   <path d="M ${10 + i * 23},22 L ${28 + i * 23},14 L ${28 + i * 23},20 L ${10 + i * 23},28 Z" fill="#facc15" opacity="0.72"/>
+                   <path d="M ${10 + i * 23},50 L ${28 + i * 23},42 L ${28 + i * 23},48 L ${10 + i * 23},56 Z" fill="#facc15" opacity="0.72"/>`
                 : ""
             }
-            <rect x="${12 + i * 23}" y="19" width="14" height="6.5" rx="1.2" fill="${dark}" opacity="0.7"/>
-            <rect x="${14 + i * 23}" y="27.5" width="10" height="5.5" rx="1" fill="#1e242b" opacity="0.6"/>
+            <rect x="${12 + i * 23}" y="18.5" width="14" height="6.2" rx="1" fill="${dark}" opacity="0.72"/>
+            <rect x="${14 + i * 23}" y="27.2" width="10" height="5.5" rx="0.9" fill="#1e242b" opacity="0.65"/>
             ${liveDot(19 + i * 23, 55.5, liveMap[i + 1])}
-            <rect x="${12 + i * 23}" y="37" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#64748b" stroke-width="0.7"/>
+            <rect x="${12 + i * 23}" y="37" width="14" height="12" rx="1.3" fill="#ffffff" stroke="#64748b" stroke-width="0.7"/>
             <text x="${19 + i * 23}" y="46" text-anchor="middle" fill="#1b1a17" font-size="7.5" font-family="monospace" font-weight="800">${i + 1}</text>
           </g>`
         )
@@ -812,13 +863,13 @@ export function buildIndusDrawers(eng) {
         })
         .join("");
       return `
-        <rect x="0" y="14" width="9" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
+        <rect x="0" y="14" width="9" height="48" rx="1.8" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         <rect x="2" y="23" width="5" height="26" rx="1" fill="#e2e8f0" opacity="0.85"/>
-        <rect x="122" y="14" width="8" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
+        <rect x="122" y="14" width="8" height="48" rx="1.8" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         <rect x="123.5" y="23" width="5" height="26" rx="1" fill="#e2e8f0" opacity="0.85"/>
         ${slices}
         ${bridgeHtml}
-        <rect x="18" y="64" width="94" height="12" rx="3" fill="#f3f0e8" stroke="#cfc9bc" stroke-width="0.8"/>
+        <rect x="18" y="64" width="94" height="12" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
         <text x="65" y="72.5" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="800">${c.id} / 1:L / 4:N / 5:PE</text>
       `;
     },
@@ -827,9 +878,9 @@ export function buildIndusDrawers(eng) {
       const liveMap = c.liveMap || {};
       const bridges = c.bridges || {};
       const liveDot = (cx, cy, st) => {
-        if (!st) return `<circle cx="${cx}" cy="${cy}" r="1.9" fill="#334155" opacity="0.28"/>`;
+        if (!st) return `<circle cx="${cx}" cy="${cy}" r="1.8" fill="#334155" opacity="0.26"/>`;
         const col = st === 1 ? "#ef4444" : st === 2 ? "#38bdf8" : "#4ade80";
-        return `<circle cx="${cx}" cy="${cy}" r="3.4" fill="${col}" opacity="0.32"/><circle cx="${cx}" cy="${cy}" r="2.1" fill="${col}" stroke="#ffffff" stroke-width="0.5"/>`;
+        return `<circle cx="${cx}" cy="${cy}" r="3.2" fill="${col}" opacity="0.32"/><circle cx="${cx}" cy="${cy}" r="2" fill="${col}" stroke="#ffffff" stroke-width="0.45"/>`;
       };
       const slices = Array.from({ length: 6 }, (_, i) => {
         const isEarth = i === 5;
@@ -837,12 +888,18 @@ export function buildIndusDrawers(eng) {
         const fill = isEarth ? "url(#gWagoGreen)" : isBlue ? "url(#gWagoBlue)" : "url(#gWagoGrey)";
         const dark = isEarth ? "#175924" : isBlue ? "#005685" : "#6c7480";
         return `
-          <rect x="${9 + i * 23}" y="8" width="20" height="58" rx="2" fill="${fill}" stroke="#334155" stroke-width="1"/>
-          ${isEarth ? `<rect x="${10 + i * 23}" y="9" width="7" height="56" rx="1" fill="#facc15" opacity="0.9"/>` : ""}
-          <rect x="${12 + i * 23}" y="19" width="14" height="6.5" rx="1.2" fill="${dark}" opacity="0.7"/>
-          <rect x="${14 + i * 23}" y="27.5" width="10" height="5.5" rx="1" fill="#1e242b" opacity="0.6"/>
+          <rect x="${9 + i * 23}" y="8" width="20" height="58" rx="1.8" fill="${fill}" stroke="#3a434e" stroke-width="0.95"/>
+          ${
+            isEarth
+              ? `<rect x="${10 + i * 23}" y="9" width="7.5" height="56" rx="1" fill="#eab308" opacity="0.88"/>
+                 <path d="M ${10 + i * 23},22 L ${28 + i * 23},14 L ${28 + i * 23},20 L ${10 + i * 23},28 Z" fill="#facc15" opacity="0.72"/>
+                 <path d="M ${10 + i * 23},50 L ${28 + i * 23},42 L ${28 + i * 23},48 L ${10 + i * 23},56 Z" fill="#facc15" opacity="0.72"/>`
+              : ""
+          }
+          <rect x="${12 + i * 23}" y="18.5" width="14" height="6.2" rx="1" fill="${dark}" opacity="0.72"/>
+          <rect x="${14 + i * 23}" y="27.2" width="10" height="5.5" rx="0.9" fill="#1e242b" opacity="0.65"/>
           ${liveDot(19 + i * 23, 55.5, liveMap[i + 1])}
-          <rect x="${12 + i * 23}" y="37" width="14" height="12" rx="1.5" fill="#ffffff" stroke="#64748b" stroke-width="0.7"/>
+          <rect x="${12 + i * 23}" y="37" width="14" height="12" rx="1.3" fill="#ffffff" stroke="#64748b" stroke-width="0.7"/>
           <text x="${19 + i * 23}" y="46" text-anchor="middle" fill="#1b1a17" font-size="7.5" font-family="monospace" font-weight="800">${i + 1}</text>
         `;
       }).join("");
@@ -867,13 +924,13 @@ export function buildIndusDrawers(eng) {
         })
         .join("");
       return `
-        <rect x="0" y="14" width="9" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
+        <rect x="0" y="14" width="9" height="48" rx="1.8" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         <rect x="2" y="23" width="5" height="26" rx="1" fill="#e2e8f0" opacity="0.85"/>
-        <rect x="145" y="14" width="8" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
+        <rect x="145" y="14" width="8" height="48" rx="1.8" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         <rect x="146.5" y="23" width="5" height="26" rx="1" fill="#e2e8f0" opacity="0.85"/>
         ${slices}
         ${bridgeHtml}
-        <rect x="30" y="64" width="94" height="12" rx="3" fill="#f3f0e8" stroke="#cfc9bc" stroke-width="0.8"/>
+        <rect x="30" y="64" width="94" height="12" rx="3" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="0.8"/>
         <text x="77" y="72.5" text-anchor="middle" fill="#1b1a17" font-size="7.2" font-family="monospace" font-weight="800">${c.id} / PUISSANCE</text>
       `;
     },
@@ -889,8 +946,8 @@ export function buildIndusDrawers(eng) {
         const cx = 16.5 + i * 21.5;
         const ledCol = st === 1 ? "#ef4444" : st === 2 ? "#38bdf8" : st === 3 ? "#4ade80" : "";
         return `
-          <rect x="${7 + i * 21.5}" y="8" width="19" height="58" rx="2" fill="url(#gWagoGrey)" stroke="${isOpen ? "#dc2626" : "#334155"}" stroke-width="${isOpen ? "1.1" : "0.95"}"/>
-          <rect x="${10.5 + i * 21.5}" y="19" width="12" height="4" rx="1" fill="#5d6875" opacity="0.68"/>
+          <rect x="${7 + i * 21.5}" y="8" width="19" height="58" rx="1.8" fill="url(#gWagoGrey)" stroke="${isOpen ? "#dc2626" : "#3a434e"}" stroke-width="${isOpen ? "1.1" : "0.95"}"/>
+          <rect x="${10.5 + i * 21.5}" y="19" width="12" height="4" rx="0.9" fill="#5d6875" opacity="0.7"/>
 
           <g class="comp-action-btn" data-action="tb-knife" data-comp="${c.id}" data-idx="${num}">
             <title>Sectionneur ${c.id}:${num} (${isOpen ? "OUVERT — liaison Poste 2 isolée" : "FERMÉ — liaison Poste 2 active"}) — Cliquer pour basculer</title>
@@ -905,8 +962,8 @@ export function buildIndusDrawers(eng) {
                    <line x1="${13 + i * 21.5}" y1="27.2" x2="${20 + i * 21.5}" y2="27.2" stroke="#fed7aa" stroke-width="0.8" opacity="0.75"/>`
             }
           </g>
-          <circle cx="${13 + i * 21.5}" cy="35" r="1.35" fill="${isOpen ? "#dc2626" : "#f97316"}"/>
-          <circle cx="${20 + i * 21.5}" cy="35" r="1.35" fill="${isOpen ? "#dc2626" : "#f97316"}"/>
+          <circle cx="${13 + i * 21.5}" cy="35" r="1.4" fill="${isOpen ? "#dc2626" : "#ea580c"}" stroke="#7c2d12" stroke-width="0.3"/>
+          <circle cx="${20 + i * 21.5}" cy="35" r="1.4" fill="${isOpen ? "#dc2626" : "#ea580c"}" stroke="#7c2d12" stroke-width="0.3"/>
           <rect x="${10 + i * 21.5}" y="38.5" width="13" height="12" rx="1.2" fill="${isOpen ? "#fee2e2" : "#ffffff"}" stroke="${isOpen ? "#dc2626" : "#64748b"}" stroke-width="0.65"/>
           <text x="${cx}" y="47" text-anchor="middle" fill="${isOpen ? "#991b1b" : "#1b1a17"}" font-size="6.8" font-family="monospace" font-weight="800">${num}</text>
           ${ledCol ? `<circle cx="${cx}" cy="56" r="3" fill="${ledCol}" opacity="0.3"/><circle cx="${cx}" cy="56" r="1.9" fill="${ledCol}" stroke="#ffffff" stroke-width="0.45"/>` : `<circle cx="${cx}" cy="56" r="1.6" fill="#334155" opacity="0.25"/>`}
@@ -930,8 +987,8 @@ export function buildIndusDrawers(eng) {
           </g>`;
       }).join("");
       return `
-        <rect x="0" y="14" width="7" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
-        <rect x="221" y="14" width="7" height="48" rx="2" fill="#5d6875" stroke="#222830" stroke-width="1"/>
+        <rect x="0" y="14" width="7" height="48" rx="1.8" fill="#5d6875" stroke="#222830" stroke-width="1"/>
+        <rect x="221" y="14" width="7" height="48" rx="1.8" fill="#5d6875" stroke="#222830" stroke-width="1"/>
         ${slices}
         ${bridgeHtml}
         <rect x="44" y="64" width="140" height="12" rx="3" fill="#eaf4f2" stroke="#bfe0da" stroke-width="0.8"/>
@@ -950,8 +1007,8 @@ export function buildIndusDrawers(eng) {
         const cx = 16.5 + i * 23.5;
         const ledCol = st === 1 ? "#ef4444" : st === 2 ? "#38bdf8" : st === 3 ? "#4ade80" : "";
         return `
-          <rect x="${6 + i * 23.5}" y="6" width="21" height="48" rx="2" fill="url(#gWagoGrey)" stroke="${isOpen ? "#dc2626" : "#334155"}" stroke-width="${isOpen ? "1.1" : "0.95"}"/>
-          <rect x="${10 + i * 23.5}" y="15.5" width="13" height="3.8" rx="1" fill="#5d6875" opacity="0.68"/>
+          <rect x="${6 + i * 23.5}" y="6" width="21" height="48" rx="1.8" fill="url(#gWagoGrey)" stroke="${isOpen ? "#dc2626" : "#3a434e"}" stroke-width="${isOpen ? "1.1" : "0.95"}"/>
+          <rect x="${10 + i * 23.5}" y="15.5" width="13" height="3.8" rx="0.9" fill="#5d6875" opacity="0.7"/>
           <g class="comp-action-btn" data-action="tb-knife" data-comp="${c.id}" data-idx="${num}">
             <title>Sectionneur Poste 2 X22:${num} (${isOpen ? "OUVERT — isolé du tableau" : "FERMÉ — relié au tableau"}) — Cliquer pour basculer</title>
             <rect x="${10 + i * 23.5}" y="20" width="13" height="10" rx="1.5" fill="transparent"/>
@@ -965,8 +1022,8 @@ export function buildIndusDrawers(eng) {
                    <line x1="${12.5 + i * 23.5}" y1="22.8" x2="${20.5 + i * 23.5}" y2="22.8" stroke="#fed7aa" stroke-width="0.8" opacity="0.75"/>`
             }
           </g>
-          <circle cx="${13 + i * 23.5}" cy="30" r="1.25" fill="${isOpen ? "#dc2626" : "#f97316"}"/>
-          <circle cx="${20 + i * 23.5}" cy="30" r="1.25" fill="${isOpen ? "#dc2626" : "#f97316"}"/>
+          <circle cx="${13 + i * 23.5}" cy="30" r="1.3" fill="${isOpen ? "#dc2626" : "#ea580c"}" stroke="#7c2d12" stroke-width="0.3"/>
+          <circle cx="${20 + i * 23.5}" cy="30" r="1.3" fill="${isOpen ? "#dc2626" : "#ea580c"}" stroke="#7c2d12" stroke-width="0.3"/>
           <rect x="${9.5 + i * 23.5}" y="32.8" width="14" height="11" rx="1.2" fill="${isOpen ? "#fee2e2" : "#ffffff"}" stroke="${isOpen ? "#dc2626" : "#64748b"}" stroke-width="0.65"/>
           <text x="${cx}" y="40.8" text-anchor="middle" fill="${isOpen ? "#991b1b" : "#1b1a17"}" font-size="6.8" font-family="monospace" font-weight="800">${num}</text>
           ${ledCol ? `<circle cx="${cx}" cy="48.2" r="2.7" fill="${ledCol}" opacity="0.32"/><circle cx="${cx}" cy="48.2" r="1.7" fill="${ledCol}" stroke="#ffffff" stroke-width="0.4"/>` : `<circle cx="${cx}" cy="48.2" r="1.4" fill="#334155" opacity="0.25"/>`}
@@ -1001,27 +1058,30 @@ export function buildIndusDrawers(eng) {
 
     btn: (c) => {
       const p = !!c.pressed;
-      const cy = p ? 35.4 : 34;
+      const cy = p ? 35.2 : 34;
       const capGrad = c.color === "#dc2626" ? "url(#gBtnRed)" : c.color === "#16a34a" ? "url(#gBtnGreen)" : c.color;
       return `
         <text x="48" y="10.5" text-anchor="middle" fill="#1b1a17" font-size="10" font-family="monospace" font-weight="800">${c.id}${c.latch ? " [V]" : ""}</text>
 
         <rect x="19" y="24" width="58" height="20" rx="3" fill="url(#gTesysBody)" stroke="#181c20" stroke-width="1"/>
-        <rect x="24" y="21" width="48" height="26" rx="4" fill="url(#gTesysGreen)" opacity="0.9"/>
         <line x1="14" y1="34" x2="24" y2="34" stroke="#94a3b8" stroke-width="2.4"/>
         <line x1="72" y1="34" x2="82" y2="34" stroke="#94a3b8" stroke-width="2.4"/>
 
-        <circle cx="48" cy="34.8" r="21.2" fill="rgba(0,0,0,0.2)"/>
-        <circle cx="48" cy="34" r="21" fill="url(#gXb5Bezel)" stroke="#14181d" stroke-width="1.4"/>
-        <circle cx="48" cy="34" r="17.5" fill="#181d23"/>
+        <rect x="26" y="14.5" width="7" height="39" rx="2.5" fill="#169844" stroke="#0d6b30" stroke-width="0.7"/>
+        <rect x="63" y="14.5" width="7" height="39" rx="2.5" fill="#169844" stroke="#0d6b30" stroke-width="0.7"/>
+        <circle cx="48" cy="34" r="21.8" fill="#169844" stroke="#0d6b30" stroke-width="0.8"/>
+
+        <circle cx="48" cy="34.8" r="20.6" fill="rgba(0,0,0,0.22)"/>
+        <circle cx="48" cy="34" r="20.4" fill="url(#gXb5Bezel)" stroke="#1c2127" stroke-width="1.2"/>
+        <circle cx="48" cy="34" r="18.6" fill="none" stroke="#646e7a" stroke-width="0.7" opacity="0.65"/>
 
         <g class="comp-action-btn" data-action="btn-press" data-comp="${c.id}">
           <title>Bouton ${c.id} (${c.no ? "NO 13-14" : "NF 11-12"}) — Appuyer (ou Maj+clic pour maintenir, fonctionne aussi hors tension)</title>
-          <circle cx="48" cy="${cy}" r="${p ? 14.5 : 16.3}" fill="${capGrad}" stroke="#14181d" stroke-width="1.1"/>
-          <circle cx="48" cy="${cy}" r="${p ? 12.6 : 14.4}" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="${p ? "0.14" : "0.28"}"/>
-          <path d="M 37,${cy - 5} A 13,13 0 0,1 59,${cy - 5}" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" opacity="${p ? "0.18" : "0.38"}"/>
-          ${c.sym === "I" ? `<line x1="48" y1="${cy - 6.2}" x2="48" y2="${cy + 6.2}" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"/>` : ""}
-          ${c.sym === "O" ? `<circle cx="48" cy="${cy}" r="5.8" fill="none" stroke="#ffffff" stroke-width="2.4"/>` : ""}
+          <circle cx="48" cy="${cy}" r="${p ? 15.6 : 16.9}" fill="${capGrad}" stroke="#1c2127" stroke-width="1"/>
+          <circle cx="48" cy="${cy}" r="${p ? 14.1 : 15.4}" fill="none" stroke="#ffffff" stroke-width="0.75" opacity="${p ? "0.1" : "0.22"}"/>
+          <path d="M 36.5,${cy - 5.2} A 13.8,13.8 0 0,1 59.5,${cy - 5.2}" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="${p ? "0.12" : "0.26"}"/>
+          ${c.sym === "I" ? `<line x1="48" y1="${cy - 5.8}" x2="48" y2="${cy + 5.8}" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="0.92"/>` : ""}
+          ${c.sym === "O" ? `<circle cx="48" cy="${cy}" r="5.5" fill="none" stroke="#ffffff" stroke-width="2.2" opacity="0.92"/>` : ""}
         </g>
       `;
     },
@@ -1029,33 +1089,37 @@ export function buildIndusDrawers(eng) {
     au: (c) => {
       const p = !!c.pressed;
       const cy = p ? 35.4 : 34;
-      const rHead = p ? 14.4 : 16.2;
+      const rHead = p ? 15.0 : 16.8;
       const twistDeg = p ? -45 : 0;
-      const notches = Array.from({ length: 12 }, (_, i) => {
-        const ang = ((i * 30 + twistDeg) * Math.PI) / 180;
-        const nx = 48 + Math.cos(ang) * rHead;
-        const ny = cy + Math.sin(ang) * rHead;
-        return `<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="1.5" fill="#8f1818"/>`;
-      }).join("");
+      const notchAngles = [-105, -90, -75, -15, 0, 15, 75, 90, 105, 165, 180, 195];
+      const notches = notchAngles
+        .map((deg) => {
+          const ang = ((deg + twistDeg) * Math.PI) / 180;
+          const nx = 48 + Math.cos(ang) * (rHead - 0.3);
+          const ny = cy + Math.sin(ang) * (rHead - 0.3);
+          return `<circle cx="${nx.toFixed(1)}" cy="${ny.toFixed(1)}" r="1.45" fill="#7c1614"/>`;
+        })
+        .join("");
       return `
         <text x="48" y="10.5" text-anchor="middle" fill="#1b1a17" font-size="9.5" font-family="monospace" font-weight="800">${c.id}</text>
-        <rect x="20" y="24" width="56" height="20" rx="3" fill="url(#gTesysBody)" stroke="#181c20" stroke-width="1"/>
+        <rect x="20" y="23" width="56" height="22" rx="3" fill="url(#gTesysBody)" stroke="#181c20" stroke-width="1"/>
+        <rect x="25" y="21.5" width="46" height="25" rx="3" fill="#b8c0ca" opacity="0.35"/>
         <line x1="14" y1="34" x2="24" y2="34" stroke="#94a3b8" stroke-width="2.4"/>
         <line x1="72" y1="34" x2="82" y2="34" stroke="#94a3b8" stroke-width="2.4"/>
 
-        <circle cx="48" cy="34.8" r="21.6" fill="rgba(0,0,0,0.2)"/>
-        <circle cx="48" cy="34" r="21.5" fill="url(#gTesysGreen)" stroke="#14532d" stroke-width="0.9"/>
-        <circle cx="48" cy="34" r="19.5" fill="url(#gYellowCollar)" stroke="#a16207" stroke-width="1.2"/>
+        <circle cx="48" cy="34.8" r="22" fill="rgba(0,0,0,0.22)"/>
+        <circle cx="48" cy="34" r="21.8" fill="#169844" stroke="#0d6b30" stroke-width="0.9"/>
+        <circle cx="48" cy="34" r="19.6" fill="url(#gYellowCollar)" stroke="#a16207" stroke-width="1.1"/>
 
         <g class="comp-action-btn" data-action="au-toggle" data-comp="${c.id}">
           <title>Arrêt d'urgence ${c.id} (${p ? "VERROUILLÉ — cliquer pour tourner 1/4 de tour et déverrouiller" : "Prêt — cliquer pour enclencher"})</title>
           ${notches}
-          <circle cx="48" cy="${cy}" r="${rHead}" fill="url(#gBtnRed)" stroke="#7f1d1d" stroke-width="1.2"/>
-          <path d="M 38,${cy - 5} A 11,11 0 0,1 58,${cy - 5}" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.32"/>
+          <circle cx="48" cy="${cy}" r="${rHead}" fill="url(#gAuRed)" stroke="#7c1614" stroke-width="1.15"/>
+          <path d="M 37.5,${cy - 5.5} A 12,12 0 0,1 58.5,${cy - 5.5}" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
           <g transform="rotate(${twistDeg} 48 ${cy})">
-            <path d="M 55,${cy - 3} A 8,8 0 1,1 45,${cy - 7}" fill="none" stroke="#6b1111" stroke-width="2" stroke-linecap="round"/>
-            <polygon points="46,${cy - 10} 41.5,${cy - 6} 47.2,${cy - 4.5}" fill="#6b1111"/>
-            <path d="M 55,${cy - 3.6} A 8,8 0 1,1 45,${cy - 7.6}" fill="none" stroke="#fca5a5" stroke-width="0.9" stroke-linecap="round" opacity="0.65"/>
+            <path d="M 55.2,${cy - 2.6} A 8.6,8.6 0 1,1 45.2,${cy - 7.8}" fill="none" stroke="#7c1614" stroke-width="2.3" stroke-linecap="round"/>
+            <polygon points="46.2,${cy - 11.2} 41.2,${cy - 6.8} 47.2,${cy - 4.8}" fill="#7c1614"/>
+            <path d="M 55.2,${cy - 3.3} A 8.6,8.6 0 1,1 45.2,${cy - 8.5}" fill="none" stroke="#f87171" stroke-width="0.85" stroke-linecap="round" opacity="0.55"/>
           </g>
           ${p ? `<rect x="34" y="${cy + 2}" width="28" height="8.5" rx="2" fill="#7f1d1d" stroke="#fef08a" stroke-width="0.6"/><text x="48" y="${cy + 8.3}" text-anchor="middle" fill="#fef08a" font-size="6" font-weight="900">STOP</text>` : ""}
         </g>
@@ -1064,20 +1128,32 @@ export function buildIndusDrawers(eng) {
 
     lamp: (c) => {
       const on = !!c.on;
-      const lensGrad = c.color === "#16a34a" ? "url(#gBtnGreen)" : c.color === "#dc2626" ? "url(#gBtnRed)" : "url(#gBtnAmber)";
+      const isG = c.color === "#16a34a";
+      const isR = c.color === "#dc2626";
+      const lensFill = isG
+        ? on ? "url(#gLensGreenOn)" : "url(#gLensGreenOff)"
+        : isR
+          ? on ? "url(#gLensRedOn)" : "url(#gLensRedOff)"
+          : on ? "url(#gLensAmberOn)" : "url(#gLensAmberOff)";
+      const rimStroke = isG ? "#15803d" : isR ? "#991b1b" : "#b45309";
+      const innerRim = isG ? (on ? "#bbf7d0" : "#22c55e") : isR ? (on ? "#fecaca" : "#ef4444") : on ? "#fef08a" : "#fb923c";
       return `
         <text x="48" y="10.5" text-anchor="middle" fill="#1b1a17" font-size="10" font-family="monospace" font-weight="800">${c.id}</text>
         <rect x="19" y="24" width="58" height="20" rx="3" fill="url(#gTesysBody)" stroke="#181c20" stroke-width="1"/>
-        <rect x="25" y="21.5" width="46" height="25" rx="4" fill="url(#gTesysGreen)" opacity="0.85"/>
         <line x1="14" y1="34" x2="24" y2="34" stroke="#94a3b8" stroke-width="2.4"/>
         <line x1="72" y1="34" x2="82" y2="34" stroke="#94a3b8" stroke-width="2.4"/>
-        ${on ? `<circle cx="48" cy="34" r="26" fill="${c.color}" opacity="0.45" filter="url(#lampGlow)"/>` : ""}
-        <circle cx="48" cy="34" r="20.4" fill="url(#gXb5Bezel)" stroke="#14181d" stroke-width="1.3"/>
-        <circle cx="48" cy="34" r="18" fill="${lensGrad}" fill-opacity="${on ? "1" : "0.52"}" stroke="${on ? "#ffffff" : "#1f252c"}" stroke-width="${on ? "1.1" : "1.2"}"/>
-        <circle cx="48" cy="34" r="15.2" fill="none" stroke="#ffffff" stroke-width="${on ? "1.7" : "1"}" opacity="${on ? "0.8" : "0.35"}"/>
-        <circle cx="48" cy="34" r="11" fill="${on ? "#ffffff" : "#000000"}" fill-opacity="${on ? "0.36" : "0.18"}"/>
-        ${on ? `<circle cx="48" cy="34" r="5.8" fill="#ffffff" fill-opacity="0.72"/>` : ""}
-        <path d="M 37,27 A 13,13 0 0,1 57,24.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity="${on ? "0.88" : "0.48"}"/>
+
+        <rect x="27" y="14.8" width="6.5" height="38.4" rx="2.4" fill="#169844" stroke="#0d6b30" stroke-width="0.65"/>
+        <rect x="62.5" y="14.8" width="6.5" height="38.4" rx="2.4" fill="#169844" stroke="#0d6b30" stroke-width="0.65"/>
+        <circle cx="48" cy="34" r="21.2" fill="#169844" stroke="#0d6b30" stroke-width="0.75"/>
+
+        ${on ? `<circle cx="48" cy="34" r="26" fill="${c.color}" opacity="0.48" filter="url(#lampGlow)"/>` : ""}
+        <circle cx="48" cy="34.7" r="20.2" fill="rgba(0,0,0,0.22)"/>
+        <circle cx="48" cy="34" r="20" fill="${lensFill}" stroke="${rimStroke}" stroke-width="1.2"/>
+        <circle cx="48" cy="34" r="17.2" fill="none" stroke="${innerRim}" stroke-width="${on ? "1.6" : "1.1"}" opacity="${on ? "0.85" : "0.45"}"/>
+        <circle cx="48" cy="34" r="14.6" fill="none" stroke="#000000" stroke-width="0.65" opacity="0.22"/>
+        ${on ? `<circle cx="48" cy="34" r="9.5" fill="#ffffff" fill-opacity="0.35"/><circle cx="48" cy="34" r="4.8" fill="#ffffff" fill-opacity="0.72"/>` : ""}
+        <path d="M 35.5,25.8 A 15,15 0 0,1 59.5,24.2" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity="${on ? "0.82" : "0.34"}"/>
       `;
     },
 
@@ -1094,7 +1170,7 @@ export function buildIndusDrawers(eng) {
         .join("");
       return `
         <rect x="4" y="5" width="262" height="172" rx="12" fill="rgba(18,22,27,0.1)"/>
-        <rect x="2" y="2" width="262" height="172" rx="12" fill="#fbfaf7" stroke="#2b2d31" stroke-width="1.6"/>
+        <rect x="2" y="2" width="262" height="172" rx="12" fill="#fbfcfd" stroke="#334155" stroke-width="1.5"/>
         <rect x="10" y="10" width="246" height="23" rx="5" fill="#edf0f3"/>
         <text x="18" y="25" fill="#1b1a17" font-size="9" font-family="monospace" font-weight="800">MOTEUR 3~ / ${c.id}</text>
         <text x="248" y="25" text-anchor="end" fill="${modeCol}" font-size="9" font-family="monospace" font-weight="800">${c.mode || "ARRÊT"}</text>
@@ -1120,7 +1196,7 @@ export function buildIndusDrawers(eng) {
         <path d="M 106,117 L 102,127 L 124,127 L 118,117 Z" fill="#475569" stroke="#1e293b" stroke-width="1.2"/>
         <line x1="24" y1="128" x2="144" y2="128" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"/>
 
-        <circle cx="208" cy="84" r="33" fill="${run ? "#eaf4f2" : "#f3f0e8"}" stroke="${modeCol}" stroke-width="2"/>
+        <circle cx="208" cy="84" r="33" fill="${run ? "#eaf4f2" : "#f1f5f9"}" stroke="${modeCol}" stroke-width="2"/>
         <circle cx="208" cy="84" r="27" fill="none" stroke="${modeCol}" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.5"/>
         <g transform="rotate(${Math.round(c.angle || 0)} 208 84)">
           <line x1="208" y1="58" x2="208" y2="110" stroke="${modeCol}" stroke-width="3" stroke-linecap="round"/>
