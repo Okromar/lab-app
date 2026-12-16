@@ -281,3 +281,55 @@
   color: var(--color-accent);
   font-weight: 700;
 }
+
+.erea-modal.has-photo {
+  width: min(440px, 92vw);
+}
+
+.erea-modal.has-photo-pair {
+  width: min(560px, 94vw);
+}
+
+.comp-photo-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+.comp-photo-grid.is-pair {
+  grid-template-columns: 1fr 1fr;
+}
+
+.comp-photo-card {
+  margin: 0;
+  padding: 0.65rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.comp-photo-card img {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.comp-photo-card figcaption {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.comp-modal-note {
+  margin: 0;
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+}
+

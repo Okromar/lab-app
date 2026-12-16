@@ -1977,14 +1977,14 @@ export function initIndusWorkbench({
       return;
     }
 
+    if (e.target.closest(".term-group")) return;
+    const actBtn = e.target.closest(".comp-action-btn");
+    if (actBtn && ["timer-minus", "timer-plus", "aux-remove"].includes(actBtn.dataset.action)) return;
+
     const compEl = e.target.closest(".c");
-    if (compEl && !isLockedByPower()) {
+    if (compEl) {
       const c = eng.comps.find((k) => k.id === compEl.dataset.id);
-      if (!c || c.fixed) return;
-      editingComp = c;
-      $("rename-inp").value = c.id;
-      $("rename-modal").hidden = false;
-      $("rename-inp").focus();
+      if (c) openCompModal(c);
     }
   });
 
@@ -2225,10 +2225,161 @@ export function initIndusWorkbench({
     if (e.code === "Space") spacePressed = false;
   });
 
+  const PHOTO_BASE = "../../shared/assets/indus/photos";
+
+  function getCompRealPhotos(c) {
+    if (!c) return [];
+    switch (c.type) {
+      case "diff":
+        return [{ src: `${PHOTO_BASE}/diff.jpg`, label: "Interrupteur différentiel" }];
+      case "mcb":
+        return [{ src: `${PHOTO_BASE}/mcb.jpg`, label: "Disjoncteur 2P" }];
+      case "contactor":
+        return c.hasAux
+          ? [
+              { src: `${PHOTO_BASE}/contactor.jpg`, label: "Contacteur" },
+              { src: `${PHOTO_BASE}/aux_block.jpg`, label: "Bloc auxiliaire frontal" },
+            ]
+          : [{ src: `${PHOTO_BASE}/contactor.jpg`, label: "Contacteur" }];
+      case "aux_block":
+        return [{ src: `${PHOTO_BASE}/aux_block.jpg`, label: "Bloc auxiliaire frontal" }];
+      case "timer":
+        return [{ src: `${PHOTO_BASE}/timer.jpg`, label: "Temporisateur travail" }];
+      case "thermal":
+        return [{ src: `${PHOTO_BASE}/thermal.jpg`, label: "Relais thermique" }];
+      case "btn":
+        return [
+          {
+            src: `${PHOTO_BASE}/${c.no ? "btn_no" : "btn_nc"}.jpg`,
+            label: c.no ? "Bouton poussoir vert (NO)" : "Bouton poussoir rouge (NF)",
+          },
+        ];
+      case "au":
+        return [{ src: `${PHOTO_BASE}/au.jpg`, label: "Arrêt d'urgence" }];
+      case "lamp": {
+        const key = c.color === "#16a34a" ? "led_g" : c.color === "#dc2626" ? "led_r" : "led_o";
+        const lbl = c.color === "#16a34a" ? "Voyant vert" : c.color === "#dc2626" ? "Voyant rouge" : "Voyant orange";
+        return [{ src: `${PHOTO_BASE}/${key}.jpg`, label: lbl }];
+      }
+      case "tb_x21":
+      case "tb_x23":
+        return [{ src: `${PHOTO_BASE}/tb_power.jpg`, label: "Bornier de distribution" }];
+      case "tb_x22":
+      case "p2_x22":
+        return [{ src: `${PHOTO_BASE}/tb_cmd.jpg`, label: "Bornier sectionnable" }];
+      default:
+        return [];
+    }
+  }
+
   let editingComp = null;
-  $("rename-cancel")?.addEventListener("click", () => {
-    $("rename-modal").hidden = true;
+
+  function closeCompModal() {
+    const backdrop = $("rename-modal");
+    if (backdrop) backdrop.hidden = true;
     editingComp = null;
+  }
+
+  function openCompModal(c) {
+    const backdrop = $("rename-modal");
+    const box = backdrop?.querySelector(".erea-modal");
+    const titleEl = box?.querySelector("h4");
+    const inp = $("rename-inp");
+    const inpWrap = inp?.parentElement;
+    const okBtn = $("rename-ok");
+    const cancelBtn = $("rename-cancel");
+    if (!backdrop || !box || !inp || !inpWrap) return;
+
+    const photos = getCompRealPhotos(c);
+    const canRename = !c.fixed && !eng.power;
+    if (!canRename && !photos.length) return;
+
+    let photoGrid = box.querySelector(".comp-photo-grid");
+    if (!photoGrid) {
+      photoGrid = document.createElement("div");
+      photoGrid.className = "comp-photo-grid";
+      titleEl?.insertAdjacentElement("afterend", photoGrid);
+    }
+    let noteEl = box.querySelector(".comp-modal-note");
+    if (!noteEl) {
+      noteEl = document.createElement("p");
+      noteEl.className = "comp-modal-note";
+      inpWrap.insertAdjacentElement("afterend", noteEl);
+    }
+
+    photoGrid.innerHTML = "";
+    photoGrid.hidden = true;
+    photoGrid.classList.remove("is-pair");
+    box.classList.remove("has-photo", "has-photo-pair");
+
+    let loadedCount = 0;
+    photos.forEach((ph) => {
+      const fig = document.createElement("figure");
+      fig.className = "comp-photo-card";
+      fig.hidden = true;
+      const img = document.createElement("img");
+      img.alt = ph.label;
+      const cap = document.createElement("figcaption");
+      cap.textContent = ph.label;
+      img.addEventListener("load", () => {
+        fig.hidden = false;
+        loadedCount += 1;
+        photoGrid.hidden = false;
+        box.classList.add("has-photo");
+        if (loadedCount > 1) {
+          photoGrid.classList.add("is-pair");
+          box.classList.add("has-photo-pair");
+        }
+      });
+      img.addEventListener("error", () => {
+        fig.remove();
+        if (!photoGrid.querySelector("figure")) {
+          photoGrid.hidden = true;
+          box.classList.remove("has-photo", "has-photo-pair");
+        }
+      });
+      img.src = ph.src;
+      fig.append(img, cap);
+      photoGrid.appendChild(fig);
+    });
+
+    if (titleEl) {
+      titleEl.textContent = photos.length
+        ? `${c.id} — ${photos[0].label}${c.hasAux ? " + Auxiliaire" : ""}`
+        : `Renommer ${c.id}`;
+    }
+
+    editingComp = canRename ? c : null;
+    inpWrap.hidden = !canRename;
+    if (okBtn) okBtn.hidden = !canRename;
+    if (cancelBtn) cancelBtn.textContent = canRename ? "Annuler" : "Fermer";
+    if (noteEl) {
+      noteEl.hidden = !(!c.fixed && eng.power);
+      noteEl.textContent = "Coupez l'alimentation pour renommer le composant.";
+    }
+
+    backdrop.hidden = false;
+    if (canRename) {
+      inp.value = c.id;
+      inp.focus();
+      inp.select();
+    }
+  }
+
+  $("rename-cancel")?.addEventListener("click", closeCompModal);
+  $("rename-modal")?.addEventListener("click", (e) => {
+    if (e.target === $("rename-modal")) closeCompModal();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && $("rename-modal") && !$("rename-modal").hidden) {
+      closeCompModal();
+    }
+  });
+  $("rename-inp")?.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      $("rename-ok")?.click();
+    }
   });
   $("rename-ok")?.addEventListener("click", () => {
     if (!editingComp) return;
@@ -2249,8 +2400,7 @@ export function initIndusWorkbench({
     if (editingComp.g) editingComp.g.remove();
     placeComp(editingComp, editingComp.x, editingComp.y);
     drawWires();
-    $("rename-modal").hidden = true;
-    editingComp = null;
+    closeCompModal();
   });
 
   document.querySelectorAll(".swatch").forEach((sw) => {
