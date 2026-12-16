@@ -1,4 +1,4 @@
-import { createIndusImages } from "../../../shared/assets/indus/images.js";
+import { createIndusImages } from "../../../shared/assets/indus/images.js?v=photo1";
 
 export const LAB_IMAGE_KEYS = [
   "diff",

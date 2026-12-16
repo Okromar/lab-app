@@ -13,7 +13,7 @@ import {
   INDUS_SVG_DEFS,
   drawStaticPanelBackdrop as defaultDrawStaticPanelBackdrop,
   buildDrawers as defaultBuildDrawers,
-} from "../assets/indus/images.js";
+} from "../assets/indus/images.js?v=photo1";
 
 let _audioCtx = null;
 function playIndusSound(kind) {
@@ -90,8 +90,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js?v=admin8";
-import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin8";
+import { initAdminMode } from "./admin-mode.js?v=admin9";
+import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin9";
 
 export { DUCTS, INDUS_CATALOG };
 
