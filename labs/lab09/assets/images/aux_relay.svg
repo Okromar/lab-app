@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -14 182 154">
+  <defs>
+  <defs>
+    <filter id="lampGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <linearGradient id="gHagerBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f4f7"/>
+      <stop offset="48%" stop-color="#e5e9ee"/>
+      <stop offset="100%" stop-color="#d4dae2"/>
+    </linearGradient>
+    <linearGradient id="gHagerFace" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafbfd"/>
+      <stop offset="100%" stop-color="#eceff4"/>
+    </linearGradient>
+    <linearGradient id="gHagerBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1ca0e6"/>
+      <stop offset="45%" stop-color="#0082c8"/>
+      <stop offset="100%" stop-color="#00649d"/>
+    </linearGradient>
+    <linearGradient id="gHagerLever" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c3cbd4"/>
+      <stop offset="35%" stop-color="#9ca5b0"/>
+      <stop offset="100%" stop-color="#6e7782"/>
+    </linearGradient>
+    <linearGradient id="gHagerGlass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bce7fa" stop-opacity="0.72"/>
+      <stop offset="40%" stop-color="#7ec8e8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#4ba7d1" stop-opacity="0.58"/>
+    </linearGradient>
+
+    <linearGradient id="gTesysBody" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#454e58"/>
+      <stop offset="45%" stop-color="#363e47"/>
+      <stop offset="100%" stop-color="#272d34"/>
+    </linearGradient>
+    <linearGradient id="gTesysDeck" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#242a31"/>
+      <stop offset="100%" stop-color="#313942"/>
+    </linearGradient>
+    <linearGradient id="gTesysGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#16b847"/>
+      <stop offset="45%" stop-color="#009530"/>
+      <stop offset="100%" stop-color="#007324"/>
+    </linearGradient>
+    <linearGradient id="gTesysSmoke" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#2a313a"/>
+      <stop offset="40%" stop-color="#181c22"/>
+      <stop offset="100%" stop-color="#111418"/>
+    </linearGradient>
+
+    <radialGradient id="gChromeScrew" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="50%" stop-color="#cbd4de"/>
+      <stop offset="100%" stop-color="#7f8a96"/>
+    </radialGradient>
+    <radialGradient id="gBronzeScrew" cx="35%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#ecd19b"/>
+      <stop offset="55%" stop-color="#b48d53"/>
+      <stop offset="100%" stop-color="#6b4e24"/>
+    </radialGradient>
+    <linearGradient id="gCopperPin" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8c3f1c"/>
+      <stop offset="32%" stop-color="#f4b58c"/>
+      <stop offset="65%" stop-color="#d87544"/>
+      <stop offset="100%" stop-color="#733012"/>
+    </linearGradient>
+
+    <linearGradient id="gBlueReset" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4d94ff"/>
+      <stop offset="45%" stop-color="#1d6fe2"/>
+      <stop offset="100%" stop-color="#124ca3"/>
+    </linearGradient>
+    <linearGradient id="gRedStop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f25757"/>
+      <stop offset="45%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#991b1b"/>
+    </linearGradient>
+
+    <radialGradient id="gDialBezel" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#2c333c"/>
+      <stop offset="60%" stop-color="#15191f"/>
+      <stop offset="100%" stop-color="#0b0d10"/>
+    </radialGradient>
+    <radialGradient id="gDialFace" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#434d58"/>
+      <stop offset="100%" stop-color="#2a313a"/>
+    </radialGradient>
+
+    <radialGradient id="gXb5Bezel" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#5a6470"/>
+      <stop offset="55%" stop-color="#353d46"/>
+      <stop offset="100%" stop-color="#1c2127"/>
+    </radialGradient>
+    <radialGradient id="gBtnGreen" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#3de072"/>
+      <stop offset="55%" stop-color="#16a34a"/>
+      <stop offset="100%" stop-color="#0d6b30"/>
+    </radialGradient>
+    <radialGradient id="gBtnRed" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#f86363"/>
+      <stop offset="55%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#8f1818"/>
+    </radialGradient>
+    <radialGradient id="gBtnAmber" cx="36%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="55%" stop-color="#ea580c"/>
+      <stop offset="100%" stop-color="#9a3412"/>
+    </radialGradient>
+    <radialGradient id="gYellowCollar" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fef08a"/>
+      <stop offset="55%" stop-color="#facc15"/>
+      <stop offset="100%" stop-color="#ca8a04"/>
+    </radialGradient>
+
+    <linearGradient id="gDinSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dce1e7"/>
+      <stop offset="16%" stop-color="#eef1f5"/>
+      <stop offset="28%" stop-color="#b4bcc6"/>
+      <stop offset="55%" stop-color="#cfd6de"/>
+      <stop offset="85%" stop-color="#a2abb6"/>
+      <stop offset="100%" stop-color="#7f8894"/>
+    </linearGradient>
+    <linearGradient id="gDuctGrey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3e7ec"/>
+      <stop offset="50%" stop-color="#cfd5dc"/>
+      <stop offset="100%" stop-color="#b9c0ca"/>
+    </linearGradient>
+    <linearGradient id="gBoxShell" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaedf1"/>
+      <stop offset="100%" stop-color="#d2d7de"/>
+    </linearGradient>
+    <linearGradient id="gWagoGrey" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#cfd5dc"/>
+      <stop offset="50%" stop-color="#b8bfc7"/>
+      <stop offset="100%" stop-color="#9ea6b0"/>
+    </linearGradient>
+    <linearGradient id="gWagoBlue" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#22a7e8"/>
+      <stop offset="55%" stop-color="#0088cc"/>
+      <stop offset="100%" stop-color="#006aa0"/>
+    </linearGradient>
+    <linearGradient id="gWagoGreen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#37b84f"/>
+      <stop offset="60%" stop-color="#27943c"/>
+      <stop offset="100%" stop-color="#1b6e2b"/>
+    </linearGradient>
+    <linearGradient id="gWagoOrange" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="gMotorBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#64748b"/>
+      <stop offset="28%" stop-color="#4b5868"/>
+      <stop offset="72%" stop-color="#36414e"/>
+      <stop offset="100%" stop-color="#1f2730"/>
+    </linearGradient>
+    <linearGradient id="gShaftSteel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#94a3b8"/>
+      <stop offset="40%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+</defs>
+  <style>.term-outer{fill:#f8fafc;stroke:#1b1a17;stroke-width:1.5}.term-inner{fill:#475569}.tl{font-family:monospace;font-size:8.5px;font-weight:700;fill:#1b1a17}</style>
+  
+        <rect x="4" y="10" width="150" height="112" rx="6" fill="rgba(12,16,20,0.22)"/>
+        <rect x="2" y="7" width="150" height="112" rx="5" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.5"/>
+        <rect x="2" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
+        <rect x="146" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
+        <rect x="4" y="8" width="146" height="20" rx="3" fill="url(#gTesysDeck)"/>
+        <rect x="4" y="98" width="146" height="20" rx="3" fill="url(#gTesysDeck)"/>
+        
+          <rect x="5.5" y="9" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="17" cy="17.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="13.4" y1="17.5" x2="20.6" y2="17.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="17" y1="13.9" x2="17" y2="21.1" stroke="#475569" stroke-width="1.2"/>
+          <rect x="35.5" y="9" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="47" cy="17.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="43.4" y1="17.5" x2="50.6" y2="17.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="47" y1="13.9" x2="47" y2="21.1" stroke="#475569" stroke-width="1.2"/>
+          <rect x="65.5" y="9" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="77" cy="17.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="73.4" y1="17.5" x2="80.6" y2="17.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="77" y1="13.9" x2="77" y2="21.1" stroke="#475569" stroke-width="1.2"/>
+          <rect x="95.5" y="9" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="107" cy="17.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="103.4" y1="17.5" x2="110.6" y2="17.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="107" y1="13.9" x2="107" y2="21.1" stroke="#475569" stroke-width="1.2"/>
+          <rect x="125.5" y="9" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="137" cy="17.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="133.4" y1="17.5" x2="140.6" y2="17.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="137" y1="13.9" x2="137" y2="21.1" stroke="#475569" stroke-width="1.2"/>
+        
+          <rect x="5.5" y="100" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="17" cy="108.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="13.4" y1="108.5" x2="20.6" y2="108.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="17" y1="104.9" x2="17" y2="112.1" stroke="#475569" stroke-width="1.2"/>
+          <rect x="35.5" y="100" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="47" cy="108.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="43.4" y1="108.5" x2="50.6" y2="108.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="47" y1="104.9" x2="47" y2="112.1" stroke="#475569" stroke-width="1.2"/>
+          <rect x="65.5" y="100" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="77" cy="108.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="73.4" y1="108.5" x2="80.6" y2="108.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="77" y1="104.9" x2="77" y2="112.1" stroke="#475569" stroke-width="1.2"/>
+          <rect x="95.5" y="100" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="107" cy="108.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="103.4" y1="108.5" x2="110.6" y2="108.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="107" y1="104.9" x2="107" y2="112.1" stroke="#475569" stroke-width="1.2"/>
+          <rect x="125.5" y="100" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="137" cy="108.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="133.4" y1="108.5" x2="140.6" y2="108.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="137" y1="104.9" x2="137" y2="112.1" stroke="#475569" stroke-width="1.2"/>
+        
+          <rect x="30.5" y="8" width="3" height="19" rx="0.8" fill="#46505b"/>
+          <rect x="30.5" y="99" width="3" height="19" rx="0.8" fill="#46505b"/>
+          <rect x="60.5" y="8" width="3" height="19" rx="0.8" fill="#46505b"/>
+          <rect x="60.5" y="99" width="3" height="19" rx="0.8" fill="#46505b"/>
+          <rect x="90.5" y="8" width="3" height="19" rx="0.8" fill="#46505b"/>
+          <rect x="90.5" y="99" width="3" height="19" rx="0.8" fill="#46505b"/>
+          <rect x="120.5" y="8" width="3" height="19" rx="0.8" fill="#46505b"/>
+          <rect x="120.5" y="99" width="3" height="19" rx="0.8" fill="#46505b"/>
+        <text x="12" y="36" fill="#e8edf2" font-size="7" font-family="monospace" font-weight="800">AUXILIAIRE</text>
+        <text x="141" y="36" text-anchor="end" fill="#9aa4b0" font-size="5.6" font-family="monospace" font-weight="700">2 NO / 2 NF</text>
+
+        <rect x="9" y="39" width="136" height="46" rx="4.5" fill="url(#gTesysSmoke)" stroke="#0d1014" stroke-width="1.4"/>
+        <path d="M 10,43.5 Q 10,40 13.5,40 L 140.5,40 Q 144,40 144,43.5 L 144,52 L 10,52 Z" fill="#1e3a5f"/>
+        <line x1="12" y1="41.4" x2="142" y2="41.4" stroke="#93c5fd" stroke-width="0.8" opacity="0.55"/>
+        <text x="16" y="48.8" fill="#ffffff" font-size="7.8" font-weight="800" letter-spacing="0.2">RELAIS AUX.</text>
+        <rect x="110" y="41.5" width="31" height="9" rx="2" fill="#ffffff"/>
+        <text x="125.5" y="48.3" text-anchor="middle" fill="#111318" font-size="7.4" font-family="monospace" font-weight="900">KA1</text>
+
+        <rect x="12" y="53" width="130" height="30" rx="2.5" fill="#14181d" stroke="#2c353f" stroke-width="0.8"/>
+        <text x="17" y="62.5" fill="#d2dae2" font-size="6.4" font-weight="700">Contacts</text>
+        <text x="17" y="71.5" fill="#94a3b8" font-size="5.6" font-family="monospace" font-weight="800">REPOS</text>
+        <text x="17" y="79" fill="#64748b" font-size="5.3" font-family="monospace">A1–A2</text>
+
+        <g class="comp-action-btn" data-action="contactor-test" data-comp="KA1">
+          <title>Plongeur KA1 — Maintenir (ou Maj+clic) pour actionner mécaniquement les contacts hors tension</title>
+          <rect x="74" y="56" width="64" height="24" rx="2.8" fill="#0a0d10" stroke="#3b4550" stroke-width="1"/>
+          <rect x="77" y="58.2" width="58" height="19.5" rx="2.2"
+            fill="#3c4652"
+            stroke="#1c2228" stroke-width="1"/>
+          <line x1="84" y1="67.5" x2="128" y2="67.5" stroke="#1f252c" stroke-width="1.3"/>
+          <text x="106" y="65.8" text-anchor="middle" fill="#d4dce4" font-size="6.1" font-family="monospace" font-weight="900">OUVERT</text>
+        </g>
+
+        <text x="77" y="94" text-anchor="middle" fill="#cbd5e1" font-size="5.2" font-family="monospace" font-weight="700">13-14 NO / 21-22 NF / 31-32 NF / 43-44 NO</text>
+      
+  
+        <g class="term-group" data-id="KA1.A1">
+          <title>KA1.A1</title>
+          <circle class="term-hit" cx="17" cy="12" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="17" cy="12" r="6.8"/>
+          <circle class="term-inner" cx="17" cy="12" r="3.6"/>
+          <text class="tl" x="17" y="1" text-anchor="middle">A1</text>
+        </g>
+      
+        <g class="term-group" data-id="KA1.13">
+          <title>KA1.13</title>
+          <circle class="term-hit" cx="47" cy="12" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="47" cy="12" r="6.8"/>
+          <circle class="term-inner" cx="47" cy="12" r="3.6"/>
+          <text class="tl" x="47" y="1" text-anchor="middle">13</text>
+        </g>
+      
+        <g class="term-group" data-id="KA1.21">
+          <title>KA1.21</title>
+          <circle class="term-hit" cx="77" cy="12" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="77" cy="12" r="6.8"/>
+          <circle class="term-inner" cx="77" cy="12" r="3.6"/>
+          <text class="tl" x="77" y="1" text-anchor="middle">21</text>
+        </g>
+      
+        <g class="term-group" data-id="KA1.31">
+          <title>KA1.31</title>
+          <circle class="term-hit" cx="107" cy="12" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="107" cy="12" r="6.8"/>
+          <circle class="term-inner" cx="107" cy="12" r="3.6"/>
+          <text class="tl" x="107" y="1" text-anchor="middle">31</text>
+        </g>
+      
+        <g class="term-group" data-id="KA1.43">
+          <title>KA1.43</title>
+          <circle class="term-hit" cx="137" cy="12" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="137" cy="12" r="6.8"/>
+          <circle class="term-inner" cx="137" cy="12" r="3.6"/>
+          <text class="tl" x="137" y="1" text-anchor="middle">43</text>
+        </g>
+      
+        <g class="term-group" data-id="KA1.A2">
+          <title>KA1.A2</title>
+          <circle class="term-hit" cx="17" cy="114" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="17" cy="114" r="6.8"/>
+          <circle class="term-inner" cx="17" cy="114" r="3.6"/>
+          <text class="tl" x="17" y="132" text-anchor="middle">A2</text>
+        </g>
+      
+        <g class="term-group" data-id="KA1.14">
+          <title>KA1.14</title>
+          <circle class="term-hit" cx="47" cy="114" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="47" cy="114" r="6.8"/>
+          <circle class="term-inner" cx="47" cy="114" r="3.6"/>
+          <text class="tl" x="47" y="132" text-anchor="middle">14</text>
+        </g>
+      
+        <g class="term-group" data-id="KA1.22">
+          <title>KA1.22</title>
+          <circle class="term-hit" cx="77" cy="114" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="77" cy="114" r="6.8"/>
+          <circle class="term-inner" cx="77" cy="114" r="3.6"/>
+          <text class="tl" x="77" y="132" text-anchor="middle">22</text>
+        </g>
+      
+        <g class="term-group" data-id="KA1.32">
+          <title>KA1.32</title>
+          <circle class="term-hit" cx="107" cy="114" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="107" cy="114" r="6.8"/>
+          <circle class="term-inner" cx="107" cy="114" r="3.6"/>
+          <text class="tl" x="107" y="132" text-anchor="middle">32</text>
+        </g>
+      
+        <g class="term-group" data-id="KA1.44">
+          <title>KA1.44</title>
+          <circle class="term-hit" cx="137" cy="114" r="10.5" fill="transparent"/>
+          <circle class="term-outer" cx="137" cy="114" r="6.8"/>
+          <circle class="term-inner" cx="137" cy="114" r="3.6"/>
+          <text class="tl" x="137" y="132" text-anchor="middle">44</text>
+        </g>
+      
+</svg>

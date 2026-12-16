@@ -90,8 +90,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js?v=admin6";
-import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin6";
+import { initAdminMode } from "./admin-mode.js?v=admin7";
+import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin7";
 
 export { DUCTS, INDUS_CATALOG };
 
@@ -180,6 +180,14 @@ class IndusEngine {
           union(T("33"), T("34"));
         } else {
           union(T("21"), T("22"));
+        }
+      } else if (c.type === "aux_relay") {
+        if (c.on || c.manualPush) {
+          union(T("13"), T("14"));
+          union(T("43"), T("44"));
+        } else {
+          union(T("21"), T("22"));
+          union(T("31"), T("32"));
         }
       } else if (c.type === "timer") {
         if (c.timedOut) {
@@ -298,7 +306,7 @@ class IndusEngine {
         } else {
           const prevOn = !!c.on;
           c.on = energized;
-          if (c.type === "contactor" && prevOn !== energized) {
+          if ((c.type === "contactor" || c.type === "aux_relay") && prevOn !== energized) {
             playIndusSound(energized ? "contactor_on" : "contactor_off");
           }
         }
@@ -856,9 +864,11 @@ export function initIndusWorkbench({
       .join("");
 
     document.querySelectorAll(".term-group").forEach((tg) => {
-      tg.classList.toggle("is-pending", pendingTerm === tg.dataset.id);
-      tg.classList.toggle("is-probe-a", meterMode && probeA === tg.dataset.id);
-      tg.classList.toggle("is-probe-b", meterMode && probeB === tg.dataset.id);
+      const tid = tg.dataset.id;
+      tg.classList.toggle("is-pending", pendingTerm === tid);
+      tg.classList.toggle("is-probe-a", meterMode && probeA === tid);
+      tg.classList.toggle("is-probe-b", meterMode && probeB === tid);
+      tg.classList.toggle("is-full", countWiresAtTerm(tid) >= MAX_WIRES_PER_TERM);
     });
 
     const wc = $("wire-count");
@@ -870,11 +880,31 @@ export function initIndusWorkbench({
     renderRightFolio();
   }
 
+  const MAX_WIRES_PER_TERM = 2;
+
+  function countWiresAtTerm(termId) {
+    let n = 0;
+    for (const w of eng.wires) {
+      if (w.a === termId || w.b === termId) n += 1;
+    }
+    return n;
+  }
+
   function addWireBetween(a, b) {
     if (!a || !b || a === b) return;
     if (isLockedByPower()) return;
     const exists = eng.wires.some((w) => (w.a === a && w.b === b) || (w.a === b && w.b === a));
     if (exists) return;
+    if (countWiresAtTerm(a) >= MAX_WIRES_PER_TERM) {
+      playIndusSound("click");
+      showMsg(`Maximum 2 branchements par borne : ${a} est déjà complet.`);
+      return;
+    }
+    if (countWiresAtTerm(b) >= MAX_WIRES_PER_TERM) {
+      playIndusSound("click");
+      showMsg(`Maximum 2 branchements par borne : ${b} est déjà complet.`);
+      return;
+    }
     const idx = eng.wires.length;
     const pts = computeDuctRoute(pos[a], pos[b], termDir[a] || "u", termDir[b] || "u", idx);
     eng.wires.push({ a, b, color: wireCol, pts, custom: false });
@@ -947,6 +977,11 @@ export function initIndusWorkbench({
         addContact(T("13"), T("14"), c.id, "NO", "13", "14");
         addContact(T("33"), T("34"), c.id, "NO", "33", "34");
         addContact(T("21"), T("22"), c.id, "NF", "21", "22");
+      } else if (c.type === "aux_relay") {
+        addContact(T("13"), T("14"), c.id, "NO", "13", "14");
+        addContact(T("43"), T("44"), c.id, "NO", "43", "44");
+        addContact(T("21"), T("22"), c.id, "NF", "21", "22");
+        addContact(T("31"), T("32"), c.id, "NF", "31", "32");
       } else if (c.type === "timer") {
         addContact(T("55"), T("56"), c.id, "TNF", "55", "56");
         addContact(T("67"), T("68"), c.id, "TNO", "67", "68");
@@ -1284,7 +1319,7 @@ export function initIndusWorkbench({
         let closed = false;
         if (srcComp) {
           if (srcComp.type === "btn" || srcComp.type === "au") closed = srcComp.no ? !!srcComp.pressed : !srcComp.pressed;
-          else if (srcComp.type === "contactor") closed = isNF ? !(srcComp.on || srcComp.manualPush) : !!(srcComp.on || srcComp.manualPush);
+          else if (srcComp.type === "contactor" || srcComp.type === "aux_relay") closed = isNF ? !(srcComp.on || srcComp.manualPush) : !!(srcComp.on || srcComp.manualPush);
           else if (srcComp.type === "timer") closed = isNF ? !srcComp.timedOut : !!srcComp.timedOut;
           else if (srcComp.type === "thermal") closed = isNF ? !srcComp.tripped : !!srcComp.tripped;
         }
@@ -1436,7 +1471,7 @@ export function initIndusWorkbench({
       y = 117;
     } else {
 
-      const din2 = eng.comps.filter((k) => k.type === "contactor" || k.type === "timer" || k.type === "thermal").length;
+      const din2 = eng.comps.filter((k) => k.type === "contactor" || k.type === "aux_relay" || k.type === "timer" || k.type === "thermal").length;
       x = 412 + (din2 % 4) * 155;
       y = 327;
     }
@@ -1762,6 +1797,14 @@ export function initIndusWorkbench({
         drawWires();
         return;
       }
+      if (isLockedByPower()) return;
+      if (countWiresAtTerm(tg.dataset.id) >= MAX_WIRES_PER_TERM) {
+        pendingTerm = null;
+        playIndusSound("click");
+        showMsg(`Maximum 2 branchements par borne : ${tg.dataset.id} est déjà complet.`);
+        drawWires();
+        return;
+      }
       dragTerm = tg.dataset.id;
       dragTermMoved = false;
       tmpWire = document.createElementNS(NS, "path");
@@ -2022,7 +2065,7 @@ export function initIndusWorkbench({
           let y = Math.round((p.y - G.h / 2) / 4) * 4;
 
           if ((comp.type === "diff" || comp.type === "mcb") && Math.abs(y + G.h / 2 - 178) < 48) y = 117;
-          if ((comp.type === "contactor" || comp.type === "timer" || comp.type === "thermal") && Math.abs(y + G.h / 2 - 390) < 55) y = 327;
+          if ((comp.type === "contactor" || comp.type === "aux_relay" || comp.type === "timer" || comp.type === "thermal") && Math.abs(y + G.h / 2 - 390) < 55) y = 327;
           eng.comps.push(comp);
           selectedCompId = comp.id;
           placeComp(comp, x, y);
@@ -2656,6 +2699,7 @@ export function initIndusWorkbench({
     const tips = document.querySelector(".erea-palette__tips");
     if (tips) {
       tips.innerHTML = `
+        <div><b>Bornes</b> : 2 branchements maximum par borne</div>
         <div><b>Câble</b> : clic gauche couper — clic droit angles 90°</div>
         <div><b>R</b> pivoter — <b>Ctrl+Z / Ctrl+Y</b> annuler / rétablir</div>
       `;

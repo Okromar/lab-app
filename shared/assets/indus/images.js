@@ -526,6 +526,75 @@ export function buildIndusDrawers(eng) {
       `;
     },
 
+    aux_relay: (c) => {
+      const on = !!c.on;
+      const man = !!c.manualPush;
+      const active = on || man;
+      const xs = [17, 47, 77, 107, 137];
+      const topScrews = xs
+        .map(
+          (x) => `
+          <rect x="${x - 11.5}" y="9" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="${x}" cy="17.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="${x - 3.6}" y1="17.5" x2="${x + 3.6}" y2="17.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="${x}" y1="13.9" x2="${x}" y2="21.1" stroke="#475569" stroke-width="1.2"/>`
+        )
+        .join("");
+      const botScrews = xs
+        .map(
+          (x) => `
+          <rect x="${x - 11.5}" y="100" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
+          <circle cx="${x}" cy="108.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
+          <line x1="${x - 3.6}" y1="108.5" x2="${x + 3.6}" y2="108.5" stroke="#475569" stroke-width="1.2"/>
+          <line x1="${x}" y1="104.9" x2="${x}" y2="112.1" stroke="#475569" stroke-width="1.2"/>`
+        )
+        .join("");
+      const fins = [32, 62, 92, 122]
+        .map(
+          (x) => `
+          <rect x="${x - 1.5}" y="8" width="3" height="19" rx="0.8" fill="#46505b"/>
+          <rect x="${x - 1.5}" y="99" width="3" height="19" rx="0.8" fill="#46505b"/>`
+        )
+        .join("");
+      return `
+        <rect x="4" y="10" width="150" height="112" rx="6" fill="rgba(12,16,20,0.22)"/>
+        <rect x="2" y="7" width="150" height="112" rx="5" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.5"/>
+        <rect x="2" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
+        <rect x="146" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
+        <rect x="4" y="8" width="146" height="20" rx="3" fill="url(#gTesysDeck)"/>
+        <rect x="4" y="98" width="146" height="20" rx="3" fill="url(#gTesysDeck)"/>
+        ${topScrews}
+        ${botScrews}
+        ${fins}
+        <text x="12" y="36" fill="#e8edf2" font-size="7" font-family="monospace" font-weight="800">AUXILIAIRE</text>
+        <text x="141" y="36" text-anchor="end" fill="#9aa4b0" font-size="5.6" font-family="monospace" font-weight="700">2 NO / 2 NF</text>
+
+        <rect x="9" y="39" width="136" height="46" rx="4.5" fill="url(#gTesysSmoke)" stroke="#0d1014" stroke-width="1.4"/>
+        <path d="M 10,43.5 Q 10,40 13.5,40 L 140.5,40 Q 144,40 144,43.5 L 144,52 L 10,52 Z" fill="#1e3a5f"/>
+        <line x1="12" y1="41.4" x2="142" y2="41.4" stroke="#93c5fd" stroke-width="0.8" opacity="0.55"/>
+        <text x="16" y="48.8" fill="#ffffff" font-size="7.8" font-weight="800" letter-spacing="0.2">RELAIS AUX.</text>
+        <rect x="110" y="41.5" width="31" height="9" rx="2" fill="#ffffff"/>
+        <text x="125.5" y="48.3" text-anchor="middle" fill="#111318" font-size="7.4" font-family="monospace" font-weight="900">${c.id}</text>
+
+        <rect x="12" y="53" width="130" height="30" rx="2.5" fill="#14181d" stroke="#2c353f" stroke-width="0.8"/>
+        <text x="17" y="62.5" fill="#d2dae2" font-size="6.4" font-weight="700">Contacts</text>
+        <text x="17" y="71.5" fill="${on ? "#34d399" : man ? "#fbbf24" : "#94a3b8"}" font-size="5.6" font-family="monospace" font-weight="800">${on ? "BOBINE ON" : man ? "TEST MANUEL" : "REPOS"}</text>
+        <text x="17" y="79" fill="#64748b" font-size="5.3" font-family="monospace">A1–A2</text>
+
+        <g class="comp-action-btn" data-action="contactor-test" data-comp="${c.id}">
+          <title>Plongeur ${c.id} — Maintenir (ou Maj+clic) pour actionner mécaniquement les contacts hors tension</title>
+          <rect x="74" y="56" width="64" height="24" rx="2.8" fill="#0a0d10" stroke="${active ? (on ? "#0f6b5e" : "#f59e0b") : "#3b4550"}" stroke-width="1"/>
+          <rect x="${active ? 80 : 77}" y="${active ? 60 : 58.2}" width="${active ? 52 : 58}" height="${active ? 16 : 19.5}" rx="2.2"
+            fill="${on ? "url(#gTesysGreen)" : man ? "url(#gWagoOrange)" : "#3c4652"}"
+            stroke="${active ? "#064e3b" : "#1c2228"}" stroke-width="1"/>
+          <line x1="84" y1="${active ? 68 : 67.5}" x2="128" y2="${active ? 68 : 67.5}" stroke="${active ? "rgba(0,0,0,0.35)" : "#1f252c"}" stroke-width="1.3"/>
+          <text x="106" y="${active ? 66.4 : 65.8}" text-anchor="middle" fill="${active ? "#ffffff" : "#d4dce4"}" font-size="6.1" font-family="monospace" font-weight="900">${on ? "COLLÉ" : man ? "TEST" : "OUVERT"}</text>
+        </g>
+
+        <text x="77" y="94" text-anchor="middle" fill="#cbd5e1" font-size="5.2" font-family="monospace" font-weight="700">13-14 NO / 21-22 NF / 31-32 NF / 43-44 NO</text>
+      `;
+    },
+
     timer: (c) => {
       const on = !!c.on;
       const done = !!c.timedOut;

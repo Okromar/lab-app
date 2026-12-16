@@ -242,6 +242,16 @@
   opacity: 0.9;
 }
 
+.term-group.is-full .term-outer {
+  stroke: #b45309;
+  stroke-width: 2px;
+  fill: #fef3c7;
+}
+
+.term-group.is-full .term-inner {
+  fill: #b45309;
+}
+
 .tb-bridge-slot:hover .tb-bridge-hint {
   fill: #f97316;
   opacity: 0.95;
