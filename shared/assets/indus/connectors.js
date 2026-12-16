@@ -48,6 +48,18 @@ export const INDUS_CATALOG = [
       }),
   },
   {
+    key: "aux_relay",
+    cat: "din",
+    name: "Relais Auxiliaire",
+    desc: "KA, A1-A2, 13-14, 21-22, 31-32, 43-44",
+    prefix: "KA",
+    create: (id) =>
+      C(id, "aux_relay", ["A1", "13", "21", "31", "43", "A2", "14", "22", "32", "44"], {
+        coils: [["A1", "A2"]],
+        on: false,
+      }),
+  },
+  {
     key: "timer",
     cat: "din",
     name: "Temporisateur",
@@ -158,6 +170,23 @@ export function geo(c) {
           ["14", 50, 114, "d"],
           ["22", 82, 114, "d"],
           ["34", 114, 114, "d"],
+        ],
+      };
+    case "aux_relay":
+      return {
+        w: 154,
+        h: 126,
+        t: [
+          ["A1", 17, 12, "u"],
+          ["13", 47, 12, "u"],
+          ["21", 77, 12, "u"],
+          ["31", 107, 12, "u"],
+          ["43", 137, 12, "u"],
+          ["A2", 17, 114, "d"],
+          ["14", 47, 114, "d"],
+          ["22", 77, 114, "d"],
+          ["32", 107, 114, "d"],
+          ["44", 137, 114, "d"],
         ],
       };
     case "timer":
