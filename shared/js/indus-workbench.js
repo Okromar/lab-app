@@ -90,8 +90,8 @@ import {
   exportFolioSvg,
   printFolioSheet,
 } from "./workbench-tools.js";
-import { initAdminMode } from "./admin-mode.js?v=admin7";
-import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin7";
+import { initAdminMode } from "./admin-mode.js?v=admin8";
+import { INDUS_ADMIN_PRESETS } from "./admin-presets.js?v=admin8";
 
 export { DUCTS, INDUS_CATALOG };
 
@@ -178,16 +178,16 @@ class IndusEngine {
         if (c.on || c.manualPush) {
           union(T("13"), T("14"));
           union(T("33"), T("34"));
+          if (c.hasAux) {
+            union(T("53"), T("54"));
+            union(T("83"), T("84"));
+          }
         } else {
           union(T("21"), T("22"));
-        }
-      } else if (c.type === "aux_relay") {
-        if (c.on || c.manualPush) {
-          union(T("13"), T("14"));
-          union(T("43"), T("44"));
-        } else {
-          union(T("21"), T("22"));
-          union(T("31"), T("32"));
+          if (c.hasAux) {
+            union(T("61"), T("62"));
+            union(T("71"), T("72"));
+          }
         }
       } else if (c.type === "timer") {
         if (c.timedOut) {
@@ -306,7 +306,7 @@ class IndusEngine {
         } else {
           const prevOn = !!c.on;
           c.on = energized;
-          if ((c.type === "contactor" || c.type === "aux_relay") && prevOn !== energized) {
+          if (c.type === "contactor" && prevOn !== energized) {
             playIndusSound(energized ? "contactor_on" : "contactor_off");
           }
         }
@@ -632,6 +632,7 @@ export function initIndusWorkbench({
       c.bridges ? Object.keys(c.bridges).filter((k) => c.bridges[k]).join(",") : "",
       c.openKnives ? Object.keys(c.openKnives).filter((k) => c.openKnives[k]).join(",") : "",
       c.liveMap ? Object.values(c.liveMap).join("") : "",
+      c.hasAux ? 1 : 0,
       c.id,
     ].join("|");
   }
@@ -977,11 +978,12 @@ export function initIndusWorkbench({
         addContact(T("13"), T("14"), c.id, "NO", "13", "14");
         addContact(T("33"), T("34"), c.id, "NO", "33", "34");
         addContact(T("21"), T("22"), c.id, "NF", "21", "22");
-      } else if (c.type === "aux_relay") {
-        addContact(T("13"), T("14"), c.id, "NO", "13", "14");
-        addContact(T("43"), T("44"), c.id, "NO", "43", "44");
-        addContact(T("21"), T("22"), c.id, "NF", "21", "22");
-        addContact(T("31"), T("32"), c.id, "NF", "31", "32");
+        if (c.hasAux) {
+          addContact(T("53"), T("54"), c.id, "NO", "53", "54");
+          addContact(T("83"), T("84"), c.id, "NO", "83", "84");
+          addContact(T("61"), T("62"), c.id, "NF", "61", "62");
+          addContact(T("71"), T("72"), c.id, "NF", "71", "72");
+        }
       } else if (c.type === "timer") {
         addContact(T("55"), T("56"), c.id, "TNF", "55", "56");
         addContact(T("67"), T("68"), c.id, "TNO", "67", "68");
@@ -1319,7 +1321,7 @@ export function initIndusWorkbench({
         let closed = false;
         if (srcComp) {
           if (srcComp.type === "btn" || srcComp.type === "au") closed = srcComp.no ? !!srcComp.pressed : !srcComp.pressed;
-          else if (srcComp.type === "contactor" || srcComp.type === "aux_relay") closed = isNF ? !(srcComp.on || srcComp.manualPush) : !!(srcComp.on || srcComp.manualPush);
+          else if (srcComp.type === "contactor") closed = isNF ? !(srcComp.on || srcComp.manualPush) : !!(srcComp.on || srcComp.manualPush);
           else if (srcComp.type === "timer") closed = isNF ? !srcComp.timedOut : !!srcComp.timedOut;
           else if (srcComp.type === "thermal") closed = isNF ? !srcComp.tripped : !!srcComp.tripped;
         }
@@ -1454,8 +1456,72 @@ export function initIndusWorkbench({
   let activeCat = "all";
   let autoCount = 0;
 
+  const AUX_TERM_LIST = ["53", "61", "71", "83", "54", "62", "72", "84"];
+
+  function refreshCompNode(comp) {
+    if (comp.g) comp.g.remove();
+    for (const t of AUX_TERM_LIST) {
+      delete pos[`${comp.id}.${t}`];
+      delete termDir[`${comp.id}.${t}`];
+    }
+    placeComp(comp, comp.x, comp.y);
+  }
+
+  function findContactorAtPoint(px, py) {
+    for (const k of eng.comps) {
+      if (k.type !== "contactor") continue;
+      const G = k.G || geo(k);
+      if (px >= k.x - 18 && px <= k.x + G.w + 18 && py >= k.y - 18 && py <= k.y + G.h + 18) {
+        return k;
+      }
+    }
+    return null;
+  }
+
+  function attachAuxToContactor(comp) {
+    if (isLockedByPower()) return;
+    if (!comp || comp.type !== "contactor") return;
+    if (comp.hasAux) {
+      showMsg(`${comp.id} possède déjà un bloc auxiliaire.`);
+      return;
+    }
+    comp.hasAux = true;
+    comp.terms = ["A1", "13", "21", "33", "A2", "14", "22", "34", ...AUX_TERM_LIST];
+    selectedCompId = comp.id;
+    refreshCompNode(comp);
+    playIndusSound("contactor_on");
+    showMsg(`Bloc auxiliaire clipsé sur ${comp.id} (53-54, 61-62, 71-72, 83-84).`);
+    drawWires();
+  }
+
+  function detachAuxFromContactor(comp) {
+    if (isLockedByPower()) return;
+    if (!comp || comp.type !== "contactor" || !comp.hasAux) return;
+    comp.hasAux = false;
+    comp.terms = ["A1", "13", "21", "33", "A2", "14", "22", "34"];
+    const auxIds = new Set(AUX_TERM_LIST.map((t) => `${comp.id}.${t}`));
+    eng.wires = eng.wires.filter((w) => !auxIds.has(w.a) && !auxIds.has(w.b));
+    if (pendingTerm && auxIds.has(pendingTerm)) pendingTerm = null;
+    refreshCompNode(comp);
+    playIndusSound("contactor_off");
+    showMsg(`Bloc auxiliaire retiré de ${comp.id}.`);
+    drawWires();
+  }
+
   function smartPlaceFromPalette(item) {
     if (isLockedByPower()) return;
+    if (item.attachTo === "contactor") {
+      const sel = eng.comps.find((k) => k.id === selectedCompId && k.type === "contactor" && !k.hasAux);
+      const target = sel || eng.comps.find((k) => k.type === "contactor" && !k.hasAux);
+      if (target) {
+        attachAuxToContactor(target);
+      } else if (eng.comps.some((k) => k.type === "contactor")) {
+        showMsg("Tous les contacteurs ont déjà un bloc auxiliaire.");
+      } else {
+        showMsg("Placez d'abord un contacteur (KM) sur le rail.");
+      }
+      return;
+    }
     const { id, num } = nextUniqueId(item.prefix);
     const comp = item.create(id, num);
     const G = geo(comp);
@@ -1471,7 +1537,7 @@ export function initIndusWorkbench({
       y = 117;
     } else {
 
-      const din2 = eng.comps.filter((k) => k.type === "contactor" || k.type === "aux_relay" || k.type === "timer" || k.type === "thermal").length;
+      const din2 = eng.comps.filter((k) => k.type === "contactor" || k.type === "timer" || k.type === "thermal").length;
       x = 412 + (din2 % 4) * 155;
       y = 327;
     }
@@ -1685,6 +1751,8 @@ export function initIndusWorkbench({
         comp.closed = !comp.closed;
         if (comp.closed) comp._testTripped = false;
         playIndusSound("breaker");
+      } else if (action === "aux-remove") {
+        detachAuxFromContactor(comp);
       } else if (action === "contactor-test") {
         if (e.shiftKey) {
           comp.manualPush = !comp.manualPush;
@@ -2061,15 +2129,24 @@ export function initIndusWorkbench({
         const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
         if (inside && !isLockedByPower()) {
           const p = svgPt(e);
-          let x = Math.round((p.x - G.w / 2) / 4) * 4;
-          let y = Math.round((p.y - G.h / 2) / 4) * 4;
+          if (item.attachTo === "contactor") {
+            const target = findContactorAtPoint(p.x, p.y);
+            if (target) {
+              attachAuxToContactor(target);
+            } else {
+              showMsg("Déposez le bloc auxiliaire directement sur un contacteur (KM).");
+            }
+          } else {
+            let x = Math.round((p.x - G.w / 2) / 4) * 4;
+            let y = Math.round((p.y - G.h / 2) / 4) * 4;
 
-          if ((comp.type === "diff" || comp.type === "mcb") && Math.abs(y + G.h / 2 - 178) < 48) y = 117;
-          if ((comp.type === "contactor" || comp.type === "aux_relay" || comp.type === "timer" || comp.type === "thermal") && Math.abs(y + G.h / 2 - 390) < 55) y = 327;
-          eng.comps.push(comp);
-          selectedCompId = comp.id;
-          placeComp(comp, x, y);
-          drawWires();
+            if ((comp.type === "diff" || comp.type === "mcb") && Math.abs(y + G.h / 2 - 178) < 48) y = 117;
+            if ((comp.type === "contactor" || comp.type === "timer" || comp.type === "thermal") && Math.abs(y + G.h / 2 - 390) < 55) y = 327;
+            eng.comps.push(comp);
+            selectedCompId = comp.id;
+            placeComp(comp, x, y);
+            drawWires();
+          }
         }
       }
     }
@@ -2504,6 +2581,7 @@ export function initIndusWorkbench({
           closed: c.closed,
           irSetting: c.irSetting,
           resetMode: c.resetMode,
+          hasAux: !!c.hasAux,
         })),
       borniers: Object.fromEntries(
         eng.comps
@@ -2560,6 +2638,7 @@ export function initIndusWorkbench({
         closed: sc.closed ?? true,
         irSetting: sc.irSetting,
         resetMode: sc.resetMode,
+        hasAux: !!sc.hasAux,
         on: false,
         pressed: false,
         tripped: false,

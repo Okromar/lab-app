@@ -523,75 +523,75 @@ export function buildIndusDrawers(eng) {
         <rect x="16.2" y="91.8" width="1.6" height="1.6" fill="#1b2026"/>
         <rect x="18.3" y="93.5" width="1.5" height="1.8" fill="#1b2026"/>
         <text x="76" y="94" text-anchor="middle" fill="#cbd5e1" font-size="5.4" font-family="monospace" font-weight="700">13-14 NO / 21-22 NC / 33-34 NO</text>
+        ${
+          c.hasAux
+            ? (() => {
+                const axs = [
+                  ["53", "54", "NO", 24],
+                  ["61", "62", "NF", 52],
+                  ["71", "72", "NF", 80],
+                  ["83", "84", "NO", 108],
+                ];
+                const auxCols = axs
+                  .map(
+                    ([tTop, tBot, kind, ax]) => `
+                    <rect x="${ax - 11}" y="36" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+                    <text x="${ax}" y="34" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">${tTop}</text>
+                    <rect x="${ax - 11}" y="74" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+                    <text x="${ax}" y="97" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">${tBot}</text>
+                    <text x="${ax}" y="58.6" text-anchor="middle" fill="${kind === "NO" ? "#93c5fd" : "#fcd34d"}" font-size="4.7" font-family="monospace" font-weight="800">${kind}</text>`
+                  )
+                  .join("");
+                return `
+                  <rect x="8" y="28" width="118" height="74" rx="5" fill="rgba(0,0,0,0.34)"/>
+                  <rect x="7" y="26" width="118" height="74" rx="4.5" fill="#252c35" stroke="#0f172a" stroke-width="1.3"/>
+                  <rect x="9" y="27.5" width="114" height="7.5" rx="2" fill="#1e3a5f"/>
+                  <rect x="9" y="90.5" width="114" height="8" rx="2" fill="#1e293b"/>
+                  <rect x="10" y="53" width="112" height="20" rx="2.5" fill="#14181d" stroke="#334155" stroke-width="0.8"/>
+                  ${auxCols}
+                  <text x="15" y="69" fill="#e2e8f0" font-size="6.3" font-family="monospace" font-weight="800">AUX ${c.id}</text>
+                  <g class="comp-action-btn" data-action="contactor-test" data-comp="${c.id}">
+                    <title>Plongeur ${c.id} + Auxiliaire — Maintenir (ou Maj+clic) pour tester les contacts</title>
+                    <rect x="57" y="59.8" width="44" height="11.4" rx="2" fill="${on ? "url(#gTesysGreen)" : man ? "url(#gWagoOrange)" : "#3c4652"}" stroke="${active ? "#064e3b" : "#1c2228"}" stroke-width="0.8"/>
+                    <text x="79" y="67.5" text-anchor="middle" fill="${active ? "#ffffff" : "#e2e8f0"}" font-size="5.6" font-family="monospace" font-weight="900">${on ? "COLLÉ" : man ? "TEST" : "OUVERT"}</text>
+                  </g>
+                  <g class="comp-action-btn" data-action="aux-remove" data-comp="${c.id}">
+                    <title>Retirer le bloc auxiliaire de ${c.id}</title>
+                    <rect x="105" y="59.8" width="14" height="11.4" rx="2" fill="#334155" stroke="#475569" stroke-width="0.7"/>
+                    <text x="112" y="67.7" text-anchor="middle" fill="#f8fafc" font-size="8" font-family="sans-serif" font-weight="700">&times;</text>
+                  </g>
+                `;
+              })()
+            : ""
+        }
       `;
     },
 
-    aux_relay: (c) => {
-      const on = !!c.on;
-      const man = !!c.manualPush;
-      const active = on || man;
-      const xs = [17, 47, 77, 107, 137];
-      const topScrews = xs
+    aux_block: () => {
+      const axs = [
+        ["53", "54", "NO", 17],
+        ["61", "62", "NF", 45],
+        ["71", "72", "NF", 73],
+        ["83", "84", "NO", 101],
+      ];
+      const cols = axs
         .map(
-          (x) => `
-          <rect x="${x - 11.5}" y="9" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
-          <circle cx="${x}" cy="17.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
-          <line x1="${x - 3.6}" y1="17.5" x2="${x + 3.6}" y2="17.5" stroke="#475569" stroke-width="1.2"/>
-          <line x1="${x}" y1="13.9" x2="${x}" y2="21.1" stroke="#475569" stroke-width="1.2"/>`
-        )
-        .join("");
-      const botScrews = xs
-        .map(
-          (x) => `
-          <rect x="${x - 11.5}" y="100" width="23" height="17" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.9"/>
-          <circle cx="${x}" cy="108.5" r="6" fill="url(#gScrewSteel)" stroke="#475569" stroke-width="0.7"/>
-          <line x1="${x - 3.6}" y1="108.5" x2="${x + 3.6}" y2="108.5" stroke="#475569" stroke-width="1.2"/>
-          <line x1="${x}" y1="104.9" x2="${x}" y2="112.1" stroke="#475569" stroke-width="1.2"/>`
-        )
-        .join("");
-      const fins = [32, 62, 92, 122]
-        .map(
-          (x) => `
-          <rect x="${x - 1.5}" y="8" width="3" height="19" rx="0.8" fill="#46505b"/>
-          <rect x="${x - 1.5}" y="99" width="3" height="19" rx="0.8" fill="#46505b"/>`
+          ([tTop, tBot, kind, ax]) => `
+          <rect x="${ax - 11}" y="10" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+          <text x="${ax}" y="8" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">${tTop}</text>
+          <rect x="${ax - 11}" y="48" width="22" height="16" rx="2" fill="#1b2026" stroke="#0d1014" stroke-width="0.8"/>
+          <text x="${ax}" y="71" text-anchor="middle" fill="#f1f5f9" font-size="6.4" font-family="monospace" font-weight="800">${tBot}</text>
+          <text x="${ax}" y="33" text-anchor="middle" fill="${kind === "NO" ? "#93c5fd" : "#fcd34d"}" font-size="4.8" font-family="monospace" font-weight="800">${kind}</text>`
         )
         .join("");
       return `
-        <rect x="4" y="10" width="150" height="112" rx="6" fill="rgba(12,16,20,0.22)"/>
-        <rect x="2" y="7" width="150" height="112" rx="5" fill="url(#gTesysBody)" stroke="#14181d" stroke-width="1.5"/>
-        <rect x="2" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
-        <rect x="146" y="28" width="6" height="70" fill="#262d34" stroke="#181c20" stroke-width="0.7"/>
-        <rect x="4" y="8" width="146" height="20" rx="3" fill="url(#gTesysDeck)"/>
-        <rect x="4" y="98" width="146" height="20" rx="3" fill="url(#gTesysDeck)"/>
-        ${topScrews}
-        ${botScrews}
-        ${fins}
-        <text x="12" y="36" fill="#e8edf2" font-size="7" font-family="monospace" font-weight="800">AUXILIAIRE</text>
-        <text x="141" y="36" text-anchor="end" fill="#9aa4b0" font-size="5.6" font-family="monospace" font-weight="700">2 NO / 2 NF</text>
-
-        <rect x="9" y="39" width="136" height="46" rx="4.5" fill="url(#gTesysSmoke)" stroke="#0d1014" stroke-width="1.4"/>
-        <path d="M 10,43.5 Q 10,40 13.5,40 L 140.5,40 Q 144,40 144,43.5 L 144,52 L 10,52 Z" fill="#1e3a5f"/>
-        <line x1="12" y1="41.4" x2="142" y2="41.4" stroke="#93c5fd" stroke-width="0.8" opacity="0.55"/>
-        <text x="16" y="48.8" fill="#ffffff" font-size="7.8" font-weight="800" letter-spacing="0.2">RELAIS AUX.</text>
-        <rect x="110" y="41.5" width="31" height="9" rx="2" fill="#ffffff"/>
-        <text x="125.5" y="48.3" text-anchor="middle" fill="#111318" font-size="7.4" font-family="monospace" font-weight="900">${c.id}</text>
-
-        <rect x="12" y="53" width="130" height="30" rx="2.5" fill="#14181d" stroke="#2c353f" stroke-width="0.8"/>
-        <text x="17" y="62.5" fill="#d2dae2" font-size="6.4" font-weight="700">Contacts</text>
-        <text x="17" y="71.5" fill="${on ? "#34d399" : man ? "#fbbf24" : "#94a3b8"}" font-size="5.6" font-family="monospace" font-weight="800">${on ? "BOBINE ON" : man ? "TEST MANUEL" : "REPOS"}</text>
-        <text x="17" y="79" fill="#64748b" font-size="5.3" font-family="monospace">A1–A2</text>
-
-        <g class="comp-action-btn" data-action="contactor-test" data-comp="${c.id}">
-          <title>Plongeur ${c.id} — Maintenir (ou Maj+clic) pour actionner mécaniquement les contacts hors tension</title>
-          <rect x="74" y="56" width="64" height="24" rx="2.8" fill="#0a0d10" stroke="${active ? (on ? "#0f6b5e" : "#f59e0b") : "#3b4550"}" stroke-width="1"/>
-          <rect x="${active ? 80 : 77}" y="${active ? 60 : 58.2}" width="${active ? 52 : 58}" height="${active ? 16 : 19.5}" rx="2.2"
-            fill="${on ? "url(#gTesysGreen)" : man ? "url(#gWagoOrange)" : "#3c4652"}"
-            stroke="${active ? "#064e3b" : "#1c2228"}" stroke-width="1"/>
-          <line x1="84" y1="${active ? 68 : 67.5}" x2="128" y2="${active ? 68 : 67.5}" stroke="${active ? "rgba(0,0,0,0.35)" : "#1f252c"}" stroke-width="1.3"/>
-          <text x="106" y="${active ? 66.4 : 65.8}" text-anchor="middle" fill="${active ? "#ffffff" : "#d4dce4"}" font-size="6.1" font-family="monospace" font-weight="900">${on ? "COLLÉ" : man ? "TEST" : "OUVERT"}</text>
-        </g>
-
-        <text x="77" y="94" text-anchor="middle" fill="#cbd5e1" font-size="5.2" font-family="monospace" font-weight="700">13-14 NO / 21-22 NF / 31-32 NF / 43-44 NO</text>
+        <rect x="1" y="2" width="118" height="72" rx="4.5" fill="rgba(0,0,0,0.22)"/>
+        <rect x="0" y="0" width="118" height="74" rx="4.5" fill="#252c35" stroke="#0f172a" stroke-width="1.3"/>
+        <rect x="2" y="1.5" width="114" height="7.5" rx="2" fill="#1e3a5f"/>
+        <rect x="2" y="64.5" width="114" height="8" rx="2" fill="#1e293b"/>
+        <rect x="3" y="27" width="112" height="20" rx="2.5" fill="#14181d" stroke="#334155" stroke-width="0.8"/>
+        ${cols}
+        <text x="59" y="42.5" text-anchor="middle" fill="#e2e8f0" font-size="6.8" font-family="monospace" font-weight="800">BLOC AUX. 2NO / 2NF</text>
       `;
     },
 
