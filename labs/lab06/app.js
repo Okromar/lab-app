@@ -11,7 +11,7 @@ import {
   formatLabSocketName,
   chooseWireColor,
 } from "./assets/connectors.js";
-import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin6";
+import { initAdminMode } from "../../shared/js/admin-mode.js?v=admin11";
 
 const LAB_ID = "lab06";
 const COLS = 12;

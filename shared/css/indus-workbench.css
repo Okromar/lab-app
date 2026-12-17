@@ -1,65 +1,8 @@
-@import url("./erea-workbench.css");
+@import url("./erea-workbench.css?v=clean8");
 
 .indus-wire-bar {
-  position: absolute;
-  bottom: 14px;
-  left: 14px;
-  z-index: 15;
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  background-color: rgba(250, 249, 246, 0.96);
-  border: 1px solid #cfc9bc;
-  border-radius: 10px;
-  padding: 4px 8px;
-  box-shadow: 0 8px 22px -6px rgba(24, 23, 21, 0.18);
-}
-
-.indus-wire-bar[hidden] {
-  display: none;
-}
-
-.indus-wire-bar__tag {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  background-color: var(--color-accent-soft);
-  border: 1px solid var(--color-accent-border);
-  padding: 2px 7px;
-  border-radius: 99px;
-  white-space: nowrap;
-}
-
-.indus-wire-bar button {
-  height: 26px;
-  padding: 0 0.5rem;
-  border-radius: 7px;
-  border: 1px solid #d6d1c6;
-  background-color: #ffffff;
-  color: var(--color-text-secondary);
-  font-size: 0.68rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 120ms ease;
-}
-
-.indus-wire-bar button:hover {
-  border-color: var(--color-accent);
-  color: var(--color-accent);
-}
-
-.indus-wire-bar button.is-active {
-  background-color: var(--color-ink);
-  border-color: var(--color-ink);
-  color: #ffffff;
-}
-
-.indus-wire-bar button.is-danger:hover {
-  border-color: var(--color-danger-border);
-  background-color: var(--color-danger-soft);
-  color: var(--color-danger);
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 .indus-meter-bar {
@@ -283,17 +226,38 @@
 }
 
 .erea-modal.has-photo {
-  width: min(440px, 92vw);
+  width: min(740px, 95vw);
+  max-height: 90vh;
+  overflow-y: auto;
 }
 
 .erea-modal.has-photo-pair {
-  width: min(560px, 94vw);
+  width: min(820px, 96vw);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.comp-visual-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.comp-visual-split.is-single {
+  grid-template-columns: 1fr;
+}
+
+@media (max-width: 700px) {
+  .comp-visual-split {
+    grid-template-columns: 1fr;
+  }
 }
 
 .comp-photo-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 .comp-photo-grid.is-pair {
@@ -302,29 +266,122 @@
 
 .comp-photo-card {
   margin: 0;
-  padding: 0.65rem;
+  padding: 0.6rem;
   border-radius: 10px;
   border: 1px solid #e2e8f0;
   background-color: #ffffff;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .comp-photo-card img {
   display: block;
   width: 100%;
-  max-height: 240px;
+  max-height: 215px;
   object-fit: contain;
   border-radius: 6px;
 }
 
 .comp-photo-card figcaption {
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 600;
   color: var(--color-text-secondary);
   text-align: center;
+}
+
+.comp-topview-card {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background-color: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.comp-topview-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.comp-topview-sub {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.comp-topview-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.comp-topview-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  max-height: 112px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+}
+
+.comp-topview-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.24rem 0.42rem;
+  border-radius: 6px;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: var(--color-text);
+}
+
+.comp-topview-row.is-full {
+  border-color: #f59e0b;
+  background-color: #fffbeb;
+}
+
+.comp-topview-wires {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  justify-content: flex-end;
+}
+
+.comp-topview-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  color: var(--color-text-secondary);
+}
+
+.comp-topview-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(17, 19, 24, 0.25);
+  flex-shrink: 0;
+}
+
+.comp-topview-empty {
+  font-size: 0.69rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: 0.2rem 0;
 }
 
 .comp-modal-note {

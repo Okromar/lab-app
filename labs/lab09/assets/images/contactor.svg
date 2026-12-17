@@ -9,148 +9,154 @@
     </filter>
 
     <linearGradient id="gHagerBody" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#edf0f3"/>
-      <stop offset="50%" stop-color="#dfe4ea"/>
-      <stop offset="100%" stop-color="#cdd4dd"/>
+      <stop offset="0%" stop-color="#f0f3f6"/>
+      <stop offset="52%" stop-color="#e1e6ec"/>
+      <stop offset="100%" stop-color="#cfd6df"/>
     </linearGradient>
     <linearGradient id="gHagerFace" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#f5f7fa"/>
-      <stop offset="100%" stop-color="#e5e9ef"/>
+      <stop offset="0%" stop-color="#f7f9fb"/>
+      <stop offset="100%" stop-color="#e7ecf1"/>
+    </linearGradient>
+    <linearGradient id="gHagerBarrel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cfd6df"/>
+      <stop offset="32%" stop-color="#eef1f5"/>
+      <stop offset="72%" stop-color="#dbe1e8"/>
+      <stop offset="100%" stop-color="#b8c1cc"/>
     </linearGradient>
     <linearGradient id="gHagerBlue" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#1ca0e6"/>
-      <stop offset="48%" stop-color="#0083c8"/>
-      <stop offset="100%" stop-color="#0066a1"/>
+      <stop offset="0%" stop-color="#22a6eb"/>
+      <stop offset="48%" stop-color="#0085ca"/>
+      <stop offset="100%" stop-color="#00649d"/>
     </linearGradient>
     <linearGradient id="gHagerLever" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c6cdd6"/>
-      <stop offset="38%" stop-color="#a2abb6"/>
-      <stop offset="100%" stop-color="#7c8590"/>
+      <stop offset="0%" stop-color="#cfd6df"/>
+      <stop offset="35%" stop-color="#a6afb9"/>
+      <stop offset="100%" stop-color="#7c8591"/>
     </linearGradient>
     <linearGradient id="gHagerGlass" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#c7eaf8" stop-opacity="0.78"/>
-      <stop offset="42%" stop-color="#87cde6" stop-opacity="0.52"/>
-      <stop offset="100%" stop-color="#58b0d3" stop-opacity="0.64"/>
+      <stop offset="0%" stop-color="#d4effa" stop-opacity="0.82"/>
+      <stop offset="40%" stop-color="#8fd1e8" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#5bb1d3" stop-opacity="0.68"/>
     </linearGradient>
 
     <linearGradient id="gTesysBody" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#4a535d"/>
-      <stop offset="48%" stop-color="#3a424b"/>
+      <stop offset="0%" stop-color="#4d5660"/>
+      <stop offset="45%" stop-color="#3b434c"/>
       <stop offset="100%" stop-color="#2b323a"/>
     </linearGradient>
     <linearGradient id="gTesysDeck" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#293038"/>
-      <stop offset="100%" stop-color="#363f48"/>
+      <stop offset="0%" stop-color="#282f37"/>
+      <stop offset="100%" stop-color="#374049"/>
     </linearGradient>
     <linearGradient id="gTesysGreen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#17b84a"/>
-      <stop offset="48%" stop-color="#00953b"/>
-      <stop offset="100%" stop-color="#00732b"/>
+      <stop offset="0%" stop-color="#1cc14f"/>
+      <stop offset="48%" stop-color="#009a3d"/>
+      <stop offset="100%" stop-color="#00752c"/>
     </linearGradient>
-    <linearGradient id="gTesysSmoke" x1="0" y1="0" x2="0.8" y2="1">
-      <stop offset="0%" stop-color="#2d343d"/>
-      <stop offset="42%" stop-color="#1b2026"/>
-      <stop offset="100%" stop-color="#12161b"/>
+    <linearGradient id="gTesysSmoke" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#2a313a"/>
+      <stop offset="38%" stop-color="#171b20"/>
+      <stop offset="100%" stop-color="#0d1014"/>
     </linearGradient>
     <linearGradient id="gTesysFrosted" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#6b747f" stop-opacity="0.82"/>
-      <stop offset="55%" stop-color="#4e5762" stop-opacity="0.86"/>
-      <stop offset="100%" stop-color="#3b434d" stop-opacity="0.92"/>
+      <stop offset="0%" stop-color="#7a838e" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#555e69" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#3c444e" stop-opacity="0.86"/>
     </linearGradient>
 
     <radialGradient id="gChromeScrew" cx="35%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#f8fafc"/>
-      <stop offset="52%" stop-color="#cbd4de"/>
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#cfd8e2"/>
       <stop offset="100%" stop-color="#7c8794"/>
     </radialGradient>
     <radialGradient id="gBronzeScrew" cx="35%" cy="32%" r="68%">
-      <stop offset="0%" stop-color="#e8c88f"/>
-      <stop offset="55%" stop-color="#a87f47"/>
-      <stop offset="100%" stop-color="#5c3f1c"/>
+      <stop offset="0%" stop-color="#efd199"/>
+      <stop offset="55%" stop-color="#ab8046"/>
+      <stop offset="100%" stop-color="#5c3e1a"/>
     </radialGradient>
     <linearGradient id="gCopperPin" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#8c4221"/>
-      <stop offset="34%" stop-color="#f1b48e"/>
-      <stop offset="66%" stop-color="#d4784d"/>
-      <stop offset="100%" stop-color="#753316"/>
+      <stop offset="0%" stop-color="#873e1d"/>
+      <stop offset="32%" stop-color="#f5ba93"/>
+      <stop offset="64%" stop-color="#d5794d"/>
+      <stop offset="100%" stop-color="#6e2e13"/>
     </linearGradient>
 
     <linearGradient id="gBlueReset" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="48%" stop-color="#1d63d8"/>
-      <stop offset="100%" stop-color="#14449c"/>
+      <stop offset="0%" stop-color="#478df7"/>
+      <stop offset="48%" stop-color="#1e64db"/>
+      <stop offset="100%" stop-color="#13439a"/>
     </linearGradient>
     <linearGradient id="gRedStop" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#ef4444"/>
-      <stop offset="48%" stop-color="#d62828"/>
-      <stop offset="100%" stop-color="#991b1b"/>
+      <stop offset="0%" stop-color="#f24949"/>
+      <stop offset="48%" stop-color="#d82525"/>
+      <stop offset="100%" stop-color="#981818"/>
     </linearGradient>
 
     <radialGradient id="gDialBezel" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#2c333b"/>
-      <stop offset="58%" stop-color="#15191e"/>
-      <stop offset="100%" stop-color="#0b0e11"/>
+      <stop offset="0%" stop-color="#2e353e"/>
+      <stop offset="55%" stop-color="#14181d"/>
+      <stop offset="100%" stop-color="#090c0f"/>
     </radialGradient>
     <radialGradient id="gDialFace" cx="40%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#454e58"/>
-      <stop offset="100%" stop-color="#2e363f"/>
+      <stop offset="0%" stop-color="#48515c"/>
+      <stop offset="100%" stop-color="#303841"/>
     </radialGradient>
 
-    <radialGradient id="gXb5Bezel" cx="34%" cy="28%" r="72%">
-      <stop offset="0%" stop-color="#59626c"/>
-      <stop offset="52%" stop-color="#3a4149"/>
-      <stop offset="100%" stop-color="#23282e"/>
+    <radialGradient id="gXb5Bezel" cx="32%" cy="26%" r="74%">
+      <stop offset="0%" stop-color="#606974"/>
+      <stop offset="50%" stop-color="#3b424b"/>
+      <stop offset="100%" stop-color="#22272d"/>
     </radialGradient>
-    <radialGradient id="gBtnGreen" cx="38%" cy="32%" r="70%">
-      <stop offset="0%" stop-color="#22c55e"/>
-      <stop offset="55%" stop-color="#12a347"/>
-      <stop offset="100%" stop-color="#0c7a34"/>
+    <radialGradient id="gBtnGreen" cx="36%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#26c960"/>
+      <stop offset="55%" stop-color="#12a346"/>
+      <stop offset="100%" stop-color="#0b7530"/>
     </radialGradient>
-    <radialGradient id="gBtnRed" cx="38%" cy="32%" r="70%">
-      <stop offset="0%" stop-color="#e85846"/>
-      <stop offset="55%" stop-color="#d13b2d"/>
-      <stop offset="100%" stop-color="#9e241a"/>
+    <radialGradient id="gBtnRed" cx="36%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ec5b49"/>
+      <stop offset="55%" stop-color="#d13c2d"/>
+      <stop offset="100%" stop-color="#992319"/>
     </radialGradient>
-    <radialGradient id="gAuRed" cx="38%" cy="32%" r="70%">
-      <stop offset="0%" stop-color="#db3b35"/>
-      <stop offset="55%" stop-color="#be2621"/>
-      <stop offset="100%" stop-color="#8c1814"/>
+    <radialGradient id="gAuRed" cx="36%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#de3d37"/>
+      <stop offset="55%" stop-color="#be2520"/>
+      <stop offset="100%" stop-color="#871612"/>
     </radialGradient>
     <radialGradient id="gLensGreenOff" cx="36%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#1f7a38"/>
-      <stop offset="55%" stop-color="#125826"/>
-      <stop offset="100%" stop-color="#0a3b17"/>
+      <stop offset="0%" stop-color="#1f7f3a"/>
+      <stop offset="55%" stop-color="#115925"/>
+      <stop offset="100%" stop-color="#093816"/>
     </radialGradient>
     <radialGradient id="gLensGreenOn" cx="42%" cy="38%" r="68%">
-      <stop offset="0%" stop-color="#86efac"/>
-      <stop offset="42%" stop-color="#22c55e"/>
-      <stop offset="85%" stop-color="#15803d"/>
+      <stop offset="0%" stop-color="#bbf7d0"/>
+      <stop offset="38%" stop-color="#22c55e"/>
+      <stop offset="82%" stop-color="#15803d"/>
       <stop offset="100%" stop-color="#0f5c2b"/>
     </radialGradient>
     <radialGradient id="gLensAmberOff" cx="36%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#ea6c0a"/>
-      <stop offset="58%" stop-color="#c94b04"/>
+      <stop offset="0%" stop-color="#f0720c"/>
+      <stop offset="58%" stop-color="#cc4d04"/>
       <stop offset="100%" stop-color="#8f3102"/>
     </radialGradient>
     <radialGradient id="gLensAmberOn" cx="42%" cy="38%" r="68%">
       <stop offset="0%" stop-color="#fef08a"/>
-      <stop offset="40%" stop-color="#fb923c"/>
-      <stop offset="85%" stop-color="#ea580c"/>
+      <stop offset="38%" stop-color="#fb923c"/>
+      <stop offset="82%" stop-color="#ea580c"/>
       <stop offset="100%" stop-color="#b43c06"/>
     </radialGradient>
     <radialGradient id="gLensRedOff" cx="36%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#b51f1f"/>
-      <stop offset="58%" stop-color="#8c1414"/>
-      <stop offset="100%" stop-color="#5e0c0c"/>
+      <stop offset="0%" stop-color="#ba2020"/>
+      <stop offset="58%" stop-color="#8d1414"/>
+      <stop offset="100%" stop-color="#5c0b0b"/>
     </radialGradient>
     <radialGradient id="gLensRedOn" cx="42%" cy="38%" r="68%">
-      <stop offset="0%" stop-color="#fca5a5"/>
-      <stop offset="42%" stop-color="#ef4444"/>
-      <stop offset="85%" stop-color="#b91c1c"/>
+      <stop offset="0%" stop-color="#fecaca"/>
+      <stop offset="38%" stop-color="#ef4444"/>
+      <stop offset="82%" stop-color="#b91c1c"/>
       <stop offset="100%" stop-color="#7f1d1d"/>
     </radialGradient>
     <radialGradient id="gYellowCollar" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="0%" stop-color="#fef08a"/>
       <stop offset="55%" stop-color="#eab308"/>
       <stop offset="100%" stop-color="#a16207"/>
     </radialGradient>
@@ -204,119 +210,120 @@
     </linearGradient>
   </defs>
 
-        <rect x="4" y="10" width="128" height="112" rx="6" fill="rgba(12,16,20,0.24)"/>
-        <rect x="2" y="7" width="128" height="112" rx="5" fill="url(#gTesysBody)" stroke="#181d23" stroke-width="1.4"/>
+        <rect x="20" y="3" width="92" height="120" rx="4" fill="#2d343d" stroke="#181c20" stroke-width="0.8"/>
+        <rect x="4" y="10" width="128" height="112" rx="5.5" fill="rgba(12,16,20,0.26)"/>
+        <rect x="2" y="7" width="128" height="112" rx="4.5" fill="url(#gTesysBody)" stroke="#181d23" stroke-width="1.4"/>
 
-        <rect x="2" y="28" width="6" height="70" fill="#2a3139" stroke="#181c20" stroke-width="0.7"/>
-        <rect x="124" y="28" width="6" height="70" fill="#2a3139" stroke="#181c20" stroke-width="0.7"/>
+        <rect x="2" y="28" width="5.5" height="70" fill="#2b323a" stroke="#181c20" stroke-width="0.65"/>
+        <rect x="124.5" y="28" width="5.5" height="70" fill="#2b323a" stroke="#181c20" stroke-width="0.65"/>
 
-        <rect x="4" y="8" width="124" height="20" rx="3" fill="url(#gTesysDeck)"/>
-        <rect x="4" y="98" width="124" height="20" rx="3" fill="url(#gTesysDeck)"/>
+        <rect x="4" y="8" width="124" height="20.5" rx="2.8" fill="url(#gTesysDeck)"/>
+        <rect x="4" y="97.5" width="124" height="20.5" rx="2.8" fill="url(#gTesysDeck)"/>
         
-      <circle cx="18" cy="16" r="6.6" fill="#161b21" stroke="#4a5562" stroke-width="0.7"/>
-      <circle cx="18" cy="16" r="5.3" fill="#252c35"/>
-      <circle cx="18" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.7"/>
-      <line x1="15.2" y1="16" x2="20.8" y2="16" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="18" y1="13.2" x2="18" y2="18.8" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="16.6" y1="14.6" x2="19.4" y2="17.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
-      <line x1="19.4" y1="14.6" x2="16.6" y2="17.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <circle cx="18" cy="16" r="6.8" fill="#12161b" stroke="#49535f" stroke-width="0.7"/>
+      <circle cx="18" cy="16" r="5.5" fill="#202730"/>
+      <circle cx="18" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.65"/>
+      <line x1="15.1" y1="16" x2="20.9" y2="16" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="18" y1="13.1" x2="18" y2="18.9" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="16.5" y1="14.5" x2="19.5" y2="17.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <line x1="19.5" y1="14.5" x2="16.5" y2="17.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
     
-      <circle cx="50" cy="16" r="6.6" fill="#161b21" stroke="#4a5562" stroke-width="0.7"/>
-      <circle cx="50" cy="16" r="5.3" fill="#252c35"/>
-      <circle cx="50" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.7"/>
-      <line x1="47.2" y1="16" x2="52.8" y2="16" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="50" y1="13.2" x2="50" y2="18.8" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="48.6" y1="14.6" x2="51.4" y2="17.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
-      <line x1="51.4" y1="14.6" x2="48.6" y2="17.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <circle cx="50" cy="16" r="6.8" fill="#12161b" stroke="#49535f" stroke-width="0.7"/>
+      <circle cx="50" cy="16" r="5.5" fill="#202730"/>
+      <circle cx="50" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.65"/>
+      <line x1="47.1" y1="16" x2="52.9" y2="16" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="50" y1="13.1" x2="50" y2="18.9" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="48.5" y1="14.5" x2="51.5" y2="17.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <line x1="51.5" y1="14.5" x2="48.5" y2="17.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
     
-      <circle cx="82" cy="16" r="6.6" fill="#161b21" stroke="#4a5562" stroke-width="0.7"/>
-      <circle cx="82" cy="16" r="5.3" fill="#252c35"/>
-      <circle cx="82" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.7"/>
-      <line x1="79.2" y1="16" x2="84.8" y2="16" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="82" y1="13.2" x2="82" y2="18.8" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="80.6" y1="14.6" x2="83.4" y2="17.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
-      <line x1="83.4" y1="14.6" x2="80.6" y2="17.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <circle cx="82" cy="16" r="6.8" fill="#12161b" stroke="#49535f" stroke-width="0.7"/>
+      <circle cx="82" cy="16" r="5.5" fill="#202730"/>
+      <circle cx="82" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.65"/>
+      <line x1="79.1" y1="16" x2="84.9" y2="16" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="82" y1="13.1" x2="82" y2="18.9" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="80.5" y1="14.5" x2="83.5" y2="17.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <line x1="83.5" y1="14.5" x2="80.5" y2="17.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
     
-      <circle cx="114" cy="16" r="6.6" fill="#161b21" stroke="#4a5562" stroke-width="0.7"/>
-      <circle cx="114" cy="16" r="5.3" fill="#252c35"/>
-      <circle cx="114" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.7"/>
-      <line x1="111.2" y1="16" x2="116.8" y2="16" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="114" y1="13.2" x2="114" y2="18.8" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="112.6" y1="14.6" x2="115.4" y2="17.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
-      <line x1="115.4" y1="14.6" x2="112.6" y2="17.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <circle cx="114" cy="16" r="6.8" fill="#12161b" stroke="#49535f" stroke-width="0.7"/>
+      <circle cx="114" cy="16" r="5.5" fill="#202730"/>
+      <circle cx="114" cy="16" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.65"/>
+      <line x1="111.1" y1="16" x2="116.9" y2="16" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="114" y1="13.1" x2="114" y2="18.9" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="112.5" y1="14.5" x2="115.5" y2="17.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <line x1="115.5" y1="14.5" x2="112.5" y2="17.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
     
         
-      <circle cx="18" cy="110" r="6.6" fill="#161b21" stroke="#4a5562" stroke-width="0.7"/>
-      <circle cx="18" cy="110" r="5.3" fill="#252c35"/>
-      <circle cx="18" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.7"/>
-      <line x1="15.2" y1="110" x2="20.8" y2="110" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="18" y1="107.2" x2="18" y2="112.8" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="16.6" y1="108.6" x2="19.4" y2="111.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
-      <line x1="19.4" y1="108.6" x2="16.6" y2="111.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <circle cx="18" cy="110" r="6.8" fill="#12161b" stroke="#49535f" stroke-width="0.7"/>
+      <circle cx="18" cy="110" r="5.5" fill="#202730"/>
+      <circle cx="18" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.65"/>
+      <line x1="15.1" y1="110" x2="20.9" y2="110" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="18" y1="107.1" x2="18" y2="112.9" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="16.5" y1="108.5" x2="19.5" y2="111.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <line x1="19.5" y1="108.5" x2="16.5" y2="111.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
     
-      <circle cx="50" cy="110" r="6.6" fill="#161b21" stroke="#4a5562" stroke-width="0.7"/>
-      <circle cx="50" cy="110" r="5.3" fill="#252c35"/>
-      <circle cx="50" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.7"/>
-      <line x1="47.2" y1="110" x2="52.8" y2="110" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="50" y1="107.2" x2="50" y2="112.8" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="48.6" y1="108.6" x2="51.4" y2="111.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
-      <line x1="51.4" y1="108.6" x2="48.6" y2="111.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <circle cx="50" cy="110" r="6.8" fill="#12161b" stroke="#49535f" stroke-width="0.7"/>
+      <circle cx="50" cy="110" r="5.5" fill="#202730"/>
+      <circle cx="50" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.65"/>
+      <line x1="47.1" y1="110" x2="52.9" y2="110" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="50" y1="107.1" x2="50" y2="112.9" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="48.5" y1="108.5" x2="51.5" y2="111.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <line x1="51.5" y1="108.5" x2="48.5" y2="111.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
     
-      <circle cx="82" cy="110" r="6.6" fill="#161b21" stroke="#4a5562" stroke-width="0.7"/>
-      <circle cx="82" cy="110" r="5.3" fill="#252c35"/>
-      <circle cx="82" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.7"/>
-      <line x1="79.2" y1="110" x2="84.8" y2="110" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="82" y1="107.2" x2="82" y2="112.8" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="80.6" y1="108.6" x2="83.4" y2="111.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
-      <line x1="83.4" y1="108.6" x2="80.6" y2="111.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <circle cx="82" cy="110" r="6.8" fill="#12161b" stroke="#49535f" stroke-width="0.7"/>
+      <circle cx="82" cy="110" r="5.5" fill="#202730"/>
+      <circle cx="82" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.65"/>
+      <line x1="79.1" y1="110" x2="84.9" y2="110" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="82" y1="107.1" x2="82" y2="112.9" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="80.5" y1="108.5" x2="83.5" y2="111.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <line x1="83.5" y1="108.5" x2="80.5" y2="111.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
     
-      <circle cx="114" cy="110" r="6.6" fill="#161b21" stroke="#4a5562" stroke-width="0.7"/>
-      <circle cx="114" cy="110" r="5.3" fill="#252c35"/>
-      <circle cx="114" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.7"/>
-      <line x1="111.2" y1="110" x2="116.8" y2="110" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="114" y1="107.2" x2="114" y2="112.8" stroke="#2f3741" stroke-width="1.25" stroke-linecap="round"/>
-      <line x1="112.6" y1="108.6" x2="115.4" y2="111.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
-      <line x1="115.4" y1="108.6" x2="112.6" y2="111.4" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <circle cx="114" cy="110" r="6.8" fill="#12161b" stroke="#49535f" stroke-width="0.7"/>
+      <circle cx="114" cy="110" r="5.5" fill="#202730"/>
+      <circle cx="114" cy="110" r="4.3" fill="url(#gChromeScrew)" stroke="#55606c" stroke-width="0.65"/>
+      <line x1="111.1" y1="110" x2="116.9" y2="110" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="114" y1="107.1" x2="114" y2="112.9" stroke="#2f3741" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="112.5" y1="108.5" x2="115.5" y2="111.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
+      <line x1="115.5" y1="108.5" x2="112.5" y2="111.5" stroke="#2f3741" stroke-width="0.55" opacity="0.55"/>
     
-        <rect x="32.2" y="7" width="3.6" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>
-             <rect x="32.2" y="99" width="3.6" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/><rect x="64.2" y="7" width="3.6" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>
-             <rect x="64.2" y="99" width="3.6" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/><rect x="96.2" y="7" width="3.6" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>
-             <rect x="96.2" y="99" width="3.6" height="20" rx="0.6" fill="#4f5a66" stroke="#1e242a" stroke-width="0.65"/>
+        <rect x="32" y="7" width="4" height="21" rx="0.7" fill="#525d69" stroke="#1e242a" stroke-width="0.65"/>
+             <rect x="32" y="98" width="4" height="21" rx="0.7" fill="#525d69" stroke="#1e242a" stroke-width="0.65"/><rect x="64" y="7" width="4" height="21" rx="0.7" fill="#525d69" stroke="#1e242a" stroke-width="0.65"/>
+             <rect x="64" y="98" width="4" height="21" rx="0.7" fill="#525d69" stroke="#1e242a" stroke-width="0.65"/><rect x="96" y="7" width="4" height="21" rx="0.7" fill="#525d69" stroke="#1e242a" stroke-width="0.65"/>
+             <rect x="96" y="98" width="4" height="21" rx="0.7" fill="#525d69" stroke="#1e242a" stroke-width="0.65"/>
 
-        <text x="12" y="35.8" fill="#e2e8f0" font-size="6.8" font-family="monospace" font-weight="800">230V / 24V</text>
-        <text x="119" y="35.8" text-anchor="end" fill="#cbd5e1" font-size="5.6" font-family="monospace" font-weight="700">13 NO / 21 NC</text>
+        <text x="50" y="34.5" text-anchor="middle" fill="#cbd5e1" font-size="5" font-family="sans-serif" font-weight="700">NO</text>
+        <text x="82" y="34.5" text-anchor="middle" fill="#cbd5e1" font-size="5" font-family="sans-serif" font-weight="700">NC</text>
+        <text x="114" y="34.5" text-anchor="middle" fill="#cbd5e1" font-size="5" font-family="sans-serif" font-weight="700">NO</text>
 
-        <rect x="9" y="38.5" width="114" height="47" rx="4.5" fill="url(#gTesysSmoke)" stroke="#0d1014" stroke-width="1.35"/>
-        <path d="M 10,43 Q 10,39.5 13.5,39.5 L 118.5,39.5 Q 122,39.5 122,43 L 122,52 L 10,52 Z" fill="url(#gTesysGreen)"/>
-        <line x1="12" y1="40.9" x2="120" y2="40.9" stroke="#6ee787" stroke-width="0.85" opacity="0.6"/>
-        <text x="15" y="48.5" fill="#ffffff" font-size="7.6" font-weight="800" letter-spacing="0.2">CONTACTEUR</text>
-        <rect x="90" y="41.2" width="29" height="9" rx="1.8" fill="#ffffff"/>
-        <text x="104.5" y="48" text-anchor="middle" fill="#1b1a17" font-size="7.4" font-family="monospace" font-weight="900">KM1</text>
+        <rect x="10" y="38.5" width="114" height="49" rx="5.5" fill="rgba(0,0,0,0.34)"/>
+        <rect x="9" y="37" width="114" height="49" rx="5" fill="url(#gTesysSmoke)" stroke="#0c0f13" stroke-width="1.35"/>
+        <path d="M 10,41.8 Q 10,38 13.8,38 L 118.2,38 Q 122,38 122,41.8 L 122,50.5 L 10,50.5 Z" fill="url(#gTesysGreen)"/>
+        <line x1="12" y1="39.4" x2="120" y2="39.4" stroke="#6ee787" stroke-width="0.85" opacity="0.6"/>
+        <rect x="92" y="39.8" width="27" height="8.8" rx="1.6" fill="#ffffff"/>
+        <text x="105.5" y="46.5" text-anchor="middle" fill="#1b1a17" font-size="7.3" font-family="monospace" font-weight="900">KM1</text>
 
-        <rect x="12" y="53" width="108" height="30.5" rx="2.5" fill="#14181d" stroke="#2c353f" stroke-width="0.8"/>
-        <rect x="38" y="56" width="14" height="24" rx="1.5" fill="#20262e" opacity="0.65"/>
-        <rect x="55" y="64" width="12" height="8" rx="1" fill="#252c35" opacity="0.65"/>
-        <path d="M 14,54 L 44,54 L 26,82.5 L 14,82.5 Z" fill="#ffffff" opacity="0.06"/>
-        <text x="16" y="62.2" fill="#d2dae2" font-size="6.1" font-weight="700">Commande</text>
-        <text x="16" y="71.2" fill="#94a3b8" font-size="5.6" font-family="monospace" font-weight="800">REPOS</text>
-        <text x="16" y="79" fill="#64748b" font-size="5.3" font-family="monospace">A1–A2</text>
+        <rect x="12" y="51.5" width="108" height="32" rx="3" fill="#12161b" stroke="#252c35" stroke-width="0.8"/>
+        <rect x="28" y="55" width="16" height="25" rx="1.6" fill="#1c2229"/>
+        <rect x="88" y="55" width="16" height="25" rx="1.6" fill="#1c2229"/>
+        <rect x="44" y="63" width="44" height="9" rx="1.2" fill="#1b2027"/>
+        <path d="M 13,52.5 L 52,52.5 L 30,82.5 L 13,82.5 Z" fill="#ffffff" opacity="0.055"/>
 
         <g class="comp-action-btn" data-action="contactor-test" data-comp="KM1">
-          <title>Plongeur KM1 — Maintenir (ou Maj+clic) pour actionner mécaniquement les contacts hors tension</title>
-          <rect x="57" y="56" width="59" height="24.5" rx="2.6" fill="#0b0e12" stroke="#3b4550" stroke-width="1"/>
-          <rect x="60" y="58.2" width="53" height="20" rx="2"
-            fill="#3a434e"
-            stroke="#1c2228" stroke-width="0.95"/>
-          <line x1="65" y1="67.8" x2="107" y2="67.8" stroke="#1f252c" stroke-width="1.2"/>
-          <text x="86.5" y="66.2" text-anchor="middle" fill="#d4dce4" font-size="6" font-family="monospace" font-weight="900">OUVERT</text>
+          <title>Plongeur KM1 (Repos) — Maintenir ou Maj+clic pour actionner les contacts</title>
+          <rect x="48" y="56.5" width="36" height="22" rx="2.5" fill="#090b0e" stroke="#323b45" stroke-width="0.95"/>
+          <rect x="51" y="59" width="30" height="17" rx="1.8"
+            fill="#2f3740"
+            stroke="#181d22" stroke-width="0.9"/>
+          <line x1="56" y1="67.5" x2="76" y2="67.5" stroke="#4c5662" stroke-width="1.3" stroke-linecap="round"/>
         </g>
 
-        <rect x="11" y="87" width="9.5" height="9.5" rx="1" fill="#e2e8f0"/>
-        <rect x="12.2" y="88.2" width="2.6" height="2.6" fill="#1b2026"/>
-        <rect x="16.8" y="88.2" width="2.6" height="2.6" fill="#1b2026"/>
-        <rect x="12.2" y="92.8" width="2.6" height="2.6" fill="#1b2026"/>
-        <rect x="16" y="92" width="1.5" height="1.5" fill="#1b2026"/>
-        <rect x="18" y="93.7" width="1.4" height="1.7" fill="#1b2026"/>
-        <text x="76" y="94.2" text-anchor="middle" fill="#cbd5e1" font-size="5.4" font-family="monospace" font-weight="700">13-14 NO / 21-22 NC / 33-34 NO</text>
+        <rect x="11" y="87.5" width="9" height="9" rx="0.8" fill="#e2e8f0"/>
+        <rect x="12.1" y="88.6" width="2.4" height="2.4" fill="#1b2026"/>
+        <rect x="16.4" y="88.6" width="2.4" height="2.4" fill="#1b2026"/>
+        <rect x="12.1" y="92.9" width="2.4" height="2.4" fill="#1b2026"/>
+        <rect x="15.8" y="92.1" width="1.4" height="1.4" fill="#1b2026"/>
+        <rect x="17.6" y="93.7" width="1.3" height="1.6" fill="#1b2026"/>
+        <text x="50" y="94.5" text-anchor="middle" fill="#cbd5e1" font-size="5" font-family="sans-serif" font-weight="700">NO</text>
+        <text x="82" y="94.5" text-anchor="middle" fill="#cbd5e1" font-size="5" font-family="sans-serif" font-weight="700">NC</text>
+        <text x="114" y="94.5" text-anchor="middle" fill="#cbd5e1" font-size="5" font-family="sans-serif" font-weight="700">NO</text>
         
       </svg>
