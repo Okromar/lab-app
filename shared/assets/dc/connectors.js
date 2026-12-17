@@ -45,10 +45,19 @@ export function createCableManager({
     wireBarEl.hidden = true;
     wireBarEl.innerHTML = `
       <span class="dc-wire-bar__tag" data-role="tag">Cordon</span>
-      <button type="button" data-role="snap" class="is-active" title="Aimantation 90° pour des câblages propres">Snap 90° : ON</button>
-      <button type="button" data-role="add" title="Ajouter un coude sur le segment le plus long">+ Angle</button>
-      <button type="button" data-role="auto" title="Revenir à la courbe souple automatique">Courbe auto</button>
-      <button type="button" data-role="del" class="is-danger" title="Couper ce cordon">Couper</button>
+      <span class="dc-wire-bar__sep" aria-hidden="true"></span>
+      <span class="dc-wire-bar__group" data-role="colors" aria-label="Couleur du cordon"></span>
+      <span class="dc-wire-bar__sep" aria-hidden="true"></span>
+      <span class="dc-wire-bar__group" aria-label="Forme du cordon">
+        <span class="dc-wire-bar__lbl">Forme</span>
+        <button type="button" data-wire-shape="curve" title="Courbe souple">Courbe</button>
+        <button type="button" data-wire-shape="straight" title="Ligne droite">Droit</button>
+        <button type="button" data-wire-shape="ortho" title="Angles droits 90°">90°</button>
+        <button type="button" data-role="add" title="Ajouter un coude modifiable">+ Coude</button>
+        <button type="button" data-role="snap" class="is-active" title="Aimantation 90° pour les coudes">Snap 90°</button>
+      </span>
+      <span class="dc-wire-bar__sep" aria-hidden="true"></span>
+      <button type="button" data-role="del" class="is-danger" title="Supprimer ce cordon">Supprimer</button>
     `;
     wireBarEl.addEventListener("pointerdown", (e) => e.stopPropagation());
     wireBarEl.addEventListener("click", (e) => e.stopPropagation());
@@ -227,6 +236,30 @@ export function createCableManager({
     return cubicPath(splitCubic(afterStart, 0.6 / 0.8).left);
   }
 
+  const DC_WIRE_COLORS = [
+    { col: "#dc2626", title: "Rouge (+)" },
+    { col: "#181715", title: "Noir (COM)" },
+    { col: "#2563eb", title: "Bleu" },
+    { col: "#16a34a", title: "Vert" },
+    { col: "#d97706", title: "Orange" },
+    { col: "#7c3aed", title: "Violet" },
+  ];
+
+  function computeDcOrtho(p1, p2) {
+    const mx = Math.round((p1.x + p2.x) / 2);
+    const my = Math.round((p1.y + p2.y) / 2);
+    if (Math.abs(p2.x - p1.x) >= Math.abs(p2.y - p1.y)) {
+      return [
+        [mx, Math.round(p1.y)],
+        [mx, Math.round(p2.y)],
+      ];
+    }
+    return [
+      [Math.round(p1.x), my],
+      [Math.round(p2.x), my],
+    ];
+  }
+
   function updateWireBar() {
     if (!wireBarEl) return;
     const wire = selectedWireId !== null ? findWireById(selectedWireId) : null;
@@ -237,11 +270,25 @@ export function createCableManager({
     }
     wireBarEl.hidden = false;
     const tag = wireBarEl.querySelector('[data-role="tag"]');
-    if (tag) tag.textContent = `${wire.from} → ${wire.to}`;
+    if (tag) tag.textContent = `${wire.from} - ${wire.to}`;
+    const cg = wireBarEl.querySelector('[data-role="colors"]');
+    if (cg) {
+      const curCol = (wire.color || "").toLowerCase();
+      cg.innerHTML =
+        `<span class="dc-wire-bar__lbl">Couleur</span>` +
+        DC_WIRE_COLORS.map(
+          (p) =>
+            `<button type="button" class="wire-swatch${curCol === p.col.toLowerCase() ? " is-active" : ""}" data-wire-col="${p.col}" style="background:${p.col}" title="${p.title}" aria-label="${p.title}"></button>`
+        ).join("");
+    }
+    const shape = wire.shape || (Array.isArray(wire.pts) && wire.pts.length > 0 ? "ortho" : "curve");
+    wireBarEl.querySelectorAll("[data-wire-shape]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.wireShape === shape);
+    });
     const snapBtn = wireBarEl.querySelector('[data-role="snap"]');
     if (snapBtn) {
       snapBtn.classList.toggle("is-active", snap90);
-      snapBtn.textContent = snap90 ? "Snap 90° : ON" : "Angles libres";
+      snapBtn.textContent = snap90 ? "Snap 90°" : "Libre";
     }
   }
 
@@ -337,6 +384,13 @@ export function createCableManager({
         dShadow = roundedPolylinePath(allPts.map(([x, y]) => [x, y + 4]), 8);
         t1 = { x: wire.pts[0][0], y: wire.pts[0][1] };
         t2 = { x: wire.pts[wire.pts.length - 1][0], y: wire.pts[wire.pts.length - 1][1] };
+      } else if (wire.shape === "straight") {
+        const allPts = [[p1.x, p1.y], [p2.x, p2.y]];
+        d = `M ${p1.x.toFixed(1)},${p1.y.toFixed(1)} L ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+        dHit = trimmedPolylinePath(allPts, 14);
+        dShadow = `M ${p1.x.toFixed(1)},${(p1.y + 4).toFixed(1)} L ${p2.x.toFixed(1)},${(p2.y + 4).toFixed(1)}`;
+        t1 = p2;
+        t2 = p1;
       } else {
         const pts = catenaryPoints(p1, p2, wire.id);
         d = cubicPath(pts);
@@ -414,6 +468,34 @@ export function createCableManager({
     updatePreview();
   }
 
+  wireBarEl?.addEventListener("click", (e) => {
+    const sw = e.target.closest("[data-wire-col]");
+    if (sw && selectedWireId !== null) {
+      const wire = findWireById(selectedWireId);
+      if (wire) {
+        wire.color = sw.dataset.wireCol;
+        onSyncUI();
+        render();
+      }
+      return;
+    }
+    const sh = e.target.closest("[data-wire-shape]");
+    if (sh && selectedWireId !== null) {
+      const wire = findWireById(selectedWireId);
+      if (!wire) return;
+      const modeShape = sh.dataset.wireShape;
+      wire.shape = modeShape;
+      if (modeShape === "curve" || modeShape === "straight") {
+        wire.pts = [];
+      } else if (modeShape === "ortho") {
+        const p1 = getSocketCenter(wire.from);
+        const p2 = getSocketCenter(wire.to);
+        if (p1 && p2) wire.pts = computeDcOrtho(p1, p2);
+      }
+      render();
+    }
+  });
+
   wireBarEl?.querySelector('[data-role="snap"]')?.addEventListener("click", () => {
     snap90 = !snap90;
     updateWireBar();
@@ -437,13 +519,7 @@ export function createCableManager({
     const my = Math.round((all[bestIdx][1] + all[bestIdx + 1][1]) / 2);
     wire.pts = wire.pts || [];
     wire.pts.splice(bestIdx, 0, [mx, my]);
-    render();
-  });
-
-  wireBarEl?.querySelector('[data-role="auto"]')?.addEventListener("click", () => {
-    const wire = selectedWireId !== null ? findWireById(selectedWireId) : null;
-    if (!wire) return;
-    wire.pts = [];
+    wire.shape = "ortho";
     render();
   });
 
@@ -482,6 +558,7 @@ export function createCableManager({
         const snapped = snapBendCoords(pt.x, pt.y, allPts[segIdx], allPts[segIdx + 1], e.shiftKey);
         wire.pts = wire.pts || [];
         wire.pts.splice(segIdx, 0, snapped);
+        wire.shape = "ortho";
         draggingHandle = { wireId: selectedWireId, ptIdx: segIdx };
         render();
       }
@@ -493,8 +570,8 @@ export function createCableManager({
       const wireId = Number(hitEl.dataset.wireId);
       if (e.button === 0) {
         e.stopPropagation();
-        if (selectedWireId === wireId) selectedWireId = null;
-        onRemoveWire(wireId);
+        selectedWireId = selectedWireId === wireId ? null : wireId;
+        render();
         return;
       }
       if (e.button === 2) {

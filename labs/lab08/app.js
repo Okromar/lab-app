@@ -1,4 +1,4 @@
-import { initIndusWorkbench } from "../../shared/js/indus-workbench.js?v=admin10";
+import { initIndusWorkbench } from "../../shared/js/indus-workbench.js?v=admin11";
 import { labImages } from "./assets/images.js";
 import { labConnectors, LAB_CONNECTOR_KEYS, LAB_INITIAL_COMPS } from "./assets/connectors.js";
 

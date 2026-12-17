@@ -13,7 +13,7 @@ import {
   INDUS_SVG_DEFS,
   drawStaticPanelBackdrop as defaultDrawStaticPanelBackdrop,
   buildDrawers as defaultBuildDrawers,
-} from "../assets/indus/images.js?v=photo1";
+} from "../assets/indus/images.js?v=photo2";
 
 let _audioCtx = null;
 function playIndusSound(kind) {
@@ -791,17 +791,94 @@ export function initIndusWorkbench({
     return d;
   }
 
-  function updateWireToolbar() {
+  const INDUS_WIRE_COLORS = [
+    { col: "#d92626", title: "Rouge (AC / Phase)" },
+    { col: "#2563eb", title: "Bleu (DC / Neutre)" },
+    { col: "#1b1a17", title: "Noir (Commande)" },
+    { col: "#ea580c", title: "Orange (Navette)" },
+    { col: "#7c3aed", title: "Violet (Tempo)" },
+    { col: "#16a34a", title: "Vert/Jaune (PE)" },
+  ];
+
+  function ensureIndusWireBar() {
     const bar = $("wire-bar");
+    if (!bar || bar.dataset.enhanced === "1") return bar;
+    bar.dataset.enhanced = "1";
+    bar.innerHTML = `
+      <span class="indus-wire-bar__tag" id="wire-bar-tag">Fil</span>
+      <span class="indus-wire-bar__sep" aria-hidden="true"></span>
+      <span class="indus-wire-bar__group" id="wire-color-group" aria-label="Couleur du fil"></span>
+      <span class="indus-wire-bar__sep" aria-hidden="true"></span>
+      <span class="indus-wire-bar__group" aria-label="Forme du câble">
+        <span class="indus-wire-bar__lbl">Forme</span>
+        <button type="button" data-wire-shape="duct" id="wire-duct-btn" title="Passer proprement par la goulotte">Goulotte</button>
+        <button type="button" data-wire-shape="ortho" title="Angles droits 90°">90°</button>
+        <button type="button" data-wire-shape="straight" title="Ligne droite">Droit</button>
+        <button type="button" data-wire-shape="curve" title="Courbe souple">Courbe</button>
+        <button type="button" id="wire-add-bend-btn" title="Ajouter un coude modifiable">+ Coude</button>
+        <button type="button" id="wire-snap-btn" class="is-active" title="Aimantation 90° pour les coudes">Snap 90°</button>
+      </span>
+      <span class="indus-wire-bar__sep" aria-hidden="true"></span>
+      <button type="button" id="wire-del-btn" class="is-danger" title="Supprimer ce câble">Supprimer</button>
+    `;
+    bar.addEventListener("pointerdown", (e) => e.stopPropagation());
+    return bar;
+  }
+
+  function computeIndusOrtho(pa, pb) {
+    const mx = Math.round((pa[0] + pb[0]) / 2);
+    const my = Math.round((pa[1] + pb[1]) / 2);
+    if (Math.abs(pb[0] - pa[0]) >= Math.abs(pb[1] - pa[1])) {
+      return [
+        [mx, Math.round(pa[1])],
+        [mx, Math.round(pb[1])],
+      ];
+    }
+    return [
+      [Math.round(pa[0]), my],
+      [Math.round(pb[0]), my],
+    ];
+  }
+
+  function wireCurvePath(pa, pb, idx) {
+    const dx = pb[0] - pa[0];
+    const dy = pb[1] - pa[1];
+    const dist = Math.hypot(dx, dy);
+    const sag = Math.min(72, Math.max(24, dist * 0.24)) + ((idx % 3) - 1) * 8;
+    const c1 = [pa[0] + dx * 0.28, pa[1] + dy * 0.28 + sag];
+    const c2 = [pa[0] + dx * 0.72, pa[1] + dy * 0.72 + sag];
+    return {
+      d: `M ${pa[0].toFixed(1)},${pa[1].toFixed(1)} C ${c1[0].toFixed(1)},${c1[1].toFixed(1)} ${c2[0].toFixed(1)},${c2[1].toFixed(1)} ${pb[0].toFixed(1)},${pb[1].toFixed(1)}`,
+      c1,
+      c2,
+    };
+  }
+
+  function updateWireToolbar() {
+    const bar = ensureIndusWireBar();
     if (!bar) return;
     const valid = selectedWireIdx >= 0 && selectedWireIdx < eng.wires.length;
     bar.hidden = !valid;
     if (!valid) return;
     const w = eng.wires[selectedWireIdx];
     const tag = $("wire-bar-tag");
-    if (tag) tag.textContent = `${w.a} → ${w.b}`;
+    if (tag) tag.textContent = `${w.a} - ${w.b}`;
+    const cg = $("wire-color-group");
+    if (cg) {
+      const curCol = (w.color || "").toLowerCase();
+      cg.innerHTML =
+        `<span class="indus-wire-bar__lbl">Couleur</span>` +
+        INDUS_WIRE_COLORS.map(
+          (p) =>
+            `<button type="button" class="wire-swatch${curCol === p.col.toLowerCase() ? " is-active" : ""}" data-wire-col="${p.col}" style="background:${p.col}" title="${p.title}" aria-label="${p.title}"></button>`
+        ).join("");
+    }
+    const shape = w.shape || (w.custom ? "ortho" : "duct");
+    bar.querySelectorAll("[data-wire-shape]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.wireShape === shape);
+    });
     $("wire-snap-btn")?.classList.toggle("is-active", snap90);
-    if ($("wire-snap-btn")) $("wire-snap-btn").textContent = snap90 ? "Snap 90° : ON" : "Angles libres";
+    if ($("wire-snap-btn")) $("wire-snap-btn").textContent = snap90 ? "Snap 90°" : "Libre";
   }
 
   function drawHandles() {
@@ -846,17 +923,33 @@ export function initIndusWorkbench({
       .map((w, i) => {
         const pts = wirePolylinePoints(w);
         if (pts.length < 2) return "";
-        const d = wireSvgPath(pts);
+        const col = w.color || w.col || "#d92626";
+        w.color = col;
+        let d;
+        let fA;
+        let fB;
+        if (w.shape === "curve" && (!w.pts || w.pts.length === 0)) {
+          const cv = wireCurvePath(pts[0], pts[pts.length - 1], i);
+          d = cv.d;
+          fA = ferruleSvg(pts[0], cv.c1, col);
+          fB = ferruleSvg(pts[pts.length - 1], cv.c2, col);
+        } else if (w.shape === "straight" && (!w.pts || w.pts.length === 0)) {
+          d = `M ${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)} L ${pts[pts.length - 1][0].toFixed(1)},${pts[pts.length - 1][1].toFixed(1)}`;
+          fA = ferruleSvg(pts[0], pts[pts.length - 1], col);
+          fB = ferruleSvg(pts[pts.length - 1], pts[0], col);
+        } else {
+          d = wireSvgPath(pts);
+          fA = ferruleSvg(pts[0], pts[1], col);
+          fB = ferruleSvg(pts[pts.length - 1], pts[pts.length - 2], col);
+        }
         const sel = i === selectedWireIdx ? "is-selected" : "";
-        const peDash = w.color === "#16a34a" ? `stroke-dasharray="7 4"` : "";
-        const fA = ferruleSvg(pts[0], pts[1], w.color);
-        const fB = ferruleSvg(pts[pts.length - 1], pts[pts.length - 2], w.color);
+        const peDash = col === "#16a34a" ? `stroke-dasharray="7 4"` : "";
         return `
           <g class="indus-wire-group ${sel}" data-i="${i}">
             <path class="wire-outline" d="${d}"/>
-            <path class="wire-path" d="${d}" stroke="${w.color}" ${peDash}/>
+            <path class="wire-path" d="${d}" stroke="${col}" ${peDash}/>
             <path class="wire-gloss" d="${d}" transform="translate(-0.4,-0.6)"/>
-            <path class="wire-hit" d="${d}"><title>Clic gauche : couper le câble — Clic droit (ou glisser) : angles propres</title></path>
+            <path class="wire-hit" d="${d}"><title>Clic gauche : couleur et forme du câble — Clic droit : ajouter un coude</title></path>
             ${fA}
             ${fB}
           </g>
@@ -1914,8 +2007,10 @@ export function initIndusWorkbench({
     if (wg) {
       e.stopPropagation();
       if (isLockedByPower()) return;
-      eng.wires.splice(Number(wg.dataset.i), 1);
-      selectedWireIdx = -1;
+      const wireIdx = Number(wg.dataset.i);
+      selectedWireIdx = selectedWireIdx === wireIdx ? -1 : wireIdx;
+      selectedCompId = null;
+      document.querySelectorAll(".c").forEach((el) => el.classList.remove("is-selected"));
       drawWires();
       return;
     }
@@ -2280,6 +2375,184 @@ export function initIndusWorkbench({
     editingComp = null;
   }
 
+  function getTermConnections(compId, term) {
+    const tid = `${compId}.${term}`;
+    const list = [];
+    for (const w of eng.wires) {
+      if (w.a === tid) list.push({ other: w.b, color: w.color || "#d92626" });
+      else if (w.b === tid) list.push({ other: w.a, color: w.color || "#d92626" });
+    }
+    return list;
+  }
+
+  function renderTopViewCageRow(compId, terms, yBase, labelTop, isPushIn) {
+    const count = terms.length;
+    if (!count) return { svg: "", rows: [] };
+    const slotW = count > 6 ? 34 : 58;
+    const gap = count > 6 ? 4 : 8;
+    const totalW = count * slotW + (count - 1) * gap;
+    const startX = (380 - totalW) / 2;
+    const rows = [];
+    let svg = "";
+
+    terms.forEach((term, idx) => {
+      const x = startX + idx * (slotW + gap);
+      const cx = x + slotW / 2;
+      const conns = getTermConnections(compId, term);
+      const n = conns.length;
+      const full = n >= MAX_WIRES_PER_TERM;
+      if (n > 0) rows.push({ term, conns, full });
+
+      const cageY = yBase;
+      const cageH = 34;
+      const rimStroke = full ? "#d97706" : n > 0 ? "#0f6b5e" : "#94a3b8";
+      const holeW = count > 6 ? 11 : 17;
+      const holeH = 16;
+      const leftHoleX = x + (count > 6 ? 4 : 6);
+      const rightHoleX = x + slotW - holeW - (count > 6 ? 4 : 6);
+      const holeY = cageY + 9;
+
+      const drawHole = (hx, conn, slotNum) => {
+        if (!conn) {
+          return `
+            <rect x="${hx}" y="${holeY}" width="${holeW}" height="${holeH}" rx="2.5" fill="#1e242b" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 1.5">
+              <title>${compId}.${term} — Emplacement ${slotNum} : libre</title>
+            </rect>`;
+        }
+        const cxH = hx + holeW / 2;
+        const cyH = holeY + holeH / 2;
+        const wireY1 = labelTop ? cageY - 12 : cageY + cageH;
+        const wireY2 = labelTop ? holeY + 5 : holeY + holeH - 5;
+        return `
+          <g>
+            <title>${compId}.${term} — Emplacement ${slotNum} : relié à ${conn.other}</title>
+            <rect x="${hx}" y="${holeY}" width="${holeW}" height="${holeH}" rx="2.5" fill="#181c20" stroke="#334155" stroke-width="0.8"/>
+            <line x1="${cxH}" y1="${wireY1}" x2="${cxH}" y2="${wireY2}" stroke="#181715" stroke-width="${count > 6 ? 6 : 8}" stroke-linecap="round"/>
+            <line x1="${cxH}" y1="${wireY1}" x2="${cxH}" y2="${wireY2}" stroke="${conn.color}" stroke-width="${count > 6 ? 4.2 : 6}" stroke-linecap="round"/>
+            <circle cx="${cxH}" cy="${cyH}" r="${count > 6 ? 3.2 : 4.4}" fill="${conn.color}" stroke="#181715" stroke-width="0.9"/>
+            <circle cx="${cxH}" cy="${cyH}" r="${count > 6 ? 1.4 : 2}" fill="#e2e8f0"/>
+          </g>`;
+      };
+
+      const screwR = count > 6 ? 3.5 : 5.4;
+      const screwSvg = isPushIn
+        ? `<rect x="${cx - 2.2}" y="${cageY + 12}" width="4.4" height="10" rx="1" fill="#ea580c" stroke="#9a3412" stroke-width="0.6"/>`
+        : `<circle cx="${cx}" cy="${cageY + 17}" r="${screwR}" fill="#cbd5e1" stroke="#475569" stroke-width="0.8"/>
+           <line x1="${cx - screwR * 0.6}" y1="${cageY + 17}" x2="${cx + screwR * 0.6}" y2="${cageY + 17}" stroke="#334155" stroke-width="1"/>
+           <line x1="${cx}" y1="${cageY + 17 - screwR * 0.6}" x2="${cx}" y2="${cageY + 17 + screwR * 0.6}" stroke="#334155" stroke-width="1"/>`;
+
+      const lblY = labelTop ? cageY - 16 : cageY + cageH + 13;
+      const badgeY = labelTop ? cageY + cageH + 12 : cageY - 5;
+      const badgeCol = full ? "#b45309" : n > 0 ? "#0f6b5e" : "#64748b";
+
+      svg += `
+        <g>
+          <rect x="${x}" y="${cageY}" width="${slotW}" height="${cageH}" rx="4" fill="#eef2f6" stroke="${rimStroke}" stroke-width="${full ? 1.6 : 1.1}"/>
+          ${drawHole(leftHoleX, conns[0], 1)}
+          ${drawHole(rightHoleX, conns[1], 2)}
+          ${screwSvg}
+          <text x="${cx}" y="${lblY}" text-anchor="middle" fill="#1b1a17" font-size="${count > 6 ? 8.5 : 10}" font-family="monospace" font-weight="800">${term}</text>
+          <text x="${cx}" y="${badgeY}" text-anchor="middle" fill="${badgeCol}" font-size="${count > 6 ? 7.2 : 8.2}" font-family="monospace" font-weight="700">${n}/${MAX_WIRES_PER_TERM}</text>
+        </g>`;
+    });
+
+    return { svg, rows };
+  }
+
+  function buildCompTopView(c) {
+    const G = geo(c);
+    if (!G || !Array.isArray(G.t) || G.t.length === 0) return null;
+
+    const isPushIn = c.type.startsWith("tb_") || c.type === "p2_x22";
+    const auxSet = new Set(AUX_TERM_LIST);
+    const sections = [];
+
+    if (c.type === "contactor" && c.hasAux) {
+      const baseTop = G.t.filter(([t, , , d]) => !auxSet.has(t) && d === "u").map(([t]) => t);
+      const baseBot = G.t.filter(([t, , , d]) => !auxSet.has(t) && d === "d").map(([t]) => t);
+      const auxTop = G.t.filter(([t, , , d]) => auxSet.has(t) && d === "u").map(([t]) => t);
+      const auxBot = G.t.filter(([t, , , d]) => auxSet.has(t) && d === "d").map(([t]) => t);
+      sections.push({ title: `${c.id} — Bornes principales`, top: baseTop, bot: baseBot });
+      sections.push({ title: `AUX ${c.id} — Bloc auxiliaire frontal`, top: auxTop, bot: auxBot });
+    } else {
+      const topTerms = G.t.filter(([, , , d]) => d === "u" || d === "l").map(([t]) => t);
+      const botTerms = G.t.filter(([, , , d]) => d === "d" || d === "r").map(([t]) => t);
+      sections.push({ title: `${c.id} — Vue des cages à vis`, top: topTerms, bot: botTerms });
+    }
+
+    let y = 14;
+    let bodySvg = "";
+    const occupiedRows = [];
+
+    sections.forEach((sec, sIdx) => {
+      if (sections.length > 1) {
+        bodySvg += `<text x="12" y="${y + 8}" fill="#475569" font-size="9" font-family="sans-serif" font-weight="700">${sec.title}</text>`;
+        y += 16;
+      }
+      const hasTop = sec.top.length > 0;
+      const hasBot = sec.bot.length > 0;
+      const boxTopY = y + (hasTop ? 24 : 8);
+      const boxH = (hasTop ? 48 : 0) + (hasBot ? 48 : 0) + (hasTop && hasBot ? 18 : 12);
+
+      bodySvg += `<rect x="14" y="${boxTopY - 4}" width="352" height="${boxH}" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>`;
+
+      if (hasTop) {
+        const res = renderTopViewCageRow(c.id, sec.top, boxTopY + 2, true, isPushIn);
+        bodySvg += res.svg;
+        occupiedRows.push(...res.rows);
+      }
+      if (hasTop && hasBot) {
+        const midLineY = boxTopY + 52;
+        bodySvg += `<line x1="28" y1="${midLineY}" x2="352" y2="${midLineY}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 3"/>`;
+      }
+      if (hasBot) {
+        const botY = hasTop ? boxTopY + 62 : boxTopY + 12;
+        const res = renderTopViewCageRow(c.id, sec.bot, botY, false, isPushIn);
+        bodySvg += res.svg;
+        occupiedRows.push(...res.rows);
+      }
+
+      y = boxTopY + boxH + (hasBot ? 24 : 10) + (sIdx < sections.length - 1 ? 6 : 0);
+    });
+
+    const card = document.createElement("div");
+    card.className = "comp-topview-card";
+    card.innerHTML = `
+      <div class="comp-topview-hdr">
+        <span>Vue du dessus — Bornes</span>
+        <span class="comp-topview-sub">2 fils max / borne</span>
+      </div>
+      <svg class="comp-topview-svg" viewBox="0 0 380 ${Math.max(108, y)}" role="img" aria-label="Vue du dessus des bornes de ${c.id}">
+        ${bodySvg}
+      </svg>
+    `;
+
+    const listEl = document.createElement("div");
+    listEl.className = "comp-topview-list";
+    if (occupiedRows.length === 0) {
+      listEl.innerHTML = `<div class="comp-topview-empty">Tous les trous de bornes sont libres (0/${MAX_WIRES_PER_TERM}).</div>`;
+    } else {
+      listEl.innerHTML = occupiedRows
+        .map(
+          (r) => `
+          <div class="comp-topview-row${r.full ? " is-full" : ""}">
+            <strong>${r.term} (${r.conns.length}/${MAX_WIRES_PER_TERM})</strong>
+            <span class="comp-topview-wires">
+              ${r.conns
+                .map(
+                  (cn) =>
+                    `<span class="comp-topview-chip"><span class="comp-topview-swatch" style="background:${cn.color}"></span>${cn.other}</span>`
+                )
+                .join("")}
+            </span>
+          </div>`
+        )
+        .join("");
+    }
+    card.appendChild(listEl);
+    return card;
+  }
+
   function openCompModal(c) {
     const backdrop = $("rename-modal");
     const box = backdrop?.querySelector(".erea-modal");
@@ -2291,14 +2564,15 @@ export function initIndusWorkbench({
     if (!backdrop || !box || !inp || !inpWrap) return;
 
     const photos = getCompRealPhotos(c);
+    const topViewCard = buildCompTopView(c);
     const canRename = !c.fixed && !eng.power;
-    if (!canRename && !photos.length) return;
+    if (!canRename && !photos.length && !topViewCard) return;
 
-    let photoGrid = box.querySelector(".comp-photo-grid");
-    if (!photoGrid) {
-      photoGrid = document.createElement("div");
-      photoGrid.className = "comp-photo-grid";
-      titleEl?.insertAdjacentElement("afterend", photoGrid);
+    let splitWrap = box.querySelector(".comp-visual-split");
+    if (!splitWrap) {
+      splitWrap = document.createElement("div");
+      splitWrap.className = "comp-visual-split";
+      titleEl?.insertAdjacentElement("afterend", splitWrap);
     }
     let noteEl = box.querySelector(".comp-modal-note");
     if (!noteEl) {
@@ -2307,10 +2581,22 @@ export function initIndusWorkbench({
       inpWrap.insertAdjacentElement("afterend", noteEl);
     }
 
-    photoGrid.innerHTML = "";
-    photoGrid.hidden = true;
-    photoGrid.classList.remove("is-pair");
+    splitWrap.innerHTML = "";
+    splitWrap.hidden = true;
+    splitWrap.classList.remove("is-single");
     box.classList.remove("has-photo", "has-photo-pair");
+
+    const photoGrid = document.createElement("div");
+    photoGrid.className = "comp-photo-grid";
+    photoGrid.hidden = true;
+    splitWrap.appendChild(photoGrid);
+
+    if (topViewCard) {
+      splitWrap.appendChild(topViewCard);
+      splitWrap.hidden = false;
+      splitWrap.classList.add("is-single");
+      box.classList.add("has-photo");
+    }
 
     let loadedCount = 0;
     photos.forEach((ph) => {
@@ -2325,6 +2611,8 @@ export function initIndusWorkbench({
         fig.hidden = false;
         loadedCount += 1;
         photoGrid.hidden = false;
+        splitWrap.hidden = false;
+        splitWrap.classList.toggle("is-single", !topViewCard);
         box.classList.add("has-photo");
         if (loadedCount > 1) {
           photoGrid.classList.add("is-pair");
@@ -2335,7 +2623,11 @@ export function initIndusWorkbench({
         fig.remove();
         if (!photoGrid.querySelector("figure")) {
           photoGrid.hidden = true;
-          box.classList.remove("has-photo", "has-photo-pair");
+          splitWrap.classList.toggle("is-single", !!topViewCard);
+          if (!topViewCard) {
+            splitWrap.hidden = true;
+            box.classList.remove("has-photo", "has-photo-pair");
+          }
         }
       });
       img.src = ph.src;
@@ -2415,45 +2707,67 @@ export function initIndusWorkbench({
     });
   });
 
-  $("wire-snap-btn")?.addEventListener("click", () => {
-    snap90 = !snap90;
-    updateWireToolbar();
-  });
-
-  $("wire-add-bend-btn")?.addEventListener("click", () => {
-    if (selectedWireIdx < 0 || isLockedByPower()) return;
-    const w = eng.wires[selectedWireIdx];
-    const all = wirePolylinePoints(w);
-    let bestSeg = 0;
-    let maxLen = 0;
-    for (let i = 0; i < all.length - 1; i += 1) {
-      const len = Math.hypot(all[i + 1][0] - all[i][0], all[i + 1][1] - all[i][1]);
-      if (len > maxLen) {
-        maxLen = len;
-        bestSeg = i;
-      }
+  ensureIndusWireBar()?.addEventListener("click", (e) => {
+    const sw = e.target.closest("[data-wire-col]");
+    if (sw && selectedWireIdx >= 0 && !isLockedByPower()) {
+      eng.wires[selectedWireIdx].color = sw.dataset.wireCol;
+      drawWires();
+      return;
     }
-    const mx = Math.round((all[bestSeg][0] + all[bestSeg + 1][0]) / 2);
-    const my = Math.round((all[bestSeg][1] + all[bestSeg + 1][1]) / 2);
-    w.pts = w.pts || [];
-    w.pts.splice(bestSeg, 0, [mx, my]);
-    w.custom = true;
-    drawWires();
-  });
-
-  $("wire-duct-btn")?.addEventListener("click", () => {
-    if (selectedWireIdx < 0 || isLockedByPower()) return;
-    const w = eng.wires[selectedWireIdx];
-    w.pts = computeDuctRoute(pos[w.a], pos[w.b], termDir[w.a] || "u", termDir[w.b] || "u", selectedWireIdx);
-    w.custom = false;
-    drawWires();
-  });
-
-  $("wire-del-btn")?.addEventListener("click", () => {
-    if (selectedWireIdx < 0 || isLockedByPower()) return;
-    eng.wires.splice(selectedWireIdx, 1);
-    selectedWireIdx = -1;
-    drawWires();
+    const sh = e.target.closest("[data-wire-shape]");
+    if (sh && selectedWireIdx >= 0 && !isLockedByPower()) {
+      const w = eng.wires[selectedWireIdx];
+      const pa = w && pos[w.a];
+      const pb = w && pos[w.b];
+      if (!w || !pa || !pb) return;
+      const modeShape = sh.dataset.wireShape;
+      w.shape = modeShape;
+      if (modeShape === "duct") {
+        w.pts = computeDuctRoute(pa, pb, termDir[w.a] || "u", termDir[w.b] || "u", selectedWireIdx);
+        w.custom = false;
+      } else if (modeShape === "ortho") {
+        w.pts = computeIndusOrtho(pa, pb);
+        w.custom = true;
+      } else if (modeShape === "straight" || modeShape === "curve") {
+        w.pts = [];
+        w.custom = true;
+      }
+      drawWires();
+      return;
+    }
+    if (e.target.closest("#wire-snap-btn")) {
+      snap90 = !snap90;
+      updateWireToolbar();
+      return;
+    }
+    if (e.target.closest("#wire-add-bend-btn")) {
+      if (selectedWireIdx < 0 || isLockedByPower()) return;
+      const w = eng.wires[selectedWireIdx];
+      const all = wirePolylinePoints(w);
+      let bestSeg = 0;
+      let maxLen = 0;
+      for (let i = 0; i < all.length - 1; i += 1) {
+        const len = Math.hypot(all[i + 1][0] - all[i][0], all[i + 1][1] - all[i][1]);
+        if (len > maxLen) {
+          maxLen = len;
+          bestSeg = i;
+        }
+      }
+      const mx = Math.round((all[bestSeg][0] + all[bestSeg + 1][0]) / 2);
+      const my = Math.round((all[bestSeg][1] + all[bestSeg + 1][1]) / 2);
+      w.pts = w.pts || [];
+      w.pts.splice(bestSeg, 0, [mx, my]);
+      w.shape = "ortho";
+      w.custom = true;
+      drawWires();
+      return;
+    }
+    if (e.target.closest("#wire-del-btn")) {
+      if (selectedWireIdx < 0 || isLockedByPower()) return;
+      eng.wires.splice(selectedWireIdx, 1);
+      selectedWireIdx = -1;
+      drawWires();
+    }
   });
 
   $("meter-toggle")?.addEventListener("click", () => {
@@ -2742,6 +3056,7 @@ export function initIndusWorkbench({
         a: w.a,
         b: w.b,
         color: w.color || w.col || "#d92626",
+        shape: w.shape || (w.custom ? "ortho" : "duct"),
         custom: !!w.custom,
         pts: (w.pts || []).map((pt) => [Math.round(pt[0]), Math.round(pt[1])]),
       })),
@@ -2800,15 +3115,20 @@ export function initIndusWorkbench({
     eng.wires = snap.wires
       .filter((w) => pos[w.a] && pos[w.b])
       .map((w, idx) => {
+        const shape = w.shape || (w.custom ? "ortho" : "duct");
         const hasPts = Array.isArray(w.pts) && w.pts.length > 0;
-        const pts = hasPts
-          ? w.pts.map((pt) => [pt[0], pt[1]])
-          : computeDuctRoute(pos[w.a], pos[w.b], termDir[w.a] || "u", termDir[w.b] || "u", idx);
+        const pts =
+          shape === "straight" || shape === "curve"
+            ? []
+            : hasPts
+              ? w.pts.map((pt) => [pt[0], pt[1]])
+              : computeDuctRoute(pos[w.a], pos[w.b], termDir[w.a] || "u", termDir[w.b] || "u", idx);
         return {
           a: w.a,
           b: w.b,
           color: w.color || w.col || "#d92626",
-          custom: hasPts ? !!w.custom : false,
+          shape,
+          custom: shape !== "duct" ? true : hasPts ? !!w.custom : false,
           pts,
           live: 0,
         };
@@ -2928,8 +3248,8 @@ export function initIndusWorkbench({
     const tips = document.querySelector(".erea-palette__tips");
     if (tips) {
       tips.innerHTML = `
-        <div><b>Bornes</b> : 2 branchements maximum par borne</div>
-        <div><b>Câble</b> : clic gauche couper — clic droit angles 90°</div>
+        <div><b>Bornes</b> : 2 fils max / borne — <b>2×clic</b> photo &amp; vue du dessus</div>
+        <div><b>Câble</b> : clic gauche couleur &amp; forme — clic droit ajouter un coude</div>
         <div><b>R</b> pivoter — <b>Ctrl+Z / Ctrl+Y</b> annuler / rétablir</div>
       `;
     }

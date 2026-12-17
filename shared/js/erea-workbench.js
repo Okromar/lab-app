@@ -426,11 +426,21 @@ export function initEreaWorkbench({
     wireBar.hidden = true;
     wireBar.innerHTML = `
       <span class="indus-wire-bar__tag" id="wire-bar-tag">Câble</span>
-      <button type="button" id="wire-snap-btn" class="is-active" title="Aimantation 90° pour des câblages propres">Snap 90° : ON</button>
-      <button type="button" id="wire-add-bend-btn" title="Ajouter un coude sur le segment le plus long">+ Angle</button>
-      <button type="button" id="wire-auto-btn" title="Revenir à la courbe automatique sans angle">Courbe auto</button>
-      <button type="button" id="wire-del-btn" class="is-danger" title="Couper ce câble">Couper</button>
+      <span class="indus-wire-bar__sep" aria-hidden="true"></span>
+      <span class="indus-wire-bar__group" id="wire-color-group" aria-label="Couleur du câble"></span>
+      <span class="indus-wire-bar__sep" aria-hidden="true"></span>
+      <span class="indus-wire-bar__group" aria-label="Forme du câble">
+        <span class="indus-wire-bar__lbl">Forme</span>
+        <button type="button" data-wire-shape="curve" title="Courbe souple">Courbe</button>
+        <button type="button" data-wire-shape="straight" title="Ligne droite">Droit</button>
+        <button type="button" data-wire-shape="ortho" title="Angles droits 90°">90°</button>
+        <button type="button" id="wire-add-bend-btn" title="Ajouter un coude modifiable">+ Coude</button>
+        <button type="button" id="wire-snap-btn" class="is-active" title="Aimantation 90° pour les coudes">Snap 90°</button>
+      </span>
+      <span class="indus-wire-bar__sep" aria-hidden="true"></span>
+      <button type="button" id="wire-del-btn" class="is-danger" title="Supprimer ce câble">Supprimer</button>
     `;
+    wireBar.addEventListener("pointerdown", (e) => e.stopPropagation());
     sv.parentElement.appendChild(wireBar);
   }
 
@@ -771,6 +781,37 @@ export function initEreaWorkbench({
     return d;
   }
 
+  const ELEC_WIRE_COLORS = [
+    { col: "#d92626", title: "Rouge (+24V)" },
+    { col: "#2563eb", title: "Bleu (0V)" },
+    { col: "#1b1a17", title: "Noir" },
+    { col: "#d97706", title: "Orange" },
+    { col: "#16a34a", title: "Vert" },
+    { col: "#7c3aed", title: "Violet" },
+  ];
+  const PNEU_WIRE_COLORS = [
+    { col: "#0284c7", title: "Bleu air" },
+    { col: "#0ea5e9", title: "Bleu clair" },
+    { col: "#64748b", title: "Gris" },
+    { col: "#ea580c", title: "Orange" },
+    { col: "#16a34a", title: "Vert" },
+  ];
+
+  function computeOrthoBends(pa, pb) {
+    const mx = Math.round((pa[0] + pb[0]) / 2);
+    const my = Math.round((pa[1] + pb[1]) / 2);
+    if (Math.abs(pb[0] - pa[0]) >= Math.abs(pb[1] - pa[1])) {
+      return [
+        [mx, Math.round(pa[1])],
+        [mx, Math.round(pb[1])],
+      ];
+    }
+    return [
+      [Math.round(pa[0]), my],
+      [Math.round(pb[0]), my],
+    ];
+  }
+
   function updateWireToolbar() {
     const bar = $("wire-bar");
     if (!bar) return;
@@ -779,9 +820,27 @@ export function initEreaWorkbench({
     if (!valid) return;
     const w = eng.wires[selectedWireIdx];
     const tag = $("wire-bar-tag");
-    if (tag) tag.textContent = `${w.a} → ${w.b}`;
+    if (tag) tag.textContent = `${w.a} - ${w.b}`;
+    const isAir = isPneuTerm(w.a);
+    const palette = isAir ? PNEU_WIRE_COLORS : ELEC_WIRE_COLORS;
+    const cg = $("wire-color-group");
+    if (cg) {
+      const curCol = (w.color || "").toLowerCase();
+      cg.innerHTML =
+        `<span class="indus-wire-bar__lbl">Couleur</span>` +
+        palette
+          .map(
+            (p) =>
+              `<button type="button" class="wire-swatch${curCol === p.col.toLowerCase() ? " is-active" : ""}" data-wire-col="${p.col}" style="background:${p.col}" title="${p.title}" aria-label="${p.title}"></button>`
+          )
+          .join("");
+    }
+    const shape = w.shape || (Array.isArray(w.pts) && w.pts.length > 0 ? "ortho" : "curve");
+    bar.querySelectorAll("[data-wire-shape]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.wireShape === shape);
+    });
     $("wire-snap-btn")?.classList.toggle("is-active", snap90);
-    if ($("wire-snap-btn")) $("wire-snap-btn").textContent = snap90 ? "Snap 90° : ON" : "Angles libres";
+    if ($("wire-snap-btn")) $("wire-snap-btn").textContent = snap90 ? "Snap 90°" : "Libre";
   }
 
   function drawHandles() {
@@ -840,21 +899,36 @@ export function initEreaWorkbench({
         const pa = pos[w.a];
         const pb = pos[w.b];
         if (!pa || !pb) return "";
-        const hasBends = Array.isArray(w.pts) && w.pts.length > 0;
-        const d = hasBends ? wireRoundedPolyline([pa, ...w.pts, pb], 7) : wirePathD(pa, pb, i);
-        const [c1, c2] = hasBends ? [w.pts[0], w.pts[w.pts.length - 1]] : wireCtl(pa, pb, i);
-        const dashAttr = w.dash ? `stroke-dasharray="${w.dash}"` : "";
         const isAir = isPneuTerm(w.a);
+        const col = w.color || w.col || (isAir ? "#0284c7" : "#d92626");
+        w.color = col;
+        const hasBends = Array.isArray(w.pts) && w.pts.length > 0;
+        let d;
+        let c1;
+        let c2;
+        if (hasBends) {
+          d = wireRoundedPolyline([pa, ...w.pts, pb], 7);
+          c1 = w.pts[0];
+          c2 = w.pts[w.pts.length - 1];
+        } else if (w.shape === "straight") {
+          d = `M ${pa[0].toFixed(1)},${pa[1].toFixed(1)} L ${pb[0].toFixed(1)},${pb[1].toFixed(1)}`;
+          c1 = pb;
+          c2 = pa;
+        } else {
+          d = wirePathD(pa, pb, i);
+          [c1, c2] = wireCtl(pa, pb, i);
+        }
+        const dashAttr = w.dash ? `stroke-dasharray="${w.dash}"` : "";
         const sel = i === selectedWireIdx ? "is-selected" : "";
         return `
           <g class="wire-group ${sel}" data-i="${i}">
             <path class="wire-shadow" d="${d}" transform="translate(2,3)"/>
             <path class="wire-outline" d="${d}"/>
-            <path class="wire-path" d="${d}" stroke="${w.color}" ${dashAttr}/>
+            <path class="wire-path" d="${d}" stroke="${col}" ${dashAttr}/>
             <path class="wire-gloss" d="${d}" transform="translate(-0.6,-0.8)"/>
-            <path class="wire-hit" d="${d}"><title>Clic gauche : couper — Clic droit (ou glisser) : faire des angles propres</title></path>
-            ${plugSvg(pa, c1, w.color, isAir)}
-            ${plugSvg(pb, c2, w.color, isAir)}
+            <path class="wire-hit" d="${d}"><title>Clic gauche : couleur et forme du câble — Clic droit : ajouter un coude</title></path>
+            ${plugSvg(pa, c1, col, isAir)}
+            ${plugSvg(pb, c2, col, isAir)}
           </g>
         `;
       })
@@ -1767,8 +1841,10 @@ export function initEreaWorkbench({
     if (wg) {
       e.stopPropagation();
       if (isLockedByPower()) return;
-      eng.wires.splice(Number(wg.dataset.i), 1);
-      selectedWireIdx = -1;
+      const wireIdx = Number(wg.dataset.i);
+      selectedWireIdx = selectedWireIdx === wireIdx ? -1 : wireIdx;
+      selectedCompId = null;
+      document.querySelectorAll(".c").forEach((el) => el.classList.remove("is-selected"));
       drawWires();
       return;
     }
@@ -2152,6 +2228,36 @@ export function initEreaWorkbench({
     });
   });
 
+  $("wire-bar")?.addEventListener("click", (e) => {
+    const sw = e.target.closest("[data-wire-col]");
+    if (sw && selectedWireIdx >= 0 && !isLockedByPower()) {
+      const w = eng.wires[selectedWireIdx];
+      if (w) {
+        w.color = sw.dataset.wireCol;
+        w.dash = "";
+        drawWires();
+      }
+      return;
+    }
+    const sh = e.target.closest("[data-wire-shape]");
+    if (sh && selectedWireIdx >= 0 && !isLockedByPower()) {
+      const w = eng.wires[selectedWireIdx];
+      const pa = w && pos[w.a];
+      const pb = w && pos[w.b];
+      if (!w || !pa || !pb) return;
+      const modeShape = sh.dataset.wireShape;
+      w.shape = modeShape;
+      if (modeShape === "curve" || modeShape === "straight") {
+        w.pts = [];
+        w.custom = false;
+      } else if (modeShape === "ortho") {
+        w.pts = computeOrthoBends(pa, pb);
+        w.custom = true;
+      }
+      drawWires();
+    }
+  });
+
   $("wire-snap-btn")?.addEventListener("click", () => {
     snap90 = !snap90;
     updateWireToolbar();
@@ -2175,16 +2281,9 @@ export function initEreaWorkbench({
     const my = Math.round((all[bestIdx][1] + all[bestIdx + 1][1]) / 2);
     w.pts = w.pts || [];
     w.pts.splice(bestIdx, 0, [mx, my]);
+    w.shape = "ortho";
+    w.custom = true;
     drawWires();
-  });
-
-  $("wire-auto-btn")?.addEventListener("click", () => {
-    if (selectedWireIdx < 0 || isLockedByPower()) return;
-    const w = eng.wires[selectedWireIdx];
-    if (w) {
-      w.pts = [];
-      drawWires();
-    }
   });
 
   $("wire-del-btn")?.addEventListener("click", () => {
@@ -2450,8 +2549,9 @@ export function initEreaWorkbench({
       wires: eng.wires.map((w) => ({
         a: w.a,
         b: w.b,
-        col: w.col,
+        color: w.color || w.col || (isPneuTerm(w.a) ? "#0284c7" : "#d92626"),
         dash: w.dash || "",
+        shape: w.shape || (Array.isArray(w.pts) && w.pts.length > 0 ? "ortho" : "curve"),
         custom: !!w.custom,
         pts: (w.pts || []).map((pt) => [Math.round(pt[0]), Math.round(pt[1])]),
       })),
@@ -2498,16 +2598,21 @@ export function initEreaWorkbench({
 
     eng.wires = snap.wires
       .filter((w) => pos[w.a] && pos[w.b])
-      .map((w) => ({
-        a: w.a,
-        b: w.b,
-        col: w.col || (isPneuTerm(w.a) ? "#0284c7" : "#d92626"),
-        dash: w.dash || "",
-        custom: !!w.custom,
-        pts: Array.isArray(w.pts) ? w.pts.map((pt) => [pt[0], pt[1]]) : [],
-        live: 0,
-        flowDir: 0,
-      }));
+      .map((w) => {
+        const col = w.color || w.col || (isPneuTerm(w.a) ? "#0284c7" : "#d92626");
+        const pts = Array.isArray(w.pts) ? w.pts.map((pt) => [pt[0], pt[1]]) : [];
+        return {
+          a: w.a,
+          b: w.b,
+          color: col,
+          dash: w.dash || "",
+          shape: w.shape || (pts.length > 0 ? "ortho" : "curve"),
+          custom: !!w.custom,
+          pts,
+          live: 0,
+          flowDir: 0,
+        };
+      });
 
     lastPersistedSig = JSON.stringify(captureSnapshot());
     lastFolioSig = "";
@@ -2605,7 +2710,7 @@ export function initEreaWorkbench({
     const tips = document.querySelector(".erea-palette__tips");
     if (tips) {
       tips.innerHTML = `
-        <div><b>Câble/Tuyau</b> : clic gauche couper — clic droit angles 90°</div>
+        <div><b>Câble/Tuyau</b> : clic gauche couleur &amp; forme — clic droit ajouter un coude</div>
         <div><b>R</b> pivoter — <b>Ctrl+Z / Ctrl+Y</b> annuler / rétablir</div>
       `;
     }
